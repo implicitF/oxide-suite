@@ -49,7 +49,7 @@ calls() { ls "$W/to" | grep -c '\.cpp$'; } # the groups that were compiled, and 
 
 fresh; build > "$W/plain.log" || cat "$W/plain.log"; good=$(run)
 is "the project works" "$(tail -1 <<< "$good")" "1 2 1 3 5 8 8 1"
-out=$("$BIN/alloy" learn --work "$W/w" --record "$W/record" --package a/b-1 --share 1 "$W/w/b" 2>&1) || echo "$out"
+out=$("$BIN/alloy" learn --work "$W/w" --record "$W/record" --package a/b-1 --limit 1000 "$W/w/b" 2>&1) || echo "$out"
 with() { awk -v f="$1.o" '/^group/ { g = "" } /^member/ { g = g " " $2; gsub("\x27", "", g); if (index(g " ", " " f " ")) hit = 1 } /^(group|read)/ { if (hit) print last; hit = 0 } { last = g }' "$W/record" | tail -1; }
 no_pair() { [[ " $(with "$2") " == *" $3.o "* ]] && bad "$1" "$(with "$2")" || ok "$1"; }
 no_pair "files with the same static function are apart" b c
@@ -96,7 +96,7 @@ relative() {
 names() { (cd "$W/w/b" && strings -a lib.so libs.a | grep '\.\./src/' | sort -u); }
 relative; build > "$W/relative.log" || cat "$W/relative.log"; wanted=$(names)
 is "relative names: the project uses them" "$(paste -sd' ' <<< "$wanted")" "../src/b.cpp ../src/common.h ../src/f.cpp ../src/u.cpp"
-mv "$W/record" "$W/absolute"; "$BIN/alloy" learn --work "$W/w" --record "$W/record" --package a/b-1 --share 1 "$W/w/b" > "$W/relative.log" 2>&1 || cat "$W/relative.log"
+mv "$W/record" "$W/absolute"; "$BIN/alloy" learn --work "$W/w" --record "$W/record" --package a/b-1 --limit 1000 "$W/w/b" > "$W/relative.log" 2>&1 || cat "$W/relative.log"
 relative; has "... there are groups, too" "$(plan)" " files in "; build > /dev/null
 is "... the program is right" "$(run)" "$good"; is "... no group was compiled file by file" "$(cat "$W/to/singly" 2>/dev/null)" ""
 is "... and __FILE__ is as always" "$(names)" "$wanted"

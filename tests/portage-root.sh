@@ -69,7 +69,7 @@ src_install() { touch a.cpp b.cpp || die; eninja -C b; insinto /usr/share/oxidet
 B
 B=$W/record/portage/test-oxide/nin-1; mkdir -p "$W/record"
 PORTAGE_CONFIGROOT=$C PORTAGE_TMPDIR=$W/record FEATURES="-ccache -userpriv -usersandbox -network-sandbox -ipc-sandbox -pid-sandbox" ebuild "$O/test-oxide/nin/nin-1.ebuild" clean configure > "$W/record/log" 2>&1 &&
-	CCACHE_DISABLE=1 "$BIN/alloy" learn --share 1 --work "$B/work" --record "$C/verified/test-oxide/nin-1.txt" --package test-oxide/nin-1 "$B/work/b" >> "$W/record/log" 2>&1 || { echo "no record for the tests:"; tail -20 "$W/record/log"; exit 1; }
+	CCACHE_DISABLE=1 "$BIN/alloy" learn --limit 1000 --work "$B/work" --record "$C/verified/test-oxide/nin-1.txt" --package test-oxide/nin-1 "$B/work/b" >> "$W/record/log" 2>&1 || { echo "no record for the tests:"; tail -20 "$W/record/log"; exit 1; }
 chmod -R a+rX "$W"; set +e
 
 m() { # NAME PACKAGE: emerge it with its own work directory and root. Builds with the same OXIDELOG count their jobs together.

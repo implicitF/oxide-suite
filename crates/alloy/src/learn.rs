@@ -14,8 +14,10 @@ pub struct Settings {
     /// The most files in a group.
     pub most: usize,
     pub jobs: usize,
-    /// How long one group may take, as a share of the time that all compiles take together.
-    pub share: f64,
+    /// How many jobs the builds will have.
+    pub build_jobs: usize,
+    /// How long one group may take, in seconds. Otherwise, what suits the build best.
+    pub limit: Option<f64>,
     /// Say why groups are refused.
     pub explain: bool,
 }
@@ -47,6 +49,15 @@ fn line(points: &[(f64, f64)]) -> (f64, f64) {
     let (over, under) = points.iter().fold((0.0, 0.0), |a, p| (a.0 + (p.0 - x) * (p.1 - y), a.1 + (p.0 - x) * (p.0 - x)));
     let slope = if under > 0.0 { (over / under).clamp(0.0, if x > 0.0 { y / x } else { 0.0 }) } else { 0.0 };
     (y - slope * x, slope)
+}
+
+/// How long tasks take that start in this order, with some of them at once.
+fn span<'a>(tasks: impl Iterator<Item = &'a f64>, jobs: usize) -> f64 {
+    let mut free = vec![0.0; jobs.max(1)];
+    for t in tasks {
+        *free.iter_mut().min_by(|a: &&mut f64, b| a.total_cmp(b)).unwrap() += t;
+    }
+    free.into_iter().fold(0.0, f64::max)
 }
 
 /// Which members a failed compile blames: those whose lines, or whose headers, have errors.
@@ -208,10 +219,7 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
         sources.insert(*i, String::from_utf8_lossy(&text).into_owned());
     }
 
-    // A group that takes too long would leave the other processors idle at the end.
     let total: f64 = took.iter().sum();
-    let longest = took.iter().copied().fold(0.0, f64::max);
-    let limit = (total * s.share).max(longest);
     // A compile reads headers, which takes about as long for each file, and then works on the
     // code, which takes as long as there is much. Both can be told from the files alone. A
     // group reads the headers once, and has each inline function once.
@@ -225,7 +233,52 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
         // Own headers of each file come on top.
         fixed * (1.0 + 0.1 * (group.len() - 1) as f64) + per_byte * all.values().map(|s| *s as f64).sum::<f64>()
     };
-    let fits = |group: &[usize]| group.len() <= s.most && expect(group) <= limit;
+    // Large groups save the most work, but one that takes too long leaves the other processors
+    // idle at the end. So try out what each limit would mean for a whole build. The builds of
+    // a package, such as those for 32 and 64 bit, run one after another.
+    let build = |dir: usize, limit: f64| {
+        let mut tasks: Vec<(usize, f64)> = (0..files.len()).filter(|i| dir_of[*i] == dir && !meaning.contains_key(i)).map(|i| (i, took[i])).collect();
+        for kind in kinds.iter().filter(|k| dir_of[k[0]] == dir) {
+            let mut group: Vec<usize> = Vec::new();
+            let (mut all, mut sum, mut time): (HashMap<&str, u32>, f64, f64) = (HashMap::new(), 0.0, 0.0);
+            for i in kind.iter().copied().filter(|i| meaning.contains_key(i)) {
+                loop {
+                    let mut more = 0.0;
+                    for (name, size) in &meaning[&i].sizes {
+                        let known = all.entry(name).or_default();
+                        more += size.saturating_sub(*known) as f64;
+                        *known = (*known).max(*size);
+                    }
+                    let new = fixed * (1.0 + 0.1 * group.len() as f64) + per_byte * (sum + more);
+                    if group.is_empty() || group.len() < s.most && new <= limit {
+                        (sum, time) = (sum + more, if group.is_empty() { took[i] } else { new });
+                        group.push(i);
+                        break;
+                    }
+                    tasks.push((group[0], time));
+                    group.clear();
+                    all.clear();
+                    sum = 0.0;
+                }
+            }
+            tasks.extend(group.first().map(|i| (*i, time)));
+        }
+        tasks.sort_by_key(|t| t.0);
+        let times: Vec<f64> = tasks.iter().map(|t| t.1).collect();
+        // Which end Ninja starts from isn't known here.
+        (span(times.iter(), s.build_jobs) + span(times.iter().rev(), s.build_jobs)) / 2.0
+    };
+    let mut limits = Vec::new();
+    for dir in 0..uses.len() {
+        let all: f64 = (0..files.len()).filter(|i| dir_of[*i] == dir).map(|i| took[i]).sum();
+        let choices: Vec<f64> = (0..20).map(|n| all / 1.4f64.powi(n)).collect();
+        let best = in_parallel(&choices, s.jobs, |l| (build(dir, *l), *l)).into_iter().min_by(|a, b| a.0.total_cmp(&b.0)).unwrap_or_default();
+        limits.push(s.limit.unwrap_or(best.1));
+        if s.limit.is_none() && all > 0.0 {
+            say(format!("with {} jobs, groups of up to {:.1} s suit best: {:.1} s for all, and {:.1} s without groups", s.build_jobs, best.1, best.0, build(dir, 0.0)));
+        }
+    }
+    let fits = |group: &[usize]| group.len() <= s.most && expect(group) <= limits[dir_of[group[0]]];
 
     // What runs before main must keep its order among all files of a library. The code of a
     // group goes where the first such file of it is, so between that one and the last one
@@ -436,6 +489,13 @@ mod tests {
     fn macros_end_with_their_file() {
         let t = text("/", &[("/a.cpp", "#define X 1\n #  define F(a) a\n#define X 2\n"), ("/b.cpp", "")]);
         assert_eq!(t, "#include \"/a.cpp\"\n#undef F\n#undef X\n#include \"/b.cpp\"\n");
+    }
+
+    #[test]
+    fn adds_up_what_runs_at_once() {
+        assert_eq!(span([1.0, 1.0, 1.0, 3.0].iter(), 2), 4.0);
+        assert_eq!(span([3.0, 1.0, 1.0, 1.0].iter(), 2), 3.0);
+        assert_eq!(span([].iter(), 2), 0.0);
     }
 
     #[test]
