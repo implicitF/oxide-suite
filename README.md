@@ -13,7 +13,9 @@ skipped. Each tool does nothing until it is turned on for a package. They belong
 
 Why things are the way they are, and what was left out: [docs/PLAN.md](docs/PLAN.md).
 
-**State:** tried with real packages in scratch directories. Not installed on any system yet.
+**State:** `lockjaw` is in use on one computer, for two packages so far. Builds with Ninja, Make
+and Cargo take their jobs from the pool. Go doesn't, but builds as before. `alloy` was tried
+with real packages in scratch directories, and isn't in use yet.
 
 ## Results
 
