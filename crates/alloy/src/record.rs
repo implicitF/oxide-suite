@@ -72,7 +72,16 @@ impl Work {
 
     /// The same for build.ninja, in which the wrapper can have any path.
     pub fn build_sum(&self, path: &str) -> Option<String> {
-        let text = self.hide(&String::from_utf8(std::fs::read(path).ok()?).ok()?);
+        let text = String::from_utf8(std::fs::read(path).ok()?).ok()?;
+        // In the names of files, Ninja needs "$ " for a space.
+        let ninja = Work { given: self.given.replace(' ', "$ "), real: self.real.replace(' ', "$ ") };
+        let mut text = without_path_names(&ninja.hide(&self.hide(&text)));
+        // Portage's directory for temporary files is next to it, and has the Python to use.
+        for dir in [&self.given, &self.real] {
+            if let Some((next, _)) = dir.rsplit_once('/').filter(|(next, _)| !next.is_empty()) {
+                text = text.replace(&format!("{next}/temp/"), "TEMP/");
+            }
+        }
         let mut out = String::with_capacity(text.len());
         let mut rest = text.as_str();
         while let Some(at) = rest.find("/alloycc++") {
@@ -272,6 +281,21 @@ impl Record {
     }
 }
 
+/// CMake names some lists of files `CMakeFiles/d/SHA256.d`, after the whole path of what they
+/// are for, so they are different in each directory. What they are for is in the same step.
+fn without_path_names(text: &str) -> String {
+    const PLACE: &str = "CMakeFiles/d/";
+    let mut parts = text.split(PLACE);
+    let mut out = parts.next().unwrap_or_default().to_string();
+    for part in parts {
+        out += PLACE;
+        let named = part.len() > 66 && part.as_bytes()[..64].iter().all(|c| c.is_ascii_hexdigit()) && part[64..].starts_with(".d");
+        out += if named { "PATH" } else { "" };
+        out += if named { &part[64..] } else { part };
+    }
+    out
+}
+
 /// Which file in `DIR/out` tells the wrapper what to do for an object.
 pub fn key(dir: &str, out: &str) -> String {
     sha256::hex_of(format!("{}\0{out}", crate::learn::join("/", dir)).as_bytes())[..32].to_string()
@@ -427,6 +451,16 @@ mod tests {
         let a = sum(&format!("command = /usr/local/bin/alloycc++ -c {}/a.cpp\n", w.given));
         assert_eq!(a, sum("command = /home/x/alloycc++ -c WORK/a.cpp\n"));
         assert_ne!(a, sum("command = /home/x/alloycc++ -c WORK/b.cpp\n"));
+        // CMake's names for lists of files come from the path.
+        let auto = |name: String, more: &str| sum(&format!("build x: CC\n  depfile = CMakeFiles/d/{name}.d{more}\n"));
+        assert_eq!(auto("0a".repeat(32), ""), auto("f1".repeat(32), ""));
+        assert_ne!(auto("0a".repeat(32), ""), auto("0a".repeat(32), "x"));
+        assert_ne!(auto("0a".repeat(31), ""), auto("f1".repeat(31), ""));
+        assert_ne!(auto("0é".repeat(32), ""), auto("1é".repeat(32), ""));
+        // Portage's own Python is in a directory next to it.
+        let temp = std::env::temp_dir().to_string_lossy().into_owned();
+        assert_eq!(sum(&format!("c = {temp}/temp/python3.14/bin/python3 x\n")), sum("c = TEMP/python3.14/bin/python3 x\n"));
+        assert_ne!(sum(&format!("c = {temp}/temp/python3.14/bin/python3 x\n")), sum(&format!("c = {temp}/temp/python3.13/bin/python3 x\n")));
         // Only the order of the steps may change, and that of names for others.
         let b = sum("build a: LINK x.o y.o\n  F = 1\n\nbuild b: CC b.c\n  F = 2\nbuild all: phony a b\n");
         assert_eq!(b, sum("build all: phony b a\nbuild b: CC b.c\n  F = 2\n# x\nbuild a: LINK x.o y.o\n  F = 1\n"));

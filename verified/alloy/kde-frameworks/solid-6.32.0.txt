@@ -1,48 +1,64 @@
 alloy 2
 about package kde-frameworks/solid-6.32.0
 about compiler clang version 23.1.6
-about groups 97 of 104 C++ files in 21 groups, so 28 compiles
-about compared 55637 definitions, all the same before optimization
+about groups 97 of 104 C++ files in 22 groups, so 29 compiles
+about compared 55788 definitions, all the same before optimization
 about installed 111 files identical, 1 programs and libraries with 918 symbols compared, 0 problems
 program cd94ded1b84e832cd8d397475fa2f3d2193288cf2611737177378b101dcf069b /usr/lib/llvm/23/bin/clang-23
 program d3347a6dc30962a0af4722a39165c25bcdfb6fb06e64177ae7c41e92d242675e /usr/lib/llvm/23/lib64/libLLVM.so.23.1
 program 4d97b8a2b4ed3d8e58b27d426d29e4ffc900d87b0087aa1bb6a3a0e1b20eea60 /usr/lib/llvm/23/lib64/libclang-cpp.so.23.1
-build 4e06c873d3cbc08478355bc5fab93ddc9adbdd947b0ad3715d9efc33d00ddc1f WORK/solid-6.32.0_build/build.ninja
+build 20c57b10aa2d8cd9b6846ce726fa09310312fece42487cd47b5ee8e902be3abc WORK/solid-6.32.0_build/build.ninja
 flags eed9dbc47ac9e0af2f7e77ac7affa483a77f4ab92b1aa785c9a911f0b7330153 'clang++' '-DHAVE_DBUS' '-DKF6Solid_EXPORTS' '-DQT_CORE_LIB' '-DQT_DBUS_LIB' '-DQT_DEPRECATED_WARNINGS_SINCE=0x70000' '-DQT_DISABLE_DEPRECATED_BEFORE=0x60b00' '-DQT_GUI_LIB' '-DQT_NO_CAST_FROM_ASCII' '-DQT_NO_CAST_FROM_BYTEARRAY' '-DQT_NO_CAST_TO_ASCII' '-DQT_NO_DEBUG' '-DQT_NO_FOREACH' '-DQT_NO_KEYWORDS' '-DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT' '-DQT_NO_URL_CAST_FROM_STRING' '-DQT_STRICT_ITERATORS' '-DQT_USE_QSTRINGBUILDER' '-DQT_XML_LIB' '-DSOLID_DEPRECATED_WARNINGS_SINCE=0x0' '-DSOLID_DISABLE_DEPRECATED_BEFORE_AND_AT=0x0' '-D_GNU_SOURCE' '-D_LARGEFILE64_SOURCE' '-IWORK/solid-6.32.0_build/src/solid' '-IWORK/solid-6.32.0/src/solid' '-IWORK/solid-6.32.0/src/solid/devices' '-IWORK/solid-6.32.0/src/solid/devices/frontend' '-IWORK/solid-6.32.0/src/solid/..' '-IWORK/solid-6.32.0_build/src/solid/..' '-isystem' 'WORK/solid-6.32.0_build/src/solid/KF6Solid_autogen/include' '-isystem' '/usr/include/qt6/QtCore' '-isystem' '/usr/include/qt6' '-isystem' '/usr/lib64/qt6/mkspecs/linux-g++' '-isystem' '/usr/include/qt6/QtXml' '-isystem' '/usr/include/qt6/QtGui' '-isystem' '/usr/include/libmount' '-isystem' '/usr/include/blkid' '-isystem' '/usr/include/qt6/QtDBus' '-DQT_NO_DEBUG' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-fno-operator-names' '-fno-exceptions' '-Wno-gnu-zero-variadic-macro-arguments' '-Wall' '-Wextra' '-Wcast-align' '-Wchar-subscripts' '-Wformat-security' '-Wno-long-long' '-Wpointer-arith' '-Wundef' '-Wnon-virtual-dtor' '-Woverloaded-virtual' '-Werror=return-type' '-Werror=init-self' '-Werror=undef' '-Wvla' '-Wdate-time' '-pedantic' '-Wzero-as-null-pointer-constant' '-fdiagnostics-color=always' '-std=c++20' '-fPIC' '-fvisibility=hidden' '-fvisibility-inlines-hidden' '-fno-direct-access-external-data'
 flags f870187d6402d6f267a15d29aedb905fd29a92703f4d74e7612c2c12678d0d96 'clang++' '-DHAVE_DBUS' '-DQT_CORE_LIB' '-DQT_DBUS_LIB' '-DQT_DEPRECATED_WARNINGS_SINCE=0x70000' '-DQT_DISABLE_DEPRECATED_BEFORE=0x60b00' '-DQT_NO_CAST_FROM_ASCII' '-DQT_NO_CAST_FROM_BYTEARRAY' '-DQT_NO_CAST_TO_ASCII' '-DQT_NO_DEBUG' '-DQT_NO_FOREACH' '-DQT_NO_KEYWORDS' '-DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT' '-DQT_NO_URL_CAST_FROM_STRING' '-DQT_STRICT_ITERATORS' '-DQT_USE_QSTRINGBUILDER' '-DSOLID_DEPRECATED_WARNINGS_SINCE=0x0' '-DSOLID_DISABLE_DEPRECATED_BEFORE_AND_AT=0x0' '-D_GNU_SOURCE' '-D_LARGEFILE64_SOURCE' '-IWORK/solid-6.32.0_build/src/tools/solid-hardware' '-IWORK/solid-6.32.0/src/tools/solid-hardware' '-IWORK/solid-6.32.0/src/solid/..' '-IWORK/solid-6.32.0_build/src/solid/..' '-IWORK/solid-6.32.0_build/src/solid' '-IWORK/solid-6.32.0/src/solid' '-isystem' 'WORK/solid-6.32.0_build/src/tools/solid-hardware/solid-hardware6_autogen/include' '-isystem' '/usr/include/qt6/QtCore' '-isystem' '/usr/include/qt6' '-isystem' '/usr/lib64/qt6/mkspecs/linux-g++' '-isystem' '/usr/include/qt6/QtDBus' '-DQT_NO_DEBUG' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-fno-operator-names' '-fno-exceptions' '-Wno-gnu-zero-variadic-macro-arguments' '-Wall' '-Wextra' '-Wcast-align' '-Wchar-subscripts' '-Wformat-security' '-Wno-long-long' '-Wpointer-arith' '-Wundef' '-Wnon-virtual-dtor' '-Woverloaded-virtual' '-Werror=return-type' '-Werror=init-self' '-Werror=undef' '-Wvla' '-Wdate-time' '-pedantic' '-Wzero-as-null-pointer-constant' '-fdiagnostics-color=always' '-std=c++20' '-fvisibility=hidden' '-fvisibility-inlines-hidden' '-fno-direct-access-external-data'
-group 0 3b74adbef98254e4cc0e1b8a2ee52e0bcc59d3a345665fd706590cf5acaa6ec7 plain WORK/solid-6.32.0_build
+group 0 353effe99ac1e53c097a3351901fc078790a212f9d1dea14b1af41807c31a98b plain WORK/solid-6.32.0_build
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/device.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/device.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/devicemanager.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/devicemanager.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/deviceinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/deviceinterface.cpp'
+group 0 997f91e9f4e6a0c96e9e0073f55eb79caff0950e2a98508af9fc372542cc39e2 plain WORK/solid-6.32.0_build
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/block.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/block.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/camera.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/camera.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/opticaldrive.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/opticaldrive.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/device.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/device.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/deviceinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/deviceinterface.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/devicemanager.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/devicemanager.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/genericinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/genericinterface.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/networkshare.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/networkshare.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/opticaldisc.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/opticaldisc.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/portablemediaplayer.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/portablemediaplayer.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/processor.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/processor.cpp'
+group 0 f1cd5f95cd6ee0fa174e52977f63e4fbb5eca022650f56fb79191024cb00c156 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/storagedrive.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/storagedrive.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/storagevolume.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/storagevolume.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/storageaccess.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/storageaccess.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/shared/rootdevice.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/shared/rootdevice.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/shared/cpufeatures.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/shared/cpufeatures.cpp'
-group 0 3bc569bc6963e6d8ed1fbed79586bc127260b344036f39b812a729014f4196bf plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices_debug.cpp.o' 'WORK/solid-6.32.0_build/src/solid/devices_debug.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakebattery.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakebattery.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakeblock.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakeblock.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakecamera.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakecamera.cpp'
+group 0 9beba29bd48c6afdf4c0ceef69977dd4e6cf75512d3308dbd49898dfe3f55299 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakecdrom.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakecdrom.cpp'
-group 0 f812fdde0df0affadd455eaee980e7057b63215100b85c64ab86c0c208a23533 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakedevice.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakedevice.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakedeviceinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakedeviceinterface.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakegenericinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakegenericinterface.cpp'
+group 0 0770d1cb6de85726c7328a59533104728c0fb1a1f64d9f3c2b874b14534a8586 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakemanager.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakemanager.cpp'
-group 0 c27ec8466043f73e83996d7ded8639008708b618591201540879cc1887d4d8a0 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakenetworkshare.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakenetworkshare.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakeopticaldisc.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakeopticaldisc.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakeportablemediaplayer.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakeportablemediaplayer.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakeprocessor.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakeprocessor.cpp'
+group 0 155c8864a8e0f45c7e6d1369f8a9486f6b95204aa80c109f942e305167e3ff32 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakestorage.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakestorage.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakestorageaccess.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakestorageaccess.cpp'
-group 0 d06eba711e1c194467fe0e81d3d2e7dff35c848615f7a2e0250eda7873841ac8 plain WORK/solid-6.32.0_build
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakevolume.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakevolume.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevdevice.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevdevice.cpp'
+group 0 e6a9535a7b9dad6051eca684b40aea67445bc953b19ec63517fa1a2730b77b37 plain WORK/solid-6.32.0_build
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevmanager.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevmanager.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevdeviceinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevdeviceinterface.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevgenericinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevgenericinterface.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/cpuinfo.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/cpuinfo.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/cpuinfo_arm.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/cpuinfo_arm.cpp'
+group 0 48d3ee3f299120418924e3b24d120c31729892cad86b71ad21266248b95a760e plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevprocessor.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevprocessor.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevcamera.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevcamera.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevportablemediaplayer.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevportablemediaplayer.cpp'
@@ -55,26 +71,25 @@ member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fstab/fstabdevice.cpp
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fstab/fstabnetworkshare.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fstab/fstabnetworkshare.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fstab/fstabstorageaccess.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fstab/fstabstorageaccess.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fstab/fstabhandling.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fstab/fstabhandling.cpp'
-group 0 f5113eeb5b3f31cc51f74e490e77781bc9691b21667fd4aab903001440b275ae plain WORK/solid-6.32.0_build
+group 0 392000f4fa124f835018d3e2c79be0e92ae253d14224fec190a776d50258ec20 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fstab/fstabwatcher.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fstab/fstabwatcher.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/device.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/device.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/genericinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/genericinterface.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/opticaldrive.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/opticaldrive.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/fstab_debug.cpp.o' 'WORK/solid-6.32.0_build/src/solid/fstab_debug.cpp'
 group 0 cac9f633f8d270601aa570291ded36be331f1839b277fbcc9f6859108c62ae1e plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/udisksdevice.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/udisksdevice.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/udisksblock.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/udisksblock.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/udisksstoragevolume.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/udisksstoragevolume.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/udisksdeviceinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/udisksdeviceinterface.cpp'
-group 0 6112b356ef0e19ecf7370db1f388718d53ceaae57edee07d791cea6d766b1a0a plain WORK/solid-6.32.0_build
+group 0 b4845075761eb5c7a2f2ebb5780efa4e7be6a9d0fe9dd7222b72ca316a0c9dc3 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/udisksopticaldisc.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/udisksopticaldisc.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/udisksopticaldrive.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/udisksopticaldrive.cpp'
+group 0 f9a830de3785779a4810e5a480255fafbfc989448e511816046f2325a73fc710 plain WORK/solid-6.32.0_build
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/battery.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/battery.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/udisksstoragedrive.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/udisksstoragedrive.cpp'
-group 0 f08ec639ccd97d125c8711039d056f4902b36147a297b5bb32ffdcc8ab97e846 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/udisksstorageaccess.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/udisksstorageaccess.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/udisksgenericinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/udisksgenericinterface.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/udisksutils.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/udisksutils.cpp'
-group 0 da31ca3168db46539403e41cd12eccb708b175f13926dd508c6b98154dca379c plain WORK/solid-6.32.0_build
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/opticaldrive.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/opticaldrive.cpp'
+group 0 33db6b9b940d9379d9b586ab62e0fafbf829cfa90608a5484f05b5a4702dfcea plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udisks2/dbus/manager.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udisks2/dbus/manager.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/udisks_debug.cpp.o' 'WORK/solid-6.32.0_build/src/solid/udisks_debug.cpp'
 group 0 ffa11457c14b75191ed48a0aec5f471d01cebe8b808fa9580f4b7fecccfa75e3 plain WORK/solid-6.32.0_build
@@ -91,40 +106,26 @@ member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/kdeconnect/kdeconnect
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/kdeconnect/kdeconnectbattery.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/kdeconnect/kdeconnectbattery.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/kdeconnect/kdeconnectdeviceinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/kdeconnect/kdeconnectdeviceinterface.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/kdeconnect/kdeconnectportablemediaplayer.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/kdeconnect/kdeconnectportablemediaplayer.cpp'
-group 0 f38a4266b606cdc92be10515066e249b4b5fff9117a28d44ac64e9bb8303ce2a plain WORK/solid-6.32.0_build
+group 0 5ba91ca4b4665c01cf6a4581acf7322ae86a1c8fbc2e382ce04be8cbcb375b82 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/KF6Solid_autogen/mocs_compilation.cpp.o' 'WORK/solid-6.32.0_build/src/solid/KF6Solid_autogen/mocs_compilation.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/managerbase.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/managerbase.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/predicateparse.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/predicateparse.cpp'
-group 0 07a169118aa0e0c711438f465ba3b6e8ef72506cbee318176d8305a07dcf6f88 plain WORK/solid-6.32.0_build
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/devicemanager.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/devicemanager.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/deviceinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/deviceinterface.cpp'
-group 0 6e00f9b78fde471d8d1e781df67ce50857f949a692bef4d8ddb368ef1779fa13 plain WORK/solid-6.32.0_build
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/predicate.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/predicate.cpp'
+group 0 457155b963d4f862d755697c6561644976ae6513c7d785c076fa126c6ac41de9 plain WORK/solid-6.32.0_build
+member 'src/solid/CMakeFiles/KF6Solid.dir/ECMQmLoader-solid6_qt.cpp.o' 'WORK/solid-6.32.0_build/src/solid/ECMQmLoader-solid6_qt.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/genericinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/genericinterface.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/block.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/block.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/storagedrive.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/storagedrive.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/storageaccess.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/storageaccess.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/camera.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/camera.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/portablemediaplayer.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/portablemediaplayer.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/device.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/device.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevmanager.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevmanager.cpp'
-group 0 2ce89740e78379f4e3f5fa8d9b276c083e4da8892e052478ad7ec47666e4b506 plain WORK/solid-6.32.0_build
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/predicate.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/predicate.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/battery.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/battery.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/block.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/block.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/camera.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/camera.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/opticaldrive.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/opticaldrive.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/ifaces/deviceinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/ifaces/deviceinterface.cpp'
-group 0 a4445b039412880db2b27ae177626b7d00c5475e7de7e0d3c1465e4254b78fa6 plain WORK/solid-6.32.0_build
-member 'src/solid/CMakeFiles/KF6Solid.dir/ECMQmLoader-solid6_qt.cpp.o' 'WORK/solid-6.32.0_build/src/solid/ECMQmLoader-solid6_qt.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/fakehw/fakevolume.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/fakehw/fakevolume.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevdevice.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevdevice.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevdeviceinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevdeviceinterface.cpp'
-member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/udev/udevgenericinterface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/udev/udevgenericinterface.cpp'
 group 0 a3822fbf89f8960d620638a44ef42c07e4521c1ffd6dbb69584b713c5b13dc58 plain WORK/solid-6.32.0_build
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/kdeconnect/kdeconnectutils.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/kdeconnect/kdeconnectutils.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/kdeconnect/dbus/kdeconnect_daemon_interface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/kdeconnect/dbus/kdeconnect_daemon_interface.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/kdeconnect/dbus/kdeconnect_device_interface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/kdeconnect/dbus/kdeconnect_device_interface.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/devices/backends/kdeconnect/dbus/kdeconnect_device_battery_interface.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/backends/kdeconnect/dbus/kdeconnect_device_battery_interface.cpp'
 member 'src/solid/CMakeFiles/KF6Solid.dir/kdeconnect_debug.cpp.o' 'WORK/solid-6.32.0_build/src/solid/kdeconnect_debug.cpp'
+group 0 84416f200223369742d4d0726ab742799111b2b4e74b83bb1e37922ae402f538 plain WORK/solid-6.32.0_build
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/storageaccess.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/storageaccess.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/camera.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/camera.cpp'
+member 'src/solid/CMakeFiles/KF6Solid.dir/devices/frontend/portablemediaplayer.cpp.o' 'WORK/solid-6.32.0/src/solid/devices/frontend/portablemediaplayer.cpp'
 group 1 f402d65e2218780fd6cf34dc073a8ae34e19a3867376bdfac07b450bc0e87887 plain WORK/solid-6.32.0_build
 member 'src/tools/solid-hardware/CMakeFiles/solid-hardware6.dir/solid-hardware.cpp.o' 'WORK/solid-6.32.0/src/tools/solid-hardware/solid-hardware.cpp'
 member 'src/tools/solid-hardware/CMakeFiles/solid-hardware6.dir/solid-hardware6_autogen/mocs_compilation.cpp.o' 'WORK/solid-6.32.0_build/src/tools/solid-hardware/solid-hardware6_autogen/mocs_compilation.cpp'

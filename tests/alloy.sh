@@ -35,7 +35,9 @@ int main() { std::printf("%d %d %d %d %d %d %d %d\n", fb(), fc(), fd(), fe(), ff
 	{
 		printf 'rule cxx\n  command = "%s" $flags -O2 -fPIC "-I%s/src/first" "-I%s/src/second" -I. -MD -MT $out -MF $out.d -o $out -c "%s/src/$name.cpp"\n  depfile = $out.d\n  deps = gcc\n' "$BIN/alloycc++" "$1" "$1" "$1"
 		printf 'rule link\n  command = clang++ -shared -o $out $in\nrule ar\n  command = rm -f $out && ar rcs $out $in\nrule exe\n  command = clang++ -o $out $in -Wl,-rpath,.\nrule gen\n  command = echo "#define MADE 7" > $out\n'
-		echo "build made.h: gen"
+		# CMake names such a file after the whole path of the build directory.
+		printf 'rule auto\n  command = touch $out && echo "$out: %s/src/a.cpp" > $depfile\n  depfile = CMakeFiles/d/%s.d\nbuild auto.stamp: auto\n' "$s" "$(sha256sum <<< "$1" | cut -d' ' -f1)"
+		echo "build made.h: gen"; mkdir -p "$1/b/CMakeFiles/d"
 		for f in a b c d e f g h s t u main; do printf 'build %s.o: cxx %s/src/%s.cpp || made.h\n  name = %s\n' $f "$s" $f $f; done
 		echo "build lib.so: link a.o b.o c.o d.o e.o f.o g.o h.o"; echo "build libs.a: ar s.o t.o u.o"; echo "build prog: exe main.o lib.so libs.a"
 	} > "$1/b/build.ninja"
@@ -63,6 +65,12 @@ is "... no group was compiled file by file" "$(cat "$W/to/singly" 2>/dev/null)" 
 is "... groups were used" "$([[ $(calls) -gt 1 ]] && echo yes)" yes
 touch "$W/w/src/common.h"; build > /dev/null; is "everything compiled again later: still the same" "$(run)" "$good"
 lead=$(awk '/^member/ { gsub("\x27", ""); print $2; exit }' "$W/record"); rm "$W/w/b/$lead"; build > /dev/null; is "one object made again: still the same" "$(run)" "$good"
+
+# Portage builds in another directory than compare-package.sh.
+(W="$W/another place/that is deeper"; mkdir -p "$W"; project "$W/w"; cp "${W%/*/*}/record" "$W/record"; plan; build > "$W/log" || tail -5 "$W/log"; run > "$W/run"; ls "$W/to" | grep -c '\.cpp$' > "$W/calls"; cat "$W/to/singly" 2>/dev/null) > "$W/elsewhere" 2>&1
+E="$W/another place/that is deeper"; has "in another directory: the record fits" "$(< "$W/elsewhere")" " files in "
+is "... it does the same" "$(cat "$E/run")" "$good"; is "... with groups" "$([[ $(cat "$E/calls") -gt 1 ]] && echo yes)" yes
+is "... and none compiled file by file" "$(grep -vc ' files in ' "$W/elsewhere")" 0; rm -rf "$W/another place"
 
 refused() { local out; out=$(plan); [[ ! -e $W/to/out ]] && has "$1" "$out" "$2" || bad "$1" "$out"; }
 fresh; echo '// more' >> "$W/w/src/common.h"; refused "a changed header" "the record is stale: WORK/src/common.h changed"

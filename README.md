@@ -1,60 +1,33 @@
 # oxide-suite
 
-Three tools that make Gentoo build C++ packages from source in less time, on one computer:
+Three tools that make Gentoo build packages from source in less time, on one computer.
 
-- **`lockjaw`** lets all packages that are being compiled share one pool of job slots, and
-  starts no more jobs than there is memory for.
-- **`hemod`** compiles the headers that many files share only once per package, and keeps them
-  in memory until the package is built. It has [its own page](hemod/README.md).
-- **`alloy`** compiles C++ files in groups, so that headers are read once for each group. Only
-  groups that were checked to mean the same as their files alone are used.
-
-Nothing runs in the background between builds, nothing is sent anywhere, and a check can't be
-skipped. Each tool does nothing until it is turned on for a package.
-
-| | Good for | State |
+| | What it does | Best for |
 |---|---|---|
-| `lockjaw` | several packages at once, or little memory | in use on one computer, for all packages |
-| `hemod` | computers with 4 to 8 threads, and versions that are built several times | in use on two computers, for two packages |
-| `alloy` | versions that are built several times on the same system | works in tests, not in use |
+| **`lockjaw`** | All packages that are being compiled share one pool of job slots. No more jobs start than there is memory for. | several packages at once, or little memory |
+| **`hemod`** | Compiles the headers that many C++ files share only once per package, and keeps them in memory until the package is built. | 4 to 8 threads, and versions that you build several times |
+| **`alloy`** | Compiles C++ files in groups, so that each group reads its headers only once. | C++ packages that you build several times on the same system |
 
-`lockjaw` can be used together with either of the others. For one package, use either `hemod`
-or `alloy`: both save the reading of headers.
+Each tool does nothing until you turn it on. Nothing runs between builds, and nothing is sent
+anywhere. `hemod` and `alloy` only do something for packages that were compared with a normal
+build first, and stop by themselves when anything that comparison depends on has changed.
 
-The rest of this page is about `lockjaw` and `alloy`. Why they are the way they are, and what
-was left out: [docs/PLAN.md](docs/PLAN.md).
+**If you only try one, take `lockjaw`.** It works with any compiler and needs no preparation.
+The other two need Clang, and a comparison for each new version of a package that takes longer
+than two builds. `lockjaw` works together with either of them. For one package, use `hemod` or
+`alloy`, not both.
 
-Builds with Ninja, Make and Cargo take their jobs from `lockjaw`'s pool. Go doesn't, but builds
-as before.
+## State
+
+This is young. It was all made in the last days of 2026, and tested on few computers.
+
+- **`lockjaw`** is turned on for all packages on one desktop. Two packages were installed with
+  it so far. The others were built in scratch directories.
+- **`hemod`** is installed on that desktop and on a ThinkPad T480, and turned on for two
+  packages. It has [its own page](hemod/README.md) with all the details.
+- **`alloy`** was only tried in scratch directories. No package was installed with it yet.
 
 ## Results
-
-### `alloy`
-
-Time of the compile phase, normal and in groups. Both are built with Clang, on a desktop with
-32 threads. The builds with 8 jobs are closer to a laptop, but a laptop will need longer.
-
-| Package | 8 jobs | in groups | | 32 jobs | in groups | |
-|---|---|---|---|---|---|---|
-| KWin 6.7.6 | 244.7 s | 110.8 s | 2.2x | 114.3 s | 63.2 s | 1.8x |
-| Protobuf 31.1 | 69.5 s | 29.7 s | 2.3x | 34.0 s | 16.4 s | 2.1x |
-| HarfBuzz 12.3.2 | 36.1 s | 21.3 s | 1.7x | 23.9 s | 19.7 s | 1.2x |
-| Poppler 26.09.0 | 33.6 s | 18.7 s | 1.8x | 15.6 s | 11.2 s | 1.4x |
-| Solid 6.32.0 | 24.0 s | 10.5 s | 2.3x | 12.9 s | 7.7 s | 1.7x |
-| KWidgetsAddons 6.32.0 | 22.1 s | 9.5 s | 2.3x | 11.0 s | 6.6 s | 1.7x |
-
-Each was measured once, and KWin with 32 jobs twice. In every build, the exported symbols and needed libraries of all
-programs were as without groups, and all other files were identical. Inline functions can
-differ: whether a copy is left depends on the optimizer.
-
-**When it pays off.** Each new version of a package needs its groups to be found again, and
-that takes longer than one build saves on the same computer: about 5 minutes for KWin, to
-save 1 to 2. So `alloy` is for packages that are built several times on the same system.
-
-It is no good for making builds on a slower computer faster. To find the groups, the fast one
-has to build the whole package with the other's compiler, headers and options. That gives a
-finished package, which the slower one can install in seconds. Portage can do that already
-(`buildpkg` and a binary package host).
 
 ### `lockjaw`
 
@@ -65,60 +38,135 @@ Poppler and Protobuf at the same time, each with 32 jobs, with a limit of 8 GB f
 | without `lockjaw` | 23.8 s | 6 compiles killed, both packages failed |
 | with `lockjaw` | 50.1 s | both finished, at most 5.5 GB used |
 
-Poppler, Protobuf and Solid at the same time with `-j32 -l34`, and enough memory: 70.6 s
-without `lockjaw`, and 61.6 s with it (one run each). At the tightest moment, 7 GB more memory
-were free. For one package alone it costs nothing that can be measured: Solid takes 13.2 s
-with and without it (three builds each).
+With enough memory, it saves less. Poppler, Protobuf and Solid at the same time with `-j32 -l34`
+took 70.6 s without it and 61.6 s with it (one run each), and left 7 GB more memory free at the
+tightest moment. One package alone gets no faster, and no slower: Solid takes 13.2 s both ways.
 
-64 small programs instead of compiles, with a limit of 4 GB for all of them. A quarter use
-1000 MB each, and the others 150 MB:
+### `hemod`
 
-| | Time | |
-|---|---|---|
-| 16 jobs | 6.9 s | 8 to 9 of them killed |
-| 8 jobs | 13.9 s | all finished |
-| 4 jobs | 26.5 s | all finished |
-| 16 jobs with `lockjaw` | 12.5 to 14.3 s | all finished |
+Compile and install phases together, on a ThinkPad T480 with 4 cores and 8 threads:
 
-## How `alloy` is used
+| Package | Clang | with `hemod` | |
+|---|---|---|---|
+| KWidgetsAddons 6.32.0 | 139.0 s | 61.2 s | 2.3x |
+| Solid 6.32.0 | 145.9 s | 73.3 s | 2.0x |
+| KCoreAddons 6.32.0-r1 | 78.7 s | 52.6 s | 1.5x |
+| Baloo 6.32.0 | 162.4 s | 112.1 s | 1.4x |
+| KArchive 6.32.0 | 23.3 s | 21.7 s | 1.1x |
 
-1. `tests/compare-package.sh --record FILE.ebuild` finds the groups of one version of a
-   package. It builds the package with and without them, as a normal user in a scratch
-   directory, and compares everything that would be installed. If all is well, it writes a
-   record to `verified/alloy/`.
-2. The record goes to `/etc/portage/alloy.verified/`, and a line `CATEGORY/PACKAGE-VERSION` to
-   `/etc/portage/alloy.allow`.
-3. The package gets `CXX="alloycc++"` and `ALLOY_ENABLE="yes"` in an env file.
+With many cores it helps less, and small packages can get slower. Of 271 packages that were
+looked at, half get no shared headers at all. Of the 135 that were compared, 121 came out
+byte for byte the same as with Clang alone. Only such packages may use it.
 
-If the compiler, its options, a build step or a header is different later, the record is
-stale. Then the package builds without groups, and Portage shows a warning with the reason.
+### `alloy`
 
-Only Clang and Ninja are supported. `alloy show FILE.ll NAME` shows how a function is compared.
+The compile phase only, with Clang, on a desktop with 32 threads:
 
-## How `lockjaw` is used
+| Package | 8 jobs | in groups | | 32 jobs | in groups | |
+|---|---|---|---|---|---|---|
+| KWin 6.7.6 | 244.7 s | 110.8 s | 2.2x | 114.3 s | 63.2 s | 1.8x |
+| Protobuf 31.1 | 69.5 s | 29.7 s | 2.3x | 34.0 s | 16.4 s | 2.1x |
+| HarfBuzz 12.3.2 | 36.1 s | 21.3 s | 1.7x | 23.9 s | 19.7 s | 1.2x |
+| Poppler 26.09.0 | 33.6 s | 18.7 s | 1.8x | 15.6 s | 11.2 s | 1.4x |
+| Solid 6.32.0 | 24.0 s | 10.5 s | 2.3x | 12.9 s | 7.7 s | 1.7x |
+| KWidgetsAddons 6.32.0 | 22.1 s | 9.5 s | 2.3x | 11.0 s | 6.6 s | 1.7x |
 
-`LOCKJAW_ENABLE="yes"` in `make.conf`, or in an env file for some packages. It takes the number
-of jobs from `MAKEOPTS`. GNU Make 4.4, Ninja 1.13 and Cargo use the shared pool. Others still
-see the number of jobs, and use that as before.
+Each was measured once, and KWin with 32 jobs twice. The programs are not byte for byte the
+same as without groups, because the optimizer sees more at once. What is the same: the code
+before optimization, the exported symbols, the needed libraries, and all other files.
 
-## Building, installing and testing
+HarfBuzz can't be turned on yet: one of its groups needs a source that the build only makes
+later. That group was compiled file by file, and so there is no record for the package.
 
-    make            # needs Rust 1.90; no other crates are downloaded
+**Finding the groups takes longer than one build saves:** about 5 minutes for KWin, to save 1 to 2
+each time. So it only pays off if you build the same version several times on the same system.
+
+`hemod` has the same limit. On the T480, comparing KWidgetsAddons paid off after the fifth
+build. Neither is the way to help a slow computer with a fast one: a fast one can build the
+finished package for it, and Portage can already install that (`buildpkg` and a binary package host).
+
+## What they need
+
+| | `lockjaw` | `hemod` | `alloy` |
+|---|---|---|---|
+| Compiler | any | Clang, tested with 23 | Clang, tested with 23 |
+| Build tool | GNU Make 4.4, Ninja 1.13 or Cargo take their jobs from the pool. Others, such as Go, build as before. | Ninja | Ninja |
+| Per package | nothing | a record that fits this system | a record that fits this system |
+
+They were only tested on Gentoo on x86-64 with glibc. Building them needs Rust 1.90 or newer, and
+downloads nothing.
+If your system uses GCC, a package with `hemod` or `alloy` is built with Clang instead.
+
+## Installing
+
+    make            # builds all three
     make install    # as root, to /usr/local. Changes nothing in /etc/portage
 
-This is for all three tools. `make -C hemod` and `make -C hemod install` are for `hemod` alone.
+For `hemod` alone, use `make -C hemod` and `make -C hemod install`.
 
-To turn on `lockjaw` or `alloy`, add `source /usr/local/share/oxide/bashrc` to
-`/etc/portage/bashrc`, and set the variables above. The line has to be after any hooks of your
-own and before the line of `hemod`, or `hemod` would run twice. To turn them off, remove both
-again. `make uninstall` removes all three tools. `alloy learn` runs from this directory, and isn't needed where packages are
-only built.
+### Turning on `lockjaw`
 
-    make check
+1. Add this line to `/etc/portage/bashrc`. It has to be below any hooks of your own, and above
+   the line of `hemod` if you use that, or `hemod` would run twice:
+
+       source /usr/local/share/oxide/bashrc
+
+2. Add `LOCKJAW_ENABLE="yes"` to `/etc/portage/make.conf`. For some packages only, put it into
+   an env file for them instead.
+
+It takes the number of jobs from `MAKEOPTS`. The build log then has a line such as
+`lockjaw: 182 jobs seen, up to 32 at once, the largest used 381 MiB`.
+
+### Turning on `hemod`
+
+Its page has [the steps](hemod/README.md#try-it-on-your-system).
+
+### Turning on `alloy`
+
+It uses the same line in `bashrc` as `lockjaw`. Then, for each version of a package:
+
+1. As a normal user, find its groups. This builds the package with and without them in a scratch
+   directory, and compares what would be installed:
+
+       tests/compare-package.sh --record /var/db/repos/gentoo/CATEGORY/PACKAGE/PACKAGE-VERSION.ebuild
+
+2. If that ends with 0 problems, turn it on as root:
+
+       mkdir -p /etc/portage/alloy.verified/CATEGORY /etc/portage/env /etc/portage/package.env
+       cp verified/alloy/CATEGORY/PACKAGE-VERSION.txt /etc/portage/alloy.verified/CATEGORY/
+       echo 'CATEGORY/PACKAGE-VERSION' >> /etc/portage/alloy.allow
+       printf 'CC="clang"\nCXX="alloycc++"\nALLOY_ENABLE="yes"\n' > /etc/portage/env/alloy.conf
+       echo '=CATEGORY/PACKAGE-VERSION alloy.conf' >> /etc/portage/package.env/alloy
+
+The records in `verified/alloy` are from the desktop above and only fit that system. When a
+record doesn't fit any more, the package builds without groups, and Portage shows a warning
+with the reason.
+
+### Turning them off
+
+Remove the lines and settings from `/etc/portage` first, or packages that name `hemocc++` or
+`alloycc++` no longer find a compiler. Then run `make uninstall` as root. It removes all three.
+What `lockjaw` remembers about packages is in `/var/cache/lockjaw`.
+
+## Tests
+
+As a normal user. None of them changes the system.
+
+    make check                # the Rust parts of all three
     tests/lockjaw.sh
-    tests/alloy.sh
-    tests/hooks.sh
-    tests/portage-root.sh     # emerge as root, in a private user namespace
     tests/lockjaw-memory.sh   # needs a systemd user session, and about 4 GB of memory
+    tests/alloy.sh
+    tests/hooks.sh            # the hooks of all three together
+    tests/portage-root.sh     # emerge as root, in a private user namespace
 
-`hemod` has [its own tests](hemod/README.md#run-the-tests).
+`hemod` has [more of its own](hemod/README.md#run-the-tests).
+
+## Where things are
+
+- `crates/`: `lockjaw` and `alloy`, `portage/`: their hooks, `verified/alloy/`: the records
+- `hemod/`: all of `hemod`, with its own documents, tests and records
+- [docs/PLAN.md](docs/PLAN.md): how `lockjaw` and `alloy` work, why, and what was left out
+- [hemod/docs/PLAN.md](hemod/docs/PLAN.md): the same for `hemod`, with all its measurements
+
+Problems and open questions are in the [issues](https://github.com/implicitF/oxide-suite/issues).
+Please don't report problems to Gentoo for packages that were built with one of these tools.

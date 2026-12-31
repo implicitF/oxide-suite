@@ -1,5 +1,7 @@
 # hemod
 
+Part of [oxide-suite](../README.md). All commands on this page run from this directory, `hemod/`.
+
 Faster C++ package builds on Gentoo, using precompiled headers that live only as long as one ebuild's compile phase.
 
 Many C++ packages re-read the same Qt and standard library headers in every file. `hemod` compiles those headers once per package, keeps the result in RAM (`/dev/shm`), hands it to every matching compile, and deletes it when the phase ends.

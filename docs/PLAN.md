@@ -1,4 +1,6 @@
-# Plan and decisions
+# Plan and decisions for `lockjaw` and `alloy`
+
+`hemod` has [its own](../hemod/docs/PLAN.md).
 
 The first plan had four tools: `oxide`, `lockjaw`, `weld` and `alloy`. Its rules stay as they
 are: everything on one computer, nothing left running, records that go stale, no way to skip
@@ -55,7 +57,13 @@ included by their whole path, and `-fmacro-prefix-map` gives `__FILE__` its usua
 in the check, the wrapper compiles its files one by one and joins them with `ld -r`.
 
 **What a record locks:** the compiler and its libraries, what Clang makes of the options on
-this processor, every step in `build.ninja`, and every file that a group reads.
+this processor, every step in `build.ninja`, and every file that a group reads. The directory
+that the package is built in can be another one. CMake names some files after its path, so those
+names don't count, and neither does the path of Portage's directory for temporary files.
+
+**A source that the build makes itself** may not be there yet when its group is compiled for
+another file. Then the group is compiled file by file, and `compare-package.sh` writes no
+record. HarfBuzz has one such group.
 
 **Only Clang** can be checked in this way. A computer that builds with GCC can still use
 `alloy` for chosen packages, which are then built with Clang, as with `hemod`.
