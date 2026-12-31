@@ -51,8 +51,10 @@ Poppler and Protobuf at the same time, each with 32 jobs, with a limit of 8 GB f
 | without `lockjaw` | 23.8 s | 6 compiles killed, both packages failed |
 | with `lockjaw` | 50.1 s | both finished, at most 5.5 GB used |
 
-With enough memory it costs nothing that can be measured: Solid takes 13.2 s with and without
-it (three builds each).
+Poppler, Protobuf and Solid at the same time with `-j32 -l34`, and enough memory: 70.6 s
+without `lockjaw`, and 61.6 s with it (one run each). At the tightest moment, 7 GB more memory
+were free. For one package alone it costs nothing that can be measured: Solid takes 13.2 s
+with and without it (three builds each).
 
 64 small programs instead of compiles, with a limit of 4 GB for all of them. A quarter use
 1000 MB each, and the others 150 MB:
