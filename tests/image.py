@@ -47,9 +47,12 @@ for n in sorted(a.keys() & b.keys()):
             symbols += len(g[0])
             strong = lambda s: {x for x in s if x[1] not in "UwvWV"}
             bad += [f"{n}: {s} ({t}) {'new' if (s, t) in g[0] else 'gone'}" for s, t in sorted(strong(f[0]) ^ strong(g[0]))]
-            # Copies of inline functions: whether one is left depends on the optimizer.
-            weak = (f[0] ^ g[0]) - strong(f[0]) - strong(g[0])
-            notes += [f"{n}: {len(weak)} copies of inline functions or needed symbols differ"] if weak else []
+            # Copies of inline functions: whether one is left depends on the optimizer. If one
+            # is gone, a library that is used can have it. The linker made sure of that.
+            weak = {s for s, t in f[0] ^ g[0] if t in "WVwv"}
+            needs = {s for s, t in g[0] - f[0] if t == "U"} - {s for s, _ in f[0]}
+            notes += [f"{n}: {len(weak)} copies of inline functions differ"] if weak else []
+            notes += [f"{n}: newly needs {s}" for s in sorted(needs)]
             bad += [f"{n}: {' '.join(d)} {'new' if d in g[1] else 'gone'}" for d in sorted(f[1] ^ g[1])]
             bad += [f"{n}: another loader"] if f[2] != g[2] else []
         elif p[:7] == b"!<arch>":

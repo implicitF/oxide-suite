@@ -4,7 +4,7 @@
 //! are. A group is only taken if it compiles, and if its code is the same as that of its
 //! files. If not, the files that are to blame are taken out and get other neighbours.
 
-use crate::build::Compile;
+use crate::build::{Compile, Uses};
 use crate::ir::{self, Meaning};
 use oxide_core::{in_parallel, words};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -130,12 +130,12 @@ pub fn join(dir: &str, path: &str) -> String {
     format!("/{}", parts.join("/"))
 }
 
-pub fn learn(files: &[Compile], uses: &[HashMap<String, Vec<(usize, usize)>>], dir_of: &[usize], took: &[f64], tmp: &str, s: &Settings, say: &dyn Fn(String)) -> Result<Learned, String> {
+pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], tmp: &str, s: &Settings, say: &dyn Fn(String)) -> Result<Learned, String> {
     let mut notes: BTreeMap<&'static str, usize> = BTreeMap::new();
     // Files belong together if they have the same flags and go into the same things.
     let mut kinds: BTreeMap<(usize, bool, &[String], Vec<usize>), Vec<usize>> = BTreeMap::new();
     let mut seen = HashSet::new();
-    let place = |i: usize| uses[dir_of[i]].get(&files[i].out);
+    let place = |i: usize| uses[dir_of[i]].of.get(&files[i].out);
     for (i, f) in files.iter().enumerate() {
         match place(i) {
             Some(u) if !u.is_empty() && seen.insert((dir_of[i], &f.out)) => kinds.entry((dir_of[i], f.modules, &f.flags, u.iter().map(|x| x.0).collect())).or_default().push(i),
@@ -153,6 +153,9 @@ pub fn learn(files: &[Compile], uses: &[HashMap<String, Vec<(usize, usize)>>], d
         check_steady(compiler, tmp)?;
     }
     say(format!("{} of {} compiles could be in a group; compiling each alone", wanted.len(), files.len()));
+    // The longest first, so that none is left for the end.
+    let mut wanted = wanted;
+    wanted.sort_by(|a, b| took[*b].total_cmp(&took[*a]));
     let alone = in_parallel(&wanted, s.jobs, |i| (*i, compile(&files[*i].dir, &files[*i].flags, &files[*i].source, &format!("{tmp}/s{i}"))));
     let mut meaning: HashMap<usize, Meaning> = HashMap::new();
     for (i, r) in alone {
@@ -174,8 +177,36 @@ pub fn learn(files: &[Compile], uses: &[HashMap<String, Vec<(usize, usize)>>], d
         group.len() + more.len() <= s.most && base + time <= limit
     };
 
+    // What runs before main must keep its order among all files of a library. The code of a
+    // group goes where the first such file of it is, so between that one and the last one
+    // there must be none from outside.
+    let starts = |i: usize| meaning.get(&i).is_none_or(|m| !m.starts.is_empty());
+    let ranks: HashMap<usize, usize> = HashMap::from_iter({
+        let mut by_step: BTreeMap<(usize, usize), Vec<(usize, usize)>> = BTreeMap::new();
+        for (i, f) in files.iter().enumerate() {
+            for (step, at) in uses[dir_of[i]].of.get(&f.out).into_iter().flatten().take(1) {
+                by_step.entry((dir_of[i], *step)).or_default().push((*at, i));
+            }
+        }
+        let mut ranks = Vec::new();
+        for list in by_step.values_mut() {
+            list.sort();
+            ranks.extend(list.iter().filter(|x| starts(x.1)).enumerate().map(|(rank, x)| (x.1, rank)));
+        }
+        ranks
+    });
+    let ordered = |group: &[usize]| {
+        let mut r: Vec<usize> = group.iter().filter_map(|i| ranks.get(i).copied()).collect();
+        r.sort();
+        r.windows(2).all(|w| w[1] == w[0] + 1)
+    };
+
     let mut done: Vec<Vec<(Vec<usize>, Group)>> = kinds.iter().map(|_| Vec::new()).collect();
-    let mut left: Vec<Vec<usize>> = kinds.iter().map(|k| k.iter().copied().filter(|i| meaning.contains_key(i)).collect()).collect();
+    // In a static library, such a file would also run in programs that only need another one
+    // of its group.
+    let alone_in_archive = |i: usize| starts(i) && place(i).unwrap().iter().any(|(step, _)| uses[dir_of[i]].archives.contains(step));
+    let mut left: Vec<Vec<usize>> = kinds.iter().map(|k| k.iter().copied().filter(|i| meaning.contains_key(i) && !alone_in_archive(*i)).collect()).collect();
+    *notes.entry("in a static library, and runs something before main").or_default() += wanted.iter().filter(|i| meaning.contains_key(i) && alone_in_archive(**i)).count();
     let mut refused: HashSet<Vec<usize>> = HashSet::new();
     let (mut tried, mut definitions) = (0, 0);
     for round in 0..8 {
@@ -193,7 +224,7 @@ pub fn learn(files: &[Compile], uses: &[HashMap<String, Vec<(usize, usize)>>], d
                         let mut new = members.clone();
                         new.push(*i);
                         new.sort_by_key(|i| place(*i).unwrap()[0].1);
-                        if fits(members, &[*i], base) && !refused.contains(&new) && !tries.iter().any(|t| t.0 == k && t.2 == Some(g)) {
+                        if fits(members, &[*i], base) && ordered(&new) && !refused.contains(&new) && !tries.iter().any(|t| t.0 == k && t.2 == Some(g)) {
                             tries.push((k, new, Some(g)));
                             n += 1;
                             return false;
@@ -212,6 +243,9 @@ pub fn learn(files: &[Compile], uses: &[HashMap<String, Vec<(usize, usize)>>], d
                     if group.len() > 1 { tries.push((k, std::mem::take(&mut group), None)) } else { single.append(&mut group) }
                 }
                 group.push(i);
+                if !ordered(&group) {
+                    single.extend(group.pop());
+                }
             }
             if group.len() > 1 { tries.push((k, group, None)) } else { single.append(&mut group) }
             *rest = single;
@@ -296,28 +330,19 @@ pub fn learn(files: &[Compile], uses: &[HashMap<String, Vec<(usize, usize)>>], d
     }
     *notes.entry("clash with every other file that was tried").or_default() += left.iter().map(Vec::len).sum::<usize>();
 
-    // What runs before main must keep its order among all files of a library.
-    let starts = |i: usize| meaning.get(&i).is_some_and(|m| !m.starts.is_empty());
     let mut groups = Vec::new();
-    for (k, list) in done.into_iter().enumerate() {
-        for (members, mut g) in list {
-            let with: Vec<usize> = members.iter().copied().filter(|i| starts(*i)).collect();
-            let near = |a: usize, b: usize| {
-                let (a, b) = (place(a).unwrap()[0].1, place(b).unwrap()[0].1);
-                !kinds[k].iter().any(|i| starts(*i) && !members.contains(i) && (a..b).contains(&place(*i).unwrap()[0].1))
-            };
-            if with.len() > 1 && !with.windows(2).all(|w| near(w[0], w[1])) {
-                *notes.entry("would change what runs first").or_default() += members.len();
-                continue;
-            }
-            if let Some(first) = with.first() {
-                // The group's code goes where the first of them is.
-                let lead = g.files.iter().position(|i| i == first).unwrap();
-                let first = g.files.remove(lead);
-                g.files.insert(0, first);
-            }
-            groups.push(g);
+    for (members, mut g) in done.into_iter().flatten() {
+        // Files that were taken out can leave a gap between the others.
+        if !ordered(&members) {
+            *notes.entry("would change what runs first").or_default() += members.len();
+            continue;
         }
+        if let Some(first) = members.iter().filter(|i| ranks.contains_key(i)).min_by_key(|i| ranks[i]) {
+            let lead = g.files.iter().position(|i| i == first).unwrap();
+            let first = g.files.remove(lead);
+            g.files.insert(0, first);
+        }
+        groups.push(g);
     }
     Ok(Learned { groups, tried, notes, definitions })
 }

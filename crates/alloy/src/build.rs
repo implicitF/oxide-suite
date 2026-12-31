@@ -2,7 +2,7 @@
 //! goes into.
 
 use oxide_core::{json, split};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::process::Command;
 
 /// One C++ compile.
@@ -98,15 +98,27 @@ fn words(line: &str) -> Vec<String> {
     all
 }
 
-/// For each object, the build steps that read it, and its place among what each reads.
-pub fn uses(ninja: &str) -> HashMap<String, Vec<(usize, usize)>> {
-    let mut found: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
+/// Where the objects of a build go.
+#[derive(Debug, Default)]
+pub struct Uses {
+    /// For each object, the steps that read it, and its place among what each reads.
+    pub of: HashMap<String, Vec<(usize, usize)>>,
+    /// The steps that make a static library. The linker takes only those objects out of it
+    /// that a program needs.
+    pub archives: HashSet<usize>,
+}
+
+pub fn uses(ninja: &str) -> Uses {
+    let mut found = Uses::default();
     let joined = ninja.replace("$\n", " ");
     for (step, line) in joined.lines().filter(|l| l.starts_with("build ")).enumerate() {
         let words = words(line);
         let colon = words.iter().position(|w| w == ":").unwrap_or(words.len());
         for (place, w) in words.iter().enumerate().skip(colon + 2).filter(|(_, w)| w.ends_with(".o")) {
-            found.entry(w.clone()).or_default().push((step, place));
+            found.of.entry(w.clone()).or_default().push((step, place));
+        }
+        if words[..colon].iter().any(|w| w.ends_with(".a")) {
+            found.archives.insert(step);
         }
     }
     found
@@ -139,10 +151,11 @@ mod tests {
 
     #[test]
     fn finds_what_uses_an_object() {
-        let text = "build a.o: CXX /s/a.cpp || x\n  F = 1\nbuild d$ e.o: CXX /s/d.cpp\nbuild lib.so: LINK a.o $\n d$ e.o | x.a\nbuild all: phony lib.so a.o\n";
+        let text = "build a.o: CXX /s/a.cpp || x\n  F = 1\nbuild d$ e.o: CXX /s/d.cpp\nbuild lib.so: LINK a.o $\n d$ e.o | x.a\nbuild all: phony lib.so a.o\nbuild x.a: AR f.o\n";
         let u = uses(text);
-        assert_eq!(u["a.o"], [(2, 4), (3, 5)]);
-        assert_eq!(u["d e.o"], [(2, 5)]);
-        assert_eq!(u.len(), 2);
+        assert_eq!(u.of["a.o"], [(2, 4), (3, 5)]);
+        assert_eq!(u.of["d e.o"], [(2, 5)]);
+        assert_eq!(u.of.len(), 3);
+        assert_eq!(u.archives, HashSet::from([4]));
     }
 }

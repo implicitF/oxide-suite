@@ -44,6 +44,12 @@ fn processors() -> f64 {
     std::thread::available_parallelism().map_or(4.0, |n| n.get() as f64)
 }
 
+/// How many compilers can run at once. One with a large group can need over 1 GB.
+fn compilers() -> f64 {
+    let free = std::fs::read_to_string("/proc/meminfo").ok().and_then(|t| t.lines().find_map(|l| l.strip_prefix("MemAvailable:")?.trim().split(' ').next()?.parse::<f64>().ok()));
+    processors().min((free.unwrap_or(8e6) / 1.25e6).floor()).max(1.0)
+}
+
 fn real() -> String {
     std::env::var("ALLOY_CXX").ok().filter(|c| !c.is_empty()).unwrap_or_else(|| "clang++".into())
 }
@@ -66,7 +72,7 @@ fn learn(all: &[String]) -> Result<(), String> {
     }
     let tmp = std::env::temp_dir().join(format!("alloy-learn-{}", std::process::id()));
     std::fs::create_dir(&tmp).map_err(|e| format!("{}: {e}", tmp.display()))?;
-    let jobs = o.number("jobs", processors())? as usize;
+    let jobs = o.number("jobs", compilers())? as usize;
     let settings = learn::Settings { most: o.number("most", 8.0)? as usize, jobs, share: o.number("share", 0.02)? };
     let l = learn::learn(&files, &uses, &dir_of, &took, &tmp.to_string_lossy(), &settings, &say);
     let _ = std::fs::remove_dir_all(&tmp);
