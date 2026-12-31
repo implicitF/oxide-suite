@@ -47,9 +47,9 @@ is "refuses a link" "$(join 4 $a 2>&1 | grep -c 'belongs to someone else')" 1; r
 { printf 'rule r\n  command = echo + >> log; sleep 0.05; echo - >> log\n'; for i in {1..40}; do echo "build t$i: r"; done; } > "$W/build.ninja"
 most() { awk '/\+/ { n++; if (n > m) m = n } /-/ { n-- } END { print m }' "$1"; }
 hooks() { # COMMANDS: runs them between the hooks, as a phase of Portage does
-	env -u MAKEFLAGS T="$W" CATEGORY=a PN=b LOCKJAW="$BIN" LOCKJAW_SHM_ROOT="$D" LOCKJAW_ENABLE=${ENABLE-yes} MAKEOPTS="${OPTS--j6 -l99}" bash -c '
+	env -u MAKEFLAGS ${FLAGS:+MAKEFLAGS="$FLAGS"} T="$W" CATEGORY=a PN=b LOCKJAW="${HELPER:-$BIN}" LOCKJAW_HISTORY="$W/history" LOCKJAW_SHM_ROOT="$D" LOCKJAW_ENABLE=${ENABLE-yes} MAKEOPTS="${OPTS--j6 -l99}" bash -c '
 		einfo() { echo "info: $*"; }; ewarn() { echo "warn: $*"; }; cd "$T"; rm -f log; . "$1"/portage/lockjaw.bashrc
-		lockjaw_start; '"$1"'; lockjaw_stop; echo "after: [$MAKEOPTS] [${MAKEFLAGS-unset}]"' _ "$PWD" 2>&1
+		lockjaw_start; '"$1"'; lockjaw_stop; echo "after: [$MAKEOPTS] [${MAKEFLAGS-unset}]"; [[ $LOCKJAW_ENABLE ]] && lockjaw_remember' _ "$PWD" 2>&1
 }
 out=$(hooks 'make $MAKEOPTS > /dev/null'); is "make: runs 6 at once" "$(most "$W/log")" 6
 is "... and its options are back afterwards" "$(grep after <<< "$out")" "after: [-j6 -l99] [unset]"
@@ -63,5 +63,13 @@ is "a wait in a package's own script doesn't wait for lockjaw" "$(timeout 10 bas
 is "tools that don't know the pool find the number" "$(hooks 'echo "flags: $MAKEFLAGS"' | grep -c 'flags:  -j6 --jobserver-auth=fifo:')" 1
 is "not turned on: changes nothing" "$(ENABLE= hooks 'echo "[$MAKEOPTS] [${MAKEFLAGS-unset}]"' | head -1)" "[-j6 -l99] [unset]"
 is "one job: nothing to share" "$(OPTS=-j1 hooks 'echo "[$MAKEOPTS] [${MAKEFLAGS-unset}]"' | head -1)" "[-j1] [unset]"
+is "the user's own MAKEFLAGS are back afterwards" "$(FLAGS=-s hooks 'make $MAKEOPTS -f slow.mk' | grep after)" "after: [-j6 -l99] [-s]"
+printf '#!/bin/bash\necho "$*" >> "%s/calls"\nexec "%s" "$@"\n' "$W" "$BIN" > "$W/helper"; chmod +x "$W/helper"
+rm -rf "$W/history" "$W/calls"; HELPER="$W/helper" hooks 'make $MAKEOPTS -f slow.mk' > /dev/null; need=$(cat "$W/history/a/b")
+is "what a job needed is kept" "$([[ $need =~ ^[0-9]+$ && $need -gt 0 ]] && echo yes)" yes
+HELPER="$W/helper" hooks 'make $MAKEOPTS -f slow.mk' > /dev/null
+is "... and used for the next build, not for the first" "$(grep '^join' "$W/calls" | grep -o 'expect [0-9]*' | paste -sd,)" "expect $need"
+echo 'rm -rf' > "$W/lockjaw.report"; rm -rf "$W/history"; T="$W" CATEGORY=a PN=b LOCKJAW_ENABLE=yes LOCKJAW_HISTORY="$W/history" bash -c '. portage/lockjaw.bashrc; lockjaw_remember'
+is "... but only if it is a number" "$(ls "$W/history" 2>/dev/null)" ""
 is "nothing left at the end" "$(ls "$D" | grep -vc real)" 0
 echo "lockjaw.sh: $passed passed, $failed failed"; [[ $failed == 0 ]]

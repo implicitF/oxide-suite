@@ -21,3 +21,4 @@ _oxide_hook() {
 }
 _oxide_hook pre_src_compile last "alloy_start; lockjaw_start"
 _oxide_hook post_src_compile first "lockjaw_stop; alloy_report"
+_oxide_hook pre_pkg_preinst last "lockjaw_remember"

@@ -23,12 +23,12 @@ lockjaw_start() {
 		ewarn "lockjaw: building without it: ${out}"
 		return 0
 	fi
-	_LOCKJAW_PID=${out%% *} _LOCKJAW_MAKEOPTS=${MAKEOPTS} _LOCKJAW_NINJAOPTS=${NINJAOPTS-unset}
+	_LOCKJAW_PID=${out%% *} _LOCKJAW_MAKEOPTS=${MAKEOPTS} _LOCKJAW_NINJAOPTS=${NINJAOPTS-unset} _LOCKJAW_MAKEFLAGS=${MAKEFLAGS-unset}
 	# make and ninja ignore the pool if they get -j on their command line. In MAKEFLAGS both
 	# may stand together, as make itself does it. Other tools find the number there.
 	MAKEOPTS=$(_lockjaw_without_jobs "${MAKEOPTS}")
 	[[ ! ${NINJAOPTS+set} ]] || NINJAOPTS=$(_lockjaw_without_jobs "${NINJAOPTS}")
-	export MAKEFLAGS=" -j${jobs} --jobserver-auth=fifo:${out#* }"
+	export MAKEFLAGS="${MAKEFLAGS} -j${jobs} --jobserver-auth=fifo:${out#* }"
 }
 
 _lockjaw_without_jobs() {
@@ -40,7 +40,19 @@ lockjaw_stop() {
 	"${LOCKJAW:-lockjaw}" leave "${_LOCKJAW_PID}"
 	MAKEOPTS=${_LOCKJAW_MAKEOPTS}
 	if [[ ${_LOCKJAW_NINJAOPTS} == unset ]]; then unset NINJAOPTS; else NINJAOPTS=${_LOCKJAW_NINJAOPTS}; fi
-	unset MAKEFLAGS _LOCKJAW_PID _LOCKJAW_MAKEOPTS _LOCKJAW_NINJAOPTS
+	if [[ ${_LOCKJAW_MAKEFLAGS} == unset ]]; then unset MAKEFLAGS; else export MAKEFLAGS=${_LOCKJAW_MAKEFLAGS}; fi
+	unset _LOCKJAW_PID _LOCKJAW_MAKEOPTS _LOCKJAW_NINJAOPTS _LOCKJAW_MAKEFLAGS
 	[[ ! -s ${T}/lockjaw.report ]] || einfo "lockjaw: $(sed -n 2p "${T}/lockjaw.report")"
+	return 0
+}
+
+# Keeps what one job of this package needed, for its next build. Runs as root, just before
+# the package is installed, because src_compile can't write outside of its own directory.
+lockjaw_remember() {
+	local need file=${LOCKJAW_HISTORY:-/var/cache/lockjaw}/${CATEGORY}/${PN}
+	[[ ${LOCKJAW_ENABLE} == yes && -s ${T}/lockjaw.report ]] || return 0
+	need=$(sed -n 1p "${T}/lockjaw.report")
+	[[ ${need} =~ ^[0-9]+$ ]] || return 0
+	mkdir -p "${file%/*}" && echo "${need}" > "${file}.new" && mv -f "${file}.new" "${file}" || ewarn "lockjaw: can't write ${file}"
 	return 0
 }

@@ -167,7 +167,7 @@ pub fn programs(program: &str) -> Result<Vec<(String, String)>, String> {
 
 impl Record {
     pub fn render(&self) -> String {
-        let mut t = String::from("alloy 1\n");
+        let mut t = String::from("alloy 2\n");
         self.about.iter().for_each(|(n, v)| t += &format!("about {n} {v}\n"));
         self.programs.iter().for_each(|(s, p)| t += &format!("program {s} {p}\n"));
         self.builds.iter().for_each(|(s, p)| t += &format!("build {s} {p}\n"));
@@ -184,7 +184,7 @@ impl Record {
     pub fn parse(text: &str) -> Result<Record, String> {
         let mut r = Record::default();
         let mut lines = text.lines();
-        if lines.next() != Some("alloy 1") {
+        if lines.next() != Some("alloy 2") {
             return Err("it isn't a record of this version of alloy".into());
         }
         let mut complete = false;
@@ -403,7 +403,7 @@ mod tests {
             assert!(Record::parse(&text[..end]).is_err(), "cut at {end}");
         }
         assert!(Record::parse(&(text.clone() + "read 1 /x\n")).is_err());
-        assert!(Record::parse(&text.replace("alloy 1", "alloy 2")).is_err());
+        assert!(Record::parse(&text.replace("alloy 2", "alloy 1")).is_err());
         assert!(Record::parse(&text.replace("group 0", "group 7")).is_err());
     }
 

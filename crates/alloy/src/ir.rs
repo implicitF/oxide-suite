@@ -24,6 +24,8 @@ pub enum Kind {
     Fixed,
     /// Private to its file, and can change: each file must keep its own.
     Variable,
+    /// Not known how to compare it.
+    Unknown,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -121,7 +123,14 @@ struct Module<'a> {
     attributes: HashMap<&'a [u8], u128>,
     notes: HashMap<&'a [u8], &'a [u8]>,
     declarations: Vec<&'a [u8]>,
+    /// Assembler text outside of functions, line by line, and the processor it is meant for.
     assembly: Vec<&'a [u8]>,
+    assembly_for: Vec<&'a [u8]>,
+    /// What is said about the file as a whole: `!llvm.module.flags` and the like.
+    named: Vec<&'a [u8]>,
+    comdats: Vec<&'a [u8]>,
+    /// Lines of a kind that isn't known here.
+    unknown: Vec<&'a [u8]>,
     /// The labels found so far. `None` while one is being worked out.
     labels: RefCell<HashMap<(u8, &'a [u8]), Option<Vec<u8>>>>,
 }
@@ -143,6 +152,10 @@ impl<'a> Module<'a> {
             notes: HashMap::new(),
             declarations: Vec::new(),
             assembly: Vec::new(),
+            assembly_for: Vec::new(),
+            named: Vec::new(),
+            comdats: Vec::new(),
+            unknown: Vec::new(),
             labels: RefCell::default(),
         };
         let mut at = 0;
@@ -180,7 +193,7 @@ impl<'a> Module<'a> {
                     m.symbols.insert(name, Symbol { linkage: linkage(&line[7..]), function: true, constant: true, text: &text[from..stop] });
                     m.order.push(name);
                 }
-                Some(b'd') => m.declarations.push(line),
+                Some(b'd') if line.starts_with(b"declare ") => m.declarations.push(line),
                 Some(b'a') if line.starts_with(b"attributes #") => {
                     if let Some(space) = line[12..].iter().position(|c| *c == b' ') {
                         m.attributes.insert(&line[12..12 + space], sum_of(&line[12 + space..]));
@@ -191,8 +204,27 @@ impl<'a> Module<'a> {
                         m.notes.insert(&line[1..space], &line[space..]);
                     }
                 }
-                Some(b'm') if line.starts_with(b"module asm") => m.assembly.push(line),
-                _ => {}
+                Some(b'!') => m.named.push(line),
+                Some(b'$') => m.comdats.push(line),
+                Some(b'm') if line.starts_with(b"module asm") => {
+                    // Up to LLVM 22: module asm "TEXT", for each line of it. Since LLVM 23:
+                    // module asm(PROCESSOR), and then the text, on lines that are indented.
+                    let rest = line[10..].trim_ascii();
+                    if rest.starts_with(b"\"") {
+                        m.assembly.push(rest);
+                    } else {
+                        m.assembly_for.push(rest);
+                        while text[at.min(text.len())..].starts_with(b" ") {
+                            let end = text[at..].iter().position(|c| *c == b'\n').map_or(text.len(), |e| at + e);
+                            m.assembly.push(text[at..end].trim_ascii());
+                            at = end + 1;
+                        }
+                    }
+                }
+                // The file's name, and what the options say about the processor.
+                None | Some(b';') => {}
+                Some(_) if line.starts_with(b"source_filename = ") || line.starts_with(b"target ") => {}
+                Some(_) => m.unknown.push(line),
             }
         }
         m
@@ -370,8 +402,25 @@ pub fn read(text: &[u8]) -> Meaning {
         let sign = line.iter().position(|c| *c == b'@').unwrap_or(line.len() - 1);
         out.declared.insert(Def { name: words(m.symbol(name_at(&line[sign + 1..]).0)), kind: Kind::Merged, sum: sum_of(&m.plain(line, None)) });
     }
-    for line in &m.assembly {
-        out.defs.insert(Def { name: "module asm".into(), kind: Kind::Strong, sum: sum_of(line) });
+    // <iostream> has a line with .globl. That can stand there more than once, and anywhere.
+    let (global, other): (Vec<&[u8]>, Vec<&[u8]>) = m.assembly.iter().partition(|l| l.starts_with(b"\".globl ") && !l.contains(&b';') && !l.contains(&b'\\'));
+    for line in global.iter().chain(&m.assembly_for) {
+        out.defs.insert(Def { name: format!("module asm {}", words(line.to_vec())), kind: Kind::Merged, sum: 0 });
+    }
+    if !other.is_empty() {
+        out.defs.insert(Def { name: "module asm".into(), kind: Kind::Strong, sum: sum_of(&other.join(&b'\n')) });
+    }
+    for line in &m.named {
+        let (name, rest) = line.split_at(line.iter().position(|c| *c == b' ').unwrap_or(line.len()));
+        out.defs.insert(Def { name: words(name.to_vec()), kind: Kind::Merged, sum: sum_of(&m.plain(rest, None)) });
+    }
+    for line in &m.comdats {
+        let (name, n) = name_at(&line[1..]);
+        out.defs.insert(Def { name: format!("comdat {}", words(m.symbol(name))), kind: Kind::Merged, sum: sum_of(&line[1 + n..]) });
+    }
+    // Nothing is passed over in silence. No group may have such a file.
+    for line in &m.unknown {
+        out.defs.insert(Def { name: format!("unknown line {}", words(line.to_vec())), kind: Kind::Unknown, sum: 0 });
     }
     out
 }
@@ -390,8 +439,12 @@ pub fn compare(files: &[&Meaning], group: &Meaning) -> Vec<Difference> {
     let mut alone: BTreeSet<&Def> = BTreeSet::new();
     for (i, f) in files.iter().enumerate() {
         for d in &f.defs {
-            if !alone.insert(d) && matches!(d.kind, Kind::Variable | Kind::Strong) {
+            let new = alone.insert(d);
+            if !new && matches!(d.kind, Kind::Variable | Kind::Strong) {
                 found.push(Difference { what: format!("{}: several files have their own", d.name), files: vec![i] });
+            }
+            if d.kind == Kind::Unknown {
+                found.push(Difference { what: format!("{}: can't be compared", d.name), files: vec![i] });
             }
         }
     }
@@ -551,5 +604,31 @@ attributes #5 = { nounwind }
         assert_eq!(unnumber(b"_Z3foov"), None);
         assert_eq!(without_number(b"class.anon.12"), b"class.anon");
         assert_eq!(without_number(b".str"), b".str");
+    }
+
+    #[test]
+    fn reads_assembler_text_of_both_kinds() {
+        let old = |lines: &[&str]| unit(&lines.iter().map(|l| format!("module asm \"{l}\"\n")).collect::<String>());
+        let new = |lines: &[&str]| unit(&format!("module asm(target_cpu: \"x\")\n{}\n", lines.iter().map(|l| format!("    \"{l}\"\n")).collect::<String>()));
+        for asm in [&old as &dyn Fn(&[&str]) -> Meaning, &new] {
+            // Each file can ask for the same symbol.
+            assert_eq!(compare(&[&asm(&[".globl a"]), &asm(&[".globl a"])], &asm(&[".globl a"])), []);
+            assert_eq!(compare(&[&asm(&[".globl a", "nop"]), &asm(&[".globl b"])], &asm(&[".globl a", "nop", ".globl b"])), []);
+            // Anything else counts as often as it is there, and as it is.
+            assert_eq!(compare(&[&asm(&["nop"]), &asm(&["nop"])], &asm(&["nop"])).len(), 1);
+            assert_eq!(compare(&[&asm(&[".globl a", "nop"])], &asm(&[".globl a", "hlt"])).len(), 1);
+            assert_eq!(compare(&[&asm(&[".globl a"])], &asm(&[".globl b"])).len(), 2);
+            assert_eq!(compare(&[&asm(&[".globl a; nop"]), &asm(&[".globl a; nop"])], &asm(&[".globl a; nop"])).len(), 1);
+        }
+    }
+
+    #[test]
+    fn passes_over_nothing() {
+        let (a, b) = (unit("!llvm.x = !{!0}\n!0 = !{i32 1}\n$c = comdat any\n"), unit("!llvm.x = !{!0}\n!0 = !{i32 2}\n$c = comdat largest\n"));
+        assert_eq!(compare(&[&a], &a), []);
+        assert_eq!(compare(&[&a], &b).len(), 2);
+        let odd = unit("something new\n");
+        assert_eq!(compare(&[&odd], &odd).len(), 1);
+        assert_eq!(compare(&[&unit("source_filename = \"a\"\ntarget triple = \"b\"\n; c\n\n")], &unit("source_filename = \"d\"\n")), []);
     }
 }
