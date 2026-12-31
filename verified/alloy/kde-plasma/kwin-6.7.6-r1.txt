@@ -1,13 +1,13 @@
 alloy 2
 about package kde-plasma/kwin-6.7.6-r1
 about compiler clang version 23.1.6
-about groups 878 of 993 C++ files in 161 groups, so 276 compiles
-about compared 760711 definitions, all the same before optimization
-about installed 1695 files identical, 62 programs and libraries with 25340 symbols compared, 0 problems
+about groups 905 of 993 C++ files in 187 groups, so 275 compiles
+about compared 829486 definitions, all the same before optimization
+about installed 1695 files identical, 62 programs and libraries with 25334 symbols compared, 0 problems
 program cd94ded1b84e832cd8d397475fa2f3d2193288cf2611737177378b101dcf069b /usr/lib/llvm/23/bin/clang-23
 program d3347a6dc30962a0af4722a39165c25bcdfb6fb06e64177ae7c41e92d242675e /usr/lib/llvm/23/lib64/libLLVM.so.23.1
 program 4d97b8a2b4ed3d8e58b27d426d29e4ffc900d87b0087aa1bb6a3a0e1b20eea60 /usr/lib/llvm/23/lib64/libclang-cpp.so.23.1
-build 49ea49ee0d53b89a92ca418af5eaa179c1e9714bbb499da1de75a5c382e0fc11 WORK/kwin-6.7.6_build/build.ninja
+build 5b0c1ed3bc6a4c0deee7b3949df1259c90e38740dbcf2a8767b2b40957d0c35f WORK/kwin-6.7.6_build/build.ninja
 flags 4ef4cc6f6115952c11d5a3fc4a1e49bc270acf756013cb0490ef2d5ff9fb8bdc 'clang++' '-DBounceKeysPlugin_EXPORTS' '-DEGL_NO_PLATFORM_SPECIFIC_TYPES' '-DEGL_NO_X11' '-DHAVE_ACK_GLOBAL_REMOVE=1' '-DKCOREADDONS_LIB' '-DKF_DEPRECATED_WARNINGS_SINCE=0x70000' '-DKF_DISABLE_DEPRECATED_BEFORE_AND_AT=0x60900' '-DKPLUGINFACTORY_PLUGIN_CLASS_INTERNAL_NAME=BounceKeysPlugin_factory' '-DMESA_EGL_NO_X11_HEADERS' '-DQT_CORE_LIB' '-DQT_DBUS_LIB' '-DQT_DEPRECATED_WARNINGS_SINCE=0x60000' '-DQT_DISABLE_DEPRECATED_BEFORE=0x50f00' '-DQT_GUI_LIB' '-DQT_NETWORK_LIB' '-DQT_NO_CAST_TO_ASCII' '-DQT_NO_CONTEXTLESS_CONNECT' '-DQT_NO_DEBUG' '-DQT_NO_FOREACH' '-DQT_NO_KEYWORDS' '-DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT' '-DQT_NO_URL_CAST_FROM_STRING' '-DQT_OPENGL_LIB' '-DQT_QMLINTEGRATION_LIB' '-DQT_QML_LIB' '-DQT_QUICK_LIB' '-DQT_USE_QSTRINGBUILDER' '-DQT_WIDGETS_LIB' '-DVULKAN_HPP_ASSERT_ON_RESULT=void' '-DVULKAN_HPP_HANDLES_MOVE_EXCHANGE=1' '-DVULKAN_HPP_NO_EXCEPTIONS=1' '-DVULKAN_HPP_NO_SPACESHIP_OPERATOR=1' '-DVULKAN_HPP_TYPESAFE_CONVERSION=1' '-D_GNU_SOURCE' '-D_LARGEFILE64_SOURCE' '-IWORK/kwin-6.7.6_build/src/plugins/bouncekeys' '-IWORK/kwin-6.7.6/src/plugins/bouncekeys' '-IWORK/kwin-6.7.6_build/src/plugins/bouncekeys/BounceKeysPlugin_autogen/include' '-IWORK/kwin-6.7.6/src' '-IWORK/kwin-6.7.6_build/src' '-IWORK/kwin-6.7.6_build/src/wayland' '-isystem' '/usr/include/qt6/QtDBus' '-isystem' '/usr/include/qt6' '-isystem' '/usr/include/qt6/QtCore' '-isystem' '/usr/lib64/qt6/mkspecs/linux-g++' '-isystem' '/usr/include/qt6/QtQuick' '-isystem' '/usr/include/qt6/QtGui' '-isystem' '/usr/include/qt6/QtQml' '-isystem' '/usr/include/qt6/QtQmlIntegration' '-isystem' '/usr/include/qt6/QtNetwork' '-isystem' '/usr/include/qt6/QtOpenGL' '-isystem' '/usr/include/qt6/QtWidgets' '-isystem' '/usr/include/KF6/KConfig' '-isystem' '/usr/include/KF6/KConfigCore' '-isystem' '/usr/include/KF6/KCoreAddons' '-isystem' '/usr/include/KF6/KWindowSystem' '-isystem' '/usr/include/libdrm' '-DQT_NO_DEBUG' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-fno-operator-names' '-fno-exceptions' '-Wno-gnu-zero-variadic-macro-arguments' '-Wall' '-Wextra' '-Wcast-align' '-Wchar-subscripts' '-Wformat-security' '-Wno-long-long' '-Wpointer-arith' '-Wundef' '-Wnon-virtual-dtor' '-Woverloaded-virtual' '-Werror=return-type' '-Werror=init-self' '-Wvla' '-Wdate-time' '-fdiagnostics-color=always' '-std=gnu++23' '-fPIC' '-fvisibility=hidden' '-fvisibility-inlines-hidden' '-Wno-unused-parameter' '-fno-direct-access-external-data' '-I/usr/include'
 flags 7ae7c4b95659558e63234083cde53773b3b1a326e8f1ba1a57cb2fb7ac0e28b4 'clang++' '-DCMS_NO_REGISTER_KEYWORD=1' '-DEGL_NO_PLATFORM_SPECIFIC_TYPES' '-DEGL_NO_X11' '-DHAVE_ACK_GLOBAL_REMOVE=1' '-DKCOREADDONS_LIB' '-DKF_DEPRECATED_WARNINGS_SINCE=0x70000' '-DKF_DISABLE_DEPRECATED_BEFORE_AND_AT=0x60900' '-DMESA_EGL_NO_X11_HEADERS' '-DQT_CONCURRENT_LIB' '-DQT_CORE_LIB' '-DQT_DBUS_LIB' '-DQT_DEPRECATED_WARNINGS_SINCE=0x60000' '-DQT_DISABLE_DEPRECATED_BEFORE=0x50f00' '-DQT_GUI_LIB' '-DQT_NETWORK_LIB' '-DQT_NO_CAST_TO_ASCII' '-DQT_NO_CONTEXTLESS_CONNECT' '-DQT_NO_DEBUG' '-DQT_NO_FOREACH' '-DQT_NO_KEYWORDS' '-DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT' '-DQT_NO_URL_CAST_FROM_STRING' '-DQT_OPENGL_LIB' '-DQT_QMLINTEGRATION_LIB' '-DQT_QML_LIB' '-DQT_QUICK_LIB' '-DQT_SVG_LIB' '-DQT_USE_QSTRINGBUILDER' '-DQT_WIDGETS_LIB' '-DTRANSLATION_DOMAIN="kwin"' '-DVULKAN_HPP_ASSERT_ON_RESULT=void' '-DVULKAN_HPP_HANDLES_MOVE_EXCHANGE=1' '-DVULKAN_HPP_NO_EXCEPTIONS=1' '-DVULKAN_HPP_NO_SPACESHIP_OPERATOR=1' '-DVULKAN_HPP_TYPESAFE_CONVERSION=1' '-D_GNU_SOURCE' '-D_LARGEFILE64_SOURCE' '-Dkwin_EXPORTS' '-IWORK/kwin-6.7.6_build/src' '-IWORK/kwin-6.7.6/src' '-IWORK/kwin-6.7.6_build/src/kwin_autogen/include' '-IWORK/kwin-6.7.6_build/src/wayland' '-isystem' '/usr/include/qt6/QtDBus' '-isystem' '/usr/include/qt6' '-isystem' '/usr/include/qt6/QtCore' '-isystem' '/usr/lib64/qt6/mkspecs/linux-g++' '-isystem' '/usr/include/qt6/QtQuick' '-isystem' '/usr/include/qt6/QtGui' '-isystem' '/usr/include/qt6/QtQml' '-isystem' '/usr/include/qt6/QtQmlIntegration' '-isystem' '/usr/include/qt6/QtNetwork' '-isystem' '/usr/include/qt6/QtOpenGL' '-isystem' '/usr/include/qt6/QtWidgets' '-isystem' '/usr/include/KF6/KConfig' '-isystem' '/usr/include/KF6/KConfigCore' '-isystem' '/usr/include/KF6/KCoreAddons' '-isystem' '/usr/include/KF6/KWindowSystem' '-isystem' '/usr/include/libdrm' '-isystem' '/usr/include/qt6/QtConcurrent' '-isystem' '/usr/include/qt6/QtGui/6.12.1' '-isystem' '/usr/include/qt6/QtGui/6.12.1/QtGui' '-isystem' '/usr/include/qt6/QtCore/6.12.1' '-isystem' '/usr/include/qt6/QtCore/6.12.1/QtCore' '-isystem' '/usr/include/qt6/QtSvg' '-isystem' '/usr/include/KF6/KColorScheme' '-isystem' '/usr/include/KF6/KConfigGui' '-isystem' '/usr/include/KF6/KConfigQml' '-isystem' '/usr/include/KF6/KCrash' '-isystem' '/usr/include/KF6/KGlobalAccel' '-isystem' '/usr/include/KF6/KI18n' '-isystem' '/usr/include/KF6/KI18nQml' '-isystem' '/usr/include/KF6/KPackage' '-isystem' '/usr/include/KF6/KService' '-isystem' '/usr/include/KDecoration3' '-isystem' '/usr/include/KGlobalAccelD' '-isystem' '/usr/include/KF6/KNotifications' '-isystem' '/usr/include/KWayland' '-isystem' '/usr/include/PlasmaActivities' '-isystem' '/usr/include/KScreenLocker' '-DQT_NO_DEBUG' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-fno-operator-names' '-fno-exceptions' '-Wno-gnu-zero-variadic-macro-arguments' '-Wall' '-Wextra' '-Wcast-align' '-Wchar-subscripts' '-Wformat-security' '-Wno-long-long' '-Wpointer-arith' '-Wundef' '-Wnon-virtual-dtor' '-Woverloaded-virtual' '-Werror=return-type' '-Werror=init-self' '-Wvla' '-Wdate-time' '-fdiagnostics-color=always' '-std=gnu++23' '-fPIC' '-fvisibility=hidden' '-fvisibility-inlines-hidden' '-Wno-unused-parameter' '-fno-direct-access-external-data' '-I/usr/include'
 flags 15dd473e74cd2127e6ef08379463a562588f84a58187e410bcc69fc57a1fb607 'clang++' '-DEGL_NO_PLATFORM_SPECIFIC_TYPES' '-DEGL_NO_X11' '-DHAVE_ACK_GLOBAL_REMOVE=1' '-DKCMRULES' '-DKCOREADDONS_LIB' '-DKF_DEPRECATED_WARNINGS_SINCE=0x70000' '-DKF_DISABLE_DEPRECATED_BEFORE_AND_AT=0x60900' '-DKGUIADDONS_LIB' '-DKPLUGINFACTORY_PLUGIN_CLASS_INTERNAL_NAME=kcm_kwinrules_factory' '-DMESA_EGL_NO_X11_HEADERS' '-DQT_CORE_LIB' '-DQT_DBUS_LIB' '-DQT_DEPRECATED_WARNINGS_SINCE=0x60000' '-DQT_DISABLE_DEPRECATED_BEFORE=0x50f00' '-DQT_GUI_LIB' '-DQT_NETWORK_LIB' '-DQT_NO_CAST_TO_ASCII' '-DQT_NO_CONTEXTLESS_CONNECT' '-DQT_NO_DEBUG' '-DQT_NO_FOREACH' '-DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT' '-DQT_NO_URL_CAST_FROM_STRING' '-DQT_OPENGL_LIB' '-DQT_QMLINTEGRATION_LIB' '-DQT_QML_LIB' '-DQT_QUICK_LIB' '-DQT_USE_QSTRINGBUILDER' '-DQT_WIDGETS_LIB' '-DQT_XML_LIB' '-DTRANSLATION_DOMAIN="kcm_kwinrules"' '-D_GNU_SOURCE' '-D_LARGEFILE64_SOURCE' '-Dkcm_kwinrules_EXPORTS' '-IWORK/kwin-6.7.6_build/src/kcms/rules' '-IWORK/kwin-6.7.6/src/kcms/rules' '-IWORK/kwin-6.7.6_build/src/kcms/rules/kcm_kwinrules_autogen/include' '-IWORK/kwin-6.7.6/src' '-IWORK/kwin-6.7.6_build/src' '-IWORK/kwin-6.7.6_build/src/wayland' '-isystem' '/usr/include/qt6/QtQuick' '-isystem' '/usr/include/qt6' '-isystem' '/usr/include/qt6/QtCore' '-isystem' '/usr/lib64/qt6/mkspecs/linux-g++' '-isystem' '/usr/include/qt6/QtGui' '-isystem' '/usr/include/qt6/QtQml' '-isystem' '/usr/include/qt6/QtQmlIntegration' '-isystem' '/usr/include/qt6/QtNetwork' '-isystem' '/usr/include/qt6/QtOpenGL' '-isystem' '/usr/include/KF6/KCMUtils' '-isystem' '/usr/include/qt6/QtWidgets' '-isystem' '/usr/include/KF6/KCoreAddons' '-isystem' '/usr/include/KF6/KConfigWidgets' '-isystem' '/usr/include/KF6/KWidgetsAddons' '-isystem' '/usr/include/KF6/KConfig' '-isystem' '/usr/include/KF6/KConfigGui' '-isystem' '/usr/include/KF6/KConfigCore' '-isystem' '/usr/include/KF6/KColorScheme' '-isystem' '/usr/include/KF6/KCMUtilsQuick' '-isystem' '/usr/include/KF6/KCMUtilsCore' '-isystem' '/usr/include/KF6/KI18n' '-isystem' '/usr/include/KF6/KWindowSystem' '-isystem' '/usr/include/KF6/KXmlGui' '-isystem' '/usr/include/qt6/QtXml' '-isystem' '/usr/include/KF6/KGuiAddons' '-isystem' '/usr/include/qt6/QtDBus' '-isystem' '/usr/include/PlasmaActivities' '-DQT_NO_DEBUG' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-fno-operator-names' '-fno-exceptions' '-Wno-gnu-zero-variadic-macro-arguments' '-Wall' '-Wextra' '-Wcast-align' '-Wchar-subscripts' '-Wformat-security' '-Wno-long-long' '-Wpointer-arith' '-Wundef' '-Wnon-virtual-dtor' '-Woverloaded-virtual' '-Werror=return-type' '-Werror=init-self' '-Wvla' '-Wdate-time' '-fdiagnostics-color=always' '-std=gnu++23' '-fPIC' '-fvisibility=hidden' '-fvisibility-inlines-hidden' '-Wno-unused-parameter' '-fno-direct-access-external-data'
@@ -122,37 +122,80 @@ member 'src/plugins/bouncekeys/CMakeFiles/BounceKeysPlugin.dir/BounceKeysPlugin_
 member 'src/plugins/bouncekeys/CMakeFiles/BounceKeysPlugin.dir/bouncekeys_debug.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/bouncekeys/bouncekeys_debug.cpp'
 member 'src/plugins/bouncekeys/CMakeFiles/BounceKeysPlugin.dir/main.cpp.o' 'WORK/kwin-6.7.6/src/plugins/bouncekeys/main.cpp'
 member 'src/plugins/bouncekeys/CMakeFiles/BounceKeysPlugin.dir/bouncekeys.cpp.o' 'WORK/kwin-6.7.6/src/plugins/bouncekeys/bouncekeys.cpp'
-group 1 91910e8e99e8ac412129b580472ac33f501cf488dd8dbb4ac28949e01efcb96d plain WORK/kwin-6.7.6_build
+group 1 d66530b56702501ee77cf4806771a3cc34fa7be032397883820bffb29febefd0 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/core/backendoutput.cpp.o' 'WORK/kwin-6.7.6/src/core/backendoutput.cpp'
+member 'src/CMakeFiles/kwin.dir/compositor.cpp.o' 'WORK/kwin-6.7.6/src/compositor.cpp'
+member 'src/CMakeFiles/kwin.dir/core/colorlut3d.cpp.o' 'WORK/kwin-6.7.6/src/core/colorlut3d.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/idleinhibit_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/idleinhibit_v1.cpp'
+group 1 10a2aa442c5c232a64663c77127805c8da6dea30e3919de0d89a2d4f9c92947a plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/core/colorpipeline.cpp.o' 'WORK/kwin-6.7.6/src/core/colorpipeline.cpp'
+member 'src/CMakeFiles/kwin.dir/core/colorpipelinestage.cpp.o' 'WORK/kwin-6.7.6/src/core/colorpipelinestage.cpp'
+member 'src/CMakeFiles/kwin.dir/core/colorspace.cpp.o' 'WORK/kwin-6.7.6/src/core/colorspace.cpp'
+member 'src/CMakeFiles/kwin.dir/core/colortransformation.cpp.o' 'WORK/kwin-6.7.6/src/core/colortransformation.cpp'
 member 'src/CMakeFiles/kwin.dir/core/drm_formats.cpp.o' 'WORK/kwin-6.7.6/src/core/drm_formats.cpp'
 member 'src/CMakeFiles/kwin.dir/core/drmdevice.cpp.o' 'WORK/kwin-6.7.6/src/core/drmdevice.cpp'
 member 'src/CMakeFiles/kwin.dir/core/gbmgraphicsbufferallocator.cpp.o' 'WORK/kwin-6.7.6/src/core/gbmgraphicsbufferallocator.cpp'
 member 'src/CMakeFiles/kwin.dir/core/gpumanager.cpp.o' 'WORK/kwin-6.7.6/src/core/gpumanager.cpp'
+group 1 f688c2b0848ba7dcc172fecab638fbdf59d53457bfa77987c1c1ec784fc45379 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/core/iccprofile.cpp.o' 'WORK/kwin-6.7.6/src/core/iccprofile.cpp'
 member 'src/CMakeFiles/kwin.dir/core/graphicsbuffer.cpp.o' 'WORK/kwin-6.7.6/src/core/graphicsbuffer.cpp'
 member 'src/CMakeFiles/kwin.dir/core/graphicsbufferallocator.cpp.o' 'WORK/kwin-6.7.6/src/core/graphicsbufferallocator.cpp'
 member 'src/CMakeFiles/kwin.dir/core/graphicsbufferview.cpp.o' 'WORK/kwin-6.7.6/src/core/graphicsbufferview.cpp'
-member 'src/CMakeFiles/kwin.dir/core/iccprofile.cpp.o' 'WORK/kwin-6.7.6/src/core/iccprofile.cpp'
 member 'src/CMakeFiles/kwin.dir/core/inputbackend.cpp.o' 'WORK/kwin-6.7.6/src/core/inputbackend.cpp'
 member 'src/CMakeFiles/kwin.dir/core/inputdevice.cpp.o' 'WORK/kwin-6.7.6/src/core/inputdevice.cpp'
 member 'src/CMakeFiles/kwin.dir/core/output.cpp.o' 'WORK/kwin-6.7.6/src/core/output.cpp'
 member 'src/CMakeFiles/kwin.dir/core/outputbackend.cpp.o' 'WORK/kwin-6.7.6/src/core/outputbackend.cpp'
-group 1 050a3f276ac2a3defe8a28b17dcfc5ea496bfc6b6705ec96b5c6e9f8efdffa5a plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/core/renderdevice.cpp.o' 'WORK/kwin-6.7.6/src/core/renderdevice.cpp'
 member 'src/CMakeFiles/kwin.dir/core/outputconfiguration.cpp.o' 'WORK/kwin-6.7.6/src/core/outputconfiguration.cpp'
 member 'src/CMakeFiles/kwin.dir/core/outputlayer.cpp.o' 'WORK/kwin-6.7.6/src/core/outputlayer.cpp'
 member 'src/CMakeFiles/kwin.dir/core/rect.cpp.o' 'WORK/kwin-6.7.6/src/core/rect.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/idlenotify_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/idlenotify_v1.cpp'
+group 1 20e8cc2df0ac57f1f97ca8e0b582545402202ccf5e624b282d186ade7459546f plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/client_machine.cpp.o' 'WORK/kwin-6.7.6/src/client_machine.cpp'
 member 'src/CMakeFiles/kwin.dir/core/region.cpp.o' 'WORK/kwin-6.7.6/src/core/region.cpp'
 member 'src/CMakeFiles/kwin.dir/core/renderbackend.cpp.o' 'WORK/kwin-6.7.6/src/core/renderbackend.cpp'
+group 1 b47fcca639cfbdfd9bad5cfe9c191c97e36952f47012a46460a83ee98224483a plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/core/renderdevice.cpp.o' 'WORK/kwin-6.7.6/src/core/renderdevice.cpp'
 member 'src/CMakeFiles/kwin.dir/core/renderjournal.cpp.o' 'WORK/kwin-6.7.6/src/core/renderjournal.cpp'
 member 'src/CMakeFiles/kwin.dir/core/renderloop.cpp.o' 'WORK/kwin-6.7.6/src/core/renderloop.cpp'
 member 'src/CMakeFiles/kwin.dir/core/rendertarget.cpp.o' 'WORK/kwin-6.7.6/src/core/rendertarget.cpp'
 member 'src/CMakeFiles/kwin.dir/core/renderviewport.cpp.o' 'WORK/kwin-6.7.6/src/core/renderviewport.cpp'
 member 'src/CMakeFiles/kwin.dir/core/session.cpp.o' 'WORK/kwin-6.7.6/src/core/session.cpp'
-member 'src/CMakeFiles/kwin.dir/core/session_consolekit.cpp.o' 'WORK/kwin-6.7.6/src/core/session_consolekit.cpp'
-group 1 e2fa1daba3f86894426a43991fd6ec24277264db52eb9673a2f8e0fdced8351b plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/main.cpp.o' 'WORK/kwin-6.7.6/src/main.cpp'
+group 1 beaac5975b45bade4d999b0683c5d202f9e24707bdf78dbd60beab68079d3bd5 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/debug_console.cpp.o' 'WORK/kwin-6.7.6/src/debug_console.cpp'
+member 'src/CMakeFiles/kwin.dir/decorations/decoratedwindow.cpp.o' 'WORK/kwin-6.7.6/src/decorations/decoratedwindow.cpp'
+member 'src/CMakeFiles/kwin.dir/decorations/decorationbridge.cpp.o' 'WORK/kwin-6.7.6/src/decorations/decorationbridge.cpp'
+group 1 2ec9fe6a237922138e07cae59ba14f8be9bfd7e7ff679c29ffb54d0ebd96040b plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/effect/effectloader.cpp.o' 'WORK/kwin-6.7.6/src/effect/effectloader.cpp'
+member 'src/CMakeFiles/kwin.dir/effect/effecttogglablestate.cpp.o' 'WORK/kwin-6.7.6/src/effect/effecttogglablestate.cpp'
+member 'src/CMakeFiles/kwin.dir/effect/effectwindow.cpp.o' 'WORK/kwin-6.7.6/src/effect/effectwindow.cpp'
+member 'src/CMakeFiles/kwin.dir/effect/logging.cpp.o' 'WORK/kwin-6.7.6/src/effect/logging.cpp'
+member 'src/CMakeFiles/kwin.dir/effect/offscreeneffect.cpp.o' 'WORK/kwin-6.7.6/src/effect/offscreeneffect.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/keyboard_shortcuts_inhibit_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/keyboard_shortcuts_inhibit_v1.cpp'
+group 1 e6fc15fa1c536293802872d2af5d4d394dd53441b413a61a36e3b741d0952dfd plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/core/session_logind.cpp.o' 'WORK/kwin-6.7.6/src/core/session_logind.cpp'
+member 'src/CMakeFiles/kwin.dir/effect/effect.cpp.o' 'WORK/kwin-6.7.6/src/effect/effect.cpp'
+member 'src/CMakeFiles/kwin.dir/gestures.cpp.o' 'WORK/kwin-6.7.6/src/gestures.cpp'
+member 'src/CMakeFiles/kwin.dir/globalshortcuts.cpp.o' 'WORK/kwin-6.7.6/src/globalshortcuts.cpp'
+member 'src/CMakeFiles/kwin.dir/hide_cursor_spy.cpp.o' 'WORK/kwin-6.7.6/src/hide_cursor_spy.cpp'
+member 'src/CMakeFiles/kwin.dir/idle_inhibition.cpp.o' 'WORK/kwin-6.7.6/src/idle_inhibition.cpp'
+member 'src/CMakeFiles/kwin.dir/idledetector.cpp.o' 'WORK/kwin-6.7.6/src/idledetector.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/frog_colormanagement_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/frog_colormanagement_v1.cpp'
+group 1 a9134316f4145bd3cc1d2d921cc842508f7d78ac3da137ea8d6ff80486d97151 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/effect/effectframe.cpp.o' 'WORK/kwin-6.7.6/src/effect/effectframe.cpp'
+member 'src/CMakeFiles/kwin.dir/input.cpp.o' 'WORK/kwin-6.7.6/src/input.cpp'
+member 'src/CMakeFiles/kwin.dir/input_event.cpp.o' 'WORK/kwin-6.7.6/src/input_event.cpp'
+member 'src/CMakeFiles/kwin.dir/input_event_spy.cpp.o' 'WORK/kwin-6.7.6/src/input_event_spy.cpp'
+group 1 cfe2be9002284265db65a9935461946c6b172d5f919bd893cd0df8c0577ea981 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/internalinputmethodcontext.cpp.o' 'WORK/kwin-6.7.6/src/internalinputmethodcontext.cpp'
+member 'src/CMakeFiles/kwin.dir/keyboard_layout_switching.cpp.o' 'WORK/kwin-6.7.6/src/keyboard_layout_switching.cpp'
+member 'src/CMakeFiles/kwin.dir/keyboard_repeat.cpp.o' 'WORK/kwin-6.7.6/src/keyboard_repeat.cpp'
+member 'src/CMakeFiles/kwin.dir/killprompt.cpp.o' 'WORK/kwin-6.7.6/src/killprompt.cpp'
+member 'src/CMakeFiles/kwin.dir/killwindow.cpp.o' 'WORK/kwin-6.7.6/src/killwindow.cpp'
 member 'src/CMakeFiles/kwin.dir/kscreenintegration.cpp.o' 'WORK/kwin-6.7.6/src/kscreenintegration.cpp'
 member 'src/CMakeFiles/kwin.dir/layers.cpp.o' 'WORK/kwin-6.7.6/src/layers.cpp'
 member 'src/CMakeFiles/kwin.dir/layershellv1integration.cpp.o' 'WORK/kwin-6.7.6/src/layershellv1integration.cpp'
+group 1 eb9b01dc107acddc32d59307306c5dc7a2f4910cb49b90a0c11a3f9a0a8b08e3 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/main.cpp.o' 'WORK/kwin-6.7.6/src/main.cpp'
 member 'src/CMakeFiles/kwin.dir/layershellv1window.cpp.o' 'WORK/kwin-6.7.6/src/layershellv1window.cpp'
 member 'src/CMakeFiles/kwin.dir/lidswitchtracker.cpp.o' 'WORK/kwin-6.7.6/src/lidswitchtracker.cpp'
 member 'src/CMakeFiles/kwin.dir/mousebuttons.cpp.o' 'WORK/kwin-6.7.6/src/mousebuttons.cpp'
@@ -161,7 +204,8 @@ member 'src/CMakeFiles/kwin.dir/onscreennotification.cpp.o' 'WORK/kwin-6.7.6/src
 member 'src/CMakeFiles/kwin.dir/opengl/abstract_opengl_context_attribute_builder.cpp.o' 'WORK/kwin-6.7.6/src/opengl/abstract_opengl_context_attribute_builder.cpp'
 member 'src/CMakeFiles/kwin.dir/opengl/egl_context_attribute_builder.cpp.o' 'WORK/kwin-6.7.6/src/opengl/egl_context_attribute_builder.cpp'
 member 'src/CMakeFiles/kwin.dir/opengl/eglbackend.cpp.o' 'WORK/kwin-6.7.6/src/opengl/eglbackend.cpp'
-group 1 d77279c0ebe38ea1f7e6f662f57b0afbf924e8e15d831205110c228aef4b006a plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/wayland/compositor.cpp.o' 'WORK/kwin-6.7.6/src/wayland/compositor.cpp'
+group 1 f09b6349bcc98849d15c932c088ee6d1bd30e987f1cd2988cc0de53ef1574026 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/opengl/egldisplay.cpp.o' 'WORK/kwin-6.7.6/src/opengl/egldisplay.cpp'
 member 'src/CMakeFiles/kwin.dir/opengl/eglcontext.cpp.o' 'WORK/kwin-6.7.6/src/opengl/eglcontext.cpp'
 member 'src/CMakeFiles/kwin.dir/opengl/eglimagetexture.cpp.o' 'WORK/kwin-6.7.6/src/opengl/eglimagetexture.cpp'
@@ -172,37 +216,95 @@ member 'src/CMakeFiles/kwin.dir/opengl/gllut.cpp.o' 'WORK/kwin-6.7.6/src/opengl/
 member 'src/CMakeFiles/kwin.dir/opengl/gllut3D.cpp.o' 'WORK/kwin-6.7.6/src/opengl/gllut3D.cpp'
 member 'src/CMakeFiles/kwin.dir/opengl/glplatform.cpp.o' 'WORK/kwin-6.7.6/src/opengl/glplatform.cpp'
 member 'src/CMakeFiles/kwin.dir/opengl/glrendertimequery.cpp.o' 'WORK/kwin-6.7.6/src/opengl/glrendertimequery.cpp'
+member 'src/CMakeFiles/kwin.dir/popup_input_filter.cpp.o' 'WORK/kwin-6.7.6/src/popup_input_filter.cpp'
+group 1 ff3f23cf5f8f13c0dd875b2a8e7f7a79fb552bdc0786d27dcbbafa50058b4477 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/opengl/glshader.cpp.o' 'WORK/kwin-6.7.6/src/opengl/glshader.cpp'
 member 'src/CMakeFiles/kwin.dir/opengl/glshadermanager.cpp.o' 'WORK/kwin-6.7.6/src/opengl/glshadermanager.cpp'
-group 1 9b6f4edf29b3ec72cf975567f427b39dc850dd7a622a1f9c147f3f65e763a87e plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/wayland_server.cpp.o' 'WORK/kwin-6.7.6/src/wayland_server.cpp'
+member 'src/CMakeFiles/kwin.dir/opengl/gltexture.cpp.o' 'WORK/kwin-6.7.6/src/opengl/gltexture.cpp'
+member 'src/CMakeFiles/kwin.dir/opengl/glutils.cpp.o' 'WORK/kwin-6.7.6/src/opengl/glutils.cpp'
+member 'src/CMakeFiles/kwin.dir/opengl/glvertexbuffer.cpp.o' 'WORK/kwin-6.7.6/src/opengl/glvertexbuffer.cpp'
+member 'src/CMakeFiles/kwin.dir/opengl/icc_shader.cpp.o' 'WORK/kwin-6.7.6/src/opengl/icc_shader.cpp'
+member 'src/CMakeFiles/kwin.dir/options.cpp.o' 'WORK/kwin-6.7.6/src/options.cpp'
+member 'src/CMakeFiles/kwin.dir/osd.cpp.o' 'WORK/kwin-6.7.6/src/osd.cpp'
+member 'src/CMakeFiles/kwin.dir/outline.cpp.o' 'WORK/kwin-6.7.6/src/outline.cpp'
+member 'src/CMakeFiles/kwin.dir/scene/cursoritem.cpp.o' 'WORK/kwin-6.7.6/src/scene/cursoritem.cpp'
+group 1 a77c72c5331c2871b79c784c4bd075c4f2e3feb89e39f95dc8d8d947eaf7b8c0 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/scene/workspacescene.cpp.o' 'WORK/kwin-6.7.6/src/scene/workspacescene.cpp'
+member 'src/CMakeFiles/kwin.dir/scene/windowitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/windowitem.cpp'
+member 'src/CMakeFiles/kwin.dir/screenedge.cpp.o' 'WORK/kwin-6.7.6/src/screenedge.cpp'
+member 'src/CMakeFiles/kwin.dir/screenedgegestures.cpp.o' 'WORK/kwin-6.7.6/src/screenedgegestures.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/dbuscall.cpp.o' 'WORK/kwin-6.7.6/src/scripting/dbuscall.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/desktopbackgrounditem.cpp.o' 'WORK/kwin-6.7.6/src/scripting/desktopbackgrounditem.cpp'
+group 1 e7c057ee9d0d0d7ec88efc4b2977c16b661f229d8755fcb7e2806c0e9f7d3cec plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/scene/itemrenderer.cpp.o' 'WORK/kwin-6.7.6/src/scene/itemrenderer.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/gesturehandler.cpp.o' 'WORK/kwin-6.7.6/src/scripting/gesturehandler.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/screenedgehandler.cpp.o' 'WORK/kwin-6.7.6/src/scripting/screenedgehandler.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/scriptedeffect.cpp.o' 'WORK/kwin-6.7.6/src/scripting/scriptedeffect.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/scriptedquicksceneeffect.cpp.o' 'WORK/kwin-6.7.6/src/scripting/scriptedquicksceneeffect.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/externalbrightness_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/externalbrightness_v1.cpp'
+group 1 a4c7bb89bf121683b4e0f7725f400b69257bb3b19afc4965ec0e5e8723bf56d1 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/scripting/scripting.cpp.o' 'WORK/kwin-6.7.6/src/scripting/scripting.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/scripting_logging.cpp.o' 'WORK/kwin-6.7.6/src/scripting/scripting_logging.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/scriptingutils.cpp.o' 'WORK/kwin-6.7.6/src/scripting/scriptingutils.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/shortcuthandler.cpp.o' 'WORK/kwin-6.7.6/src/scripting/shortcuthandler.cpp'
+group 1 4539ca351ed4a2bf3c953200983c6ff4a27bf36f9a35b18734935b16b422ab90 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/scene/opengl/atlas.cpp.o' 'WORK/kwin-6.7.6/src/scene/opengl/atlas.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/tilemodel.cpp.o' 'WORK/kwin-6.7.6/src/scripting/tilemodel.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/virtualdesktopmodel.cpp.o' 'WORK/kwin-6.7.6/src/scripting/virtualdesktopmodel.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/windowmodel.cpp.o' 'WORK/kwin-6.7.6/src/scripting/windowmodel.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/windowthumbnailitem.cpp.o' 'WORK/kwin-6.7.6/src/scripting/windowthumbnailitem.cpp'
+member 'src/CMakeFiles/kwin.dir/scripting/workspace_wrapper.cpp.o' 'WORK/kwin-6.7.6/src/scripting/workspace_wrapper.cpp'
+member 'src/CMakeFiles/kwin.dir/shadow.cpp.o' 'WORK/kwin-6.7.6/src/shadow.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/fifo_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/fifo_v1.cpp'
+group 1 6775b27ec948f1ac72df6bb8b6786db67066561e12f7a5c6a33d3f7e47cbc45d plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/scene/surfaceitem_internal.cpp.o' 'WORK/kwin-6.7.6/src/scene/surfaceitem_internal.cpp'
+member 'src/CMakeFiles/kwin.dir/tiles/tilemanager.cpp.o' 'WORK/kwin-6.7.6/src/tiles/tilemanager.cpp'
+member 'src/CMakeFiles/kwin.dir/touch_input.cpp.o' 'WORK/kwin-6.7.6/src/touch_input.cpp'
+member 'src/CMakeFiles/kwin.dir/useractionprompt.cpp.o' 'WORK/kwin-6.7.6/src/useractionprompt.cpp'
+member 'src/CMakeFiles/kwin.dir/useractions.cpp.o' 'WORK/kwin-6.7.6/src/useractions.cpp'
+member 'src/CMakeFiles/kwin.dir/utils/svgcursorreader.cpp.o' 'WORK/kwin-6.7.6/src/utils/svgcursorreader.cpp'
+member 'src/CMakeFiles/kwin.dir/utils/version.cpp.o' 'WORK/kwin-6.7.6/src/utils/version.cpp'
+member 'src/CMakeFiles/kwin.dir/utils/xcursorreader.cpp.o' 'WORK/kwin-6.7.6/src/utils/xcursorreader.cpp'
+group 1 1e03be6dd183d82747ee3372b20ef36e8e7c264da9da55fee1cca516dc20de35 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/effect/quickeffect.cpp.o' 'WORK/kwin-6.7.6/src/effect/quickeffect.cpp'
+member 'src/CMakeFiles/kwin.dir/placeholderoutput.cpp.o' 'WORK/kwin-6.7.6/src/placeholderoutput.cpp'
+member 'src/CMakeFiles/kwin.dir/virtualdesktops.cpp.o' 'WORK/kwin-6.7.6/src/virtualdesktops.cpp'
+member 'src/CMakeFiles/kwin.dir/virtualdesktopsdbustypes.cpp.o' 'WORK/kwin-6.7.6/src/virtualdesktopsdbustypes.cpp'
+member 'src/CMakeFiles/kwin.dir/virtualkeyboard_dbus.cpp.o' 'WORK/kwin-6.7.6/src/virtualkeyboard_dbus.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/screencast_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/screencast_v1.cpp'
+group 1 b2722fcbdb60be910ade1756dc4d234ed8f13d3575ce840f9b9a6c8c7e8cdc55 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/scene/texture.cpp.o' 'WORK/kwin-6.7.6/src/scene/texture.cpp'
 member 'src/CMakeFiles/kwin.dir/vulkan/vulkan_device.cpp.o' 'WORK/kwin-6.7.6/src/vulkan/vulkan_device.cpp'
 member 'src/CMakeFiles/kwin.dir/vulkan/vulkan_logging.cpp.o' 'WORK/kwin-6.7.6/src/vulkan/vulkan_logging.cpp'
 member 'src/CMakeFiles/kwin.dir/vulkan/vulkan_render_time_query.cpp.o' 'WORK/kwin-6.7.6/src/vulkan/vulkan_render_time_query.cpp'
 member 'src/CMakeFiles/kwin.dir/vulkan/vulkan_swapchain.cpp.o' 'WORK/kwin-6.7.6/src/vulkan/vulkan_swapchain.cpp'
 member 'src/CMakeFiles/kwin.dir/vulkan/vulkan_texture.cpp.o' 'WORK/kwin-6.7.6/src/vulkan/vulkan_texture.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/pointerwarp_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/pointerwarp_v1.cpp'
+group 1 e766572c79ec9389edd6c4d37921cf8c062583a85f50e08210abb8332746aa40 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/wayland_server.cpp.o' 'WORK/kwin-6.7.6/src/wayland_server.cpp'
+member 'src/CMakeFiles/kwin.dir/scene/shadowitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/shadowitem.cpp'
 member 'src/CMakeFiles/kwin.dir/waylandshellintegration.cpp.o' 'WORK/kwin-6.7.6/src/waylandshellintegration.cpp'
 member 'src/CMakeFiles/kwin.dir/waylandwindow.cpp.o' 'WORK/kwin-6.7.6/src/waylandwindow.cpp'
-member 'src/CMakeFiles/kwin.dir/window.cpp.o' 'WORK/kwin-6.7.6/src/window.cpp'
-member 'src/CMakeFiles/kwin.dir/workspace.cpp.o' 'WORK/kwin-6.7.6/src/workspace.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/drmlease_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/drmlease_v1.cpp'
+group 1 f02b6151e18b9ac7bcc9dba974cc363a14bb522acab0b96e5cb4a405c7f84367 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/xdgactivationv1.cpp.o' 'WORK/kwin-6.7.6/src/xdgactivationv1.cpp'
 member 'src/CMakeFiles/kwin.dir/xdgshellintegration.cpp.o' 'WORK/kwin-6.7.6/src/xdgshellintegration.cpp'
-group 1 592b4c453bed288e08d6bab0306ec0dc6401124b22e93839c7154f9557edbdeb plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/netinfo.cpp.o' 'WORK/kwin-6.7.6/src/netinfo.cpp'
 member 'src/CMakeFiles/kwin.dir/xdgshellwindow.cpp.o' 'WORK/kwin-6.7.6/src/xdgshellwindow.cpp'
 member 'src/CMakeFiles/kwin.dir/xkb.cpp.o' 'WORK/kwin-6.7.6/src/xkb.cpp'
 member 'src/CMakeFiles/kwin.dir/xxpipv1integration.cpp.o' 'WORK/kwin-6.7.6/src/xxpipv1integration.cpp'
 member 'src/CMakeFiles/kwin.dir/xxpipv1window.cpp.o' 'WORK/kwin-6.7.6/src/xxpipv1window.cpp'
 member 'src/CMakeFiles/kwin.dir/atoms.cpp.o' 'WORK/kwin-6.7.6/src/atoms.cpp'
 member 'src/CMakeFiles/kwin.dir/events.cpp.o' 'WORK/kwin-6.7.6/src/events.cpp'
+group 1 8c75576d5dedf090b60a58dd32dc6e257c5e06b7df1fa2adf43bbc4d17a0fce7 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/netinfo.cpp.o' 'WORK/kwin-6.7.6/src/netinfo.cpp'
 member 'src/CMakeFiles/kwin.dir/group.cpp.o' 'WORK/kwin-6.7.6/src/group.cpp'
 member 'src/CMakeFiles/kwin.dir/rootinfo_filter.cpp.o' 'WORK/kwin-6.7.6/src/rootinfo_filter.cpp'
 member 'src/CMakeFiles/kwin.dir/syncalarmx11filter.cpp.o' 'WORK/kwin-6.7.6/src/syncalarmx11filter.cpp'
 member 'src/CMakeFiles/kwin.dir/window_property_notify_x11_filter.cpp.o' 'WORK/kwin-6.7.6/src/window_property_notify_x11_filter.cpp'
 member 'src/CMakeFiles/kwin.dir/x11eventfilter.cpp.o' 'WORK/kwin-6.7.6/src/x11eventfilter.cpp'
-group 1 bb9d07c111223abd2442ae376f8331580d682484b3b4964f69b6b666ca7bf9e0 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/x11window.cpp.o' 'WORK/kwin-6.7.6/src/x11window.cpp'
 member 'src/CMakeFiles/kwin.dir/settings.cpp.o' 'WORK/kwin-6.7.6_build/src/settings.cpp'
+group 1 1f9c7b3938a25bff46dfdbbdd1f60e3086d3dc98afef2e23b6ea438573972cf4 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/rulesettings.cpp.o' 'WORK/kwin-6.7.6_build/src/rulesettings.cpp'
 member 'src/CMakeFiles/kwin.dir/rulebooksettingsbase.cpp.o' 'WORK/kwin-6.7.6_build/src/rulebooksettingsbase.cpp'
 member 'src/CMakeFiles/kwin.dir/scriptadaptor.cpp.o' 'WORK/kwin-6.7.6_build/src/scriptadaptor.cpp'
@@ -213,153 +315,191 @@ member 'src/CMakeFiles/kwin.dir/virtualdesktopmanageradaptor.cpp.o' 'WORK/kwin-6
 member 'src/CMakeFiles/kwin.dir/sessionadaptor.cpp.o' 'WORK/kwin-6.7.6_build/src/sessionadaptor.cpp'
 member 'src/CMakeFiles/kwin.dir/pluginsadaptor.cpp.o' 'WORK/kwin-6.7.6_build/src/pluginsadaptor.cpp'
 member 'src/CMakeFiles/kwin.dir/dbusproperties_interface.cpp.o' 'WORK/kwin-6.7.6_build/src/dbusproperties_interface.cpp'
-group 1 86ab4cbf195988f3bd9e22ae18e6aaed9bff57d6cc4fd237702e10a9b5a9af84 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/sensorproxy_interface.cpp.o' 'WORK/kwin-6.7.6_build/src/sensorproxy_interface.cpp'
+member 'src/CMakeFiles/kwin.dir/screenlocker_interface.cpp.o' 'WORK/kwin-6.7.6_build/src/screenlocker_interface.cpp'
+group 1 72a3cb2e7caff500c1900f51d8ea4114f758c7c4bbde053c960ef83867d6fc50 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/backends/libinput/device.cpp.o' 'WORK/kwin-6.7.6/src/backends/libinput/device.cpp'
+member 'src/CMakeFiles/kwin.dir/tabletmodemanager.cpp.o' 'WORK/kwin-6.7.6/src/tabletmodemanager.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/libinput/events.cpp.o' 'WORK/kwin-6.7.6/src/backends/libinput/events.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/libinput/libinput_logging.cpp.o' 'WORK/kwin-6.7.6/src/backends/libinput/libinput_logging.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/libinput/libinputbackend.cpp.o' 'WORK/kwin-6.7.6/src/backends/libinput/libinputbackend.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/virtual/virtual_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/virtual/virtual_backend.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/lockscreen_overlay_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/lockscreen_overlay_v1.cpp'
+group 1 a0232f7eaf33dd9795cc9e166848c80e98ff9d0bde6c9be498169c05c7e3b07d plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/scene/surfaceitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/surfaceitem.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/subcompositor.cpp.o' 'WORK/kwin-6.7.6/src/wayland/subcompositor.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/surface.cpp.o' 'WORK/kwin-6.7.6/src/wayland/surface.cpp'
+group 1 9f8ad4b3341ab70bc59817bbb04ec8739b2988eabbc708ef93fb85a3e9b86de2 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/kwin_autogen/EWIEGA46WW/qrc_resources.cpp.o' 'WORK/kwin-6.7.6_build/src/kwin_autogen/EWIEGA46WW/qrc_resources.cpp'
-member 'src/CMakeFiles/kwin.dir/placeholderoutput.cpp.o' 'WORK/kwin-6.7.6/src/placeholderoutput.cpp'
-member 'src/CMakeFiles/kwin.dir/scripting/scripting.cpp.o' 'WORK/kwin-6.7.6/src/scripting/scripting.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/shmclientbuffer.cpp.o' 'WORK/kwin-6.7.6/src/wayland/shmclientbuffer.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/xdgtopleveltag_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgtopleveltag_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland-client/viewporter.cpp.o' 'WORK/kwin-6.7.6/src/wayland-client/viewporter.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland-client/waylandclientlogging.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland-client/waylandclientlogging.cpp'
+member 'src/CMakeFiles/kwin.dir/activities.cpp.o' 'WORK/kwin-6.7.6/src/activities.cpp'
+member 'src/CMakeFiles/kwin.dir/tabbox/clientmodel.cpp.o' 'WORK/kwin-6.7.6/src/tabbox/clientmodel.cpp'
+member 'src/CMakeFiles/kwin.dir/tabbox/switcheritem.cpp.o' 'WORK/kwin-6.7.6/src/tabbox/switcheritem.cpp'
 member 'src/CMakeFiles/kwin.dir/tabbox/tabbox.cpp.o' 'WORK/kwin-6.7.6/src/tabbox/tabbox.cpp'
 member 'src/CMakeFiles/kwin.dir/tabbox/tabbox_logging.cpp.o' 'WORK/kwin-6.7.6/src/tabbox/tabbox_logging.cpp'
 member 'src/CMakeFiles/kwin.dir/tabbox/tabboxconfig.cpp.o' 'WORK/kwin-6.7.6/src/tabbox/tabboxconfig.cpp'
 member 'src/CMakeFiles/kwin.dir/tabbox/tabboxhandler.cpp.o' 'WORK/kwin-6.7.6/src/tabbox/tabboxhandler.cpp'
 member 'src/CMakeFiles/kwin.dir/outputconfiglogging.cpp.o' 'WORK/kwin-6.7.6_build/src/outputconfiglogging.cpp'
-group 1 5ff748eee6fa3348f790af16acb71fd7f3f8a012610e1e1a2fd5e767b15a346e plain WORK/kwin-6.7.6_build
+group 1 65c3fa2168cc331788ffc23e4098dec34f99da691e9faeaa4257b5274f6fb19c plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/appmenu.cpp.o' 'WORK/kwin-6.7.6/src/appmenu.cpp'
 member 'src/CMakeFiles/kwin.dir/kwin_autogen/mocs_compilation.cpp.o' 'WORK/kwin-6.7.6_build/src/kwin_autogen/mocs_compilation.cpp'
 member 'src/CMakeFiles/kwin.dir/a11ykeyboardmonitor.cpp.o' 'WORK/kwin-6.7.6/src/a11ykeyboardmonitor.cpp'
 member 'src/CMakeFiles/kwin.dir/activation.cpp.o' 'WORK/kwin-6.7.6/src/activation.cpp'
-member 'src/CMakeFiles/kwin.dir/compositor.cpp.o' 'WORK/kwin-6.7.6/src/compositor.cpp'
-member 'src/CMakeFiles/kwin.dir/core/backendoutput.cpp.o' 'WORK/kwin-6.7.6/src/core/backendoutput.cpp'
-member 'src/CMakeFiles/kwin.dir/core/colorlut3d.cpp.o' 'WORK/kwin-6.7.6/src/core/colorlut3d.cpp'
-member 'src/CMakeFiles/kwin.dir/core/colorpipeline.cpp.o' 'WORK/kwin-6.7.6/src/core/colorpipeline.cpp'
-member 'src/CMakeFiles/kwin.dir/core/colorpipelinestage.cpp.o' 'WORK/kwin-6.7.6/src/core/colorpipelinestage.cpp'
-member 'src/CMakeFiles/kwin.dir/core/colorspace.cpp.o' 'WORK/kwin-6.7.6/src/core/colorspace.cpp'
-member 'src/CMakeFiles/kwin.dir/core/colortransformation.cpp.o' 'WORK/kwin-6.7.6/src/core/colortransformation.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/externalbrightness_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/externalbrightness_v1.cpp'
-group 1 3024de85d979683407017cb1e685d0d54680c218efd3f211f2cca057a4d90bd9 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/scene/surfaceitem_wayland.cpp.o' 'WORK/kwin-6.7.6/src/scene/surfaceitem_wayland.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/plasmavirtualdesktop.cpp.o' 'WORK/kwin-6.7.6/src/wayland/plasmavirtualdesktop.cpp'
+group 1 75864c1108c27e45286ba115f51549a97ae256489acc1f56894ff535bef1f599 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/decorations/settings.cpp.o' 'WORK/kwin-6.7.6/src/decorations/settings.cpp'
-member 'src/CMakeFiles/kwin.dir/client_machine.cpp.o' 'WORK/kwin-6.7.6/src/client_machine.cpp'
+member 'src/CMakeFiles/kwin.dir/decorations/decorationpalette.cpp.o' 'WORK/kwin-6.7.6/src/decorations/decorationpalette.cpp'
+member 'src/CMakeFiles/kwin.dir/decorations/decorations_logging.cpp.o' 'WORK/kwin-6.7.6/src/decorations/decorations_logging.cpp'
 member 'src/CMakeFiles/kwin.dir/dpmsinputeventfilter.cpp.o' 'WORK/kwin-6.7.6/src/dpmsinputeventfilter.cpp'
 member 'src/CMakeFiles/kwin.dir/effect/anidata.cpp.o' 'WORK/kwin-6.7.6/src/effect/anidata.cpp'
 member 'src/CMakeFiles/kwin.dir/effect/animationeffect.cpp.o' 'WORK/kwin-6.7.6/src/effect/animationeffect.cpp'
-member 'src/CMakeFiles/kwin.dir/effect/effectloader.cpp.o' 'WORK/kwin-6.7.6/src/effect/effectloader.cpp'
-member 'src/CMakeFiles/kwin.dir/effect/effecttogglablestate.cpp.o' 'WORK/kwin-6.7.6/src/effect/effecttogglablestate.cpp'
-member 'src/CMakeFiles/kwin.dir/effect/effectwindow.cpp.o' 'WORK/kwin-6.7.6/src/effect/effectwindow.cpp'
-member 'src/CMakeFiles/kwin.dir/effect/logging.cpp.o' 'WORK/kwin-6.7.6/src/effect/logging.cpp'
-member 'src/CMakeFiles/kwin.dir/effect/offscreeneffect.cpp.o' 'WORK/kwin-6.7.6/src/effect/offscreeneffect.cpp'
-member 'src/CMakeFiles/kwin.dir/effect/quickeffect.cpp.o' 'WORK/kwin-6.7.6/src/effect/quickeffect.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/drmlease_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/drmlease_v1.cpp'
-group 1 1acf91c806a889fce911be27994fd90e4f1b3156542fcb1b51ca98f97b9b8c40 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/decorations/decorationpalette.cpp.o' 'WORK/kwin-6.7.6/src/decorations/decorationpalette.cpp'
+member 'src/CMakeFiles/kwin.dir/tiles/tile.cpp.o' 'WORK/kwin-6.7.6/src/tiles/tile.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/securitycontext_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/securitycontext_v1.cpp'
+group 1 66f20daea370ee14afe2a1bb5d2c83f51c640e8bf82d98d5acf75b347e0f7bde plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/effect/offscreenquickview.cpp.o' 'WORK/kwin-6.7.6/src/effect/offscreenquickview.cpp'
 member 'src/CMakeFiles/kwin.dir/effect/timeline.cpp.o' 'WORK/kwin-6.7.6/src/effect/timeline.cpp'
 member 'src/CMakeFiles/kwin.dir/focuschain.cpp.o' 'WORK/kwin-6.7.6/src/focuschain.cpp'
 member 'src/CMakeFiles/kwin.dir/ftrace.cpp.o' 'WORK/kwin-6.7.6/src/ftrace.cpp'
-member 'src/CMakeFiles/kwin.dir/gestures.cpp.o' 'WORK/kwin-6.7.6/src/gestures.cpp'
-member 'src/CMakeFiles/kwin.dir/globalshortcuts.cpp.o' 'WORK/kwin-6.7.6/src/globalshortcuts.cpp'
-member 'src/CMakeFiles/kwin.dir/hide_cursor_spy.cpp.o' 'WORK/kwin-6.7.6/src/hide_cursor_spy.cpp'
-member 'src/CMakeFiles/kwin.dir/idle_inhibition.cpp.o' 'WORK/kwin-6.7.6/src/idle_inhibition.cpp'
-member 'src/CMakeFiles/kwin.dir/idledetector.cpp.o' 'WORK/kwin-6.7.6/src/idledetector.cpp'
-member 'src/CMakeFiles/kwin.dir/input.cpp.o' 'WORK/kwin-6.7.6/src/input.cpp'
-member 'src/CMakeFiles/kwin.dir/input_event.cpp.o' 'WORK/kwin-6.7.6/src/input_event.cpp'
-group 1 2f00172e34b675bed07c5cdef3825bea9d0468640159ccf9575af5b9060e6a4d plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_abstract_output.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_abstract_output.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/relativepointer_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/relativepointer_v1.cpp'
+group 1 bdd01e0a876b8185975524833d54112a6aef9174526e22e98b6aa8ff22c09e2e plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/internalwindow.cpp.o' 'WORK/kwin-6.7.6/src/internalwindow.cpp'
-member 'src/CMakeFiles/kwin.dir/effect/effect.cpp.o' 'WORK/kwin-6.7.6/src/effect/effect.cpp'
-member 'src/CMakeFiles/kwin.dir/input_event_spy.cpp.o' 'WORK/kwin-6.7.6/src/input_event_spy.cpp'
 member 'src/CMakeFiles/kwin.dir/inputmethod.cpp.o' 'WORK/kwin-6.7.6/src/inputmethod.cpp'
 member 'src/CMakeFiles/kwin.dir/inputpanelv1integration.cpp.o' 'WORK/kwin-6.7.6/src/inputpanelv1integration.cpp'
 member 'src/CMakeFiles/kwin.dir/inputpanelv1window.cpp.o' 'WORK/kwin-6.7.6/src/inputpanelv1window.cpp'
 member 'src/CMakeFiles/kwin.dir/keyboard_input.cpp.o' 'WORK/kwin-6.7.6/src/keyboard_input.cpp'
 member 'src/CMakeFiles/kwin.dir/keyboard_layout.cpp.o' 'WORK/kwin-6.7.6/src/keyboard_layout.cpp'
-member 'src/CMakeFiles/kwin.dir/keyboard_layout_switching.cpp.o' 'WORK/kwin-6.7.6/src/keyboard_layout_switching.cpp'
-member 'src/CMakeFiles/kwin.dir/keyboard_repeat.cpp.o' 'WORK/kwin-6.7.6/src/keyboard_repeat.cpp'
-member 'src/CMakeFiles/kwin.dir/killprompt.cpp.o' 'WORK/kwin-6.7.6/src/killprompt.cpp'
-member 'src/CMakeFiles/kwin.dir/killwindow.cpp.o' 'WORK/kwin-6.7.6/src/killwindow.cpp'
-group 1 82645f9aae60f21f2e1c17e864ac762d81a8965e595cbe098bffc6df720cf6db plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/effect/effectframe.cpp.o' 'WORK/kwin-6.7.6/src/effect/effectframe.cpp'
-member 'src/CMakeFiles/kwin.dir/opengl/gltexture.cpp.o' 'WORK/kwin-6.7.6/src/opengl/gltexture.cpp'
-member 'src/CMakeFiles/kwin.dir/opengl/glutils.cpp.o' 'WORK/kwin-6.7.6/src/opengl/glutils.cpp'
-member 'src/CMakeFiles/kwin.dir/opengl/glvertexbuffer.cpp.o' 'WORK/kwin-6.7.6/src/opengl/glvertexbuffer.cpp'
-member 'src/CMakeFiles/kwin.dir/opengl/icc_shader.cpp.o' 'WORK/kwin-6.7.6/src/opengl/icc_shader.cpp'
-member 'src/CMakeFiles/kwin.dir/options.cpp.o' 'WORK/kwin-6.7.6/src/options.cpp'
-member 'src/CMakeFiles/kwin.dir/osd.cpp.o' 'WORK/kwin-6.7.6/src/osd.cpp'
-member 'src/CMakeFiles/kwin.dir/outline.cpp.o' 'WORK/kwin-6.7.6/src/outline.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_virtual_output.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_virtual_output.cpp'
+group 1 6d6f46a092b83517d3f07765a765c1b9c2052b774d5c23c5cbd4b4a15642f7c0 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_egl_layer.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_egl_layer.cpp'
 member 'src/CMakeFiles/kwin.dir/outputconfigurationstore.cpp.o' 'WORK/kwin-6.7.6/src/outputconfigurationstore.cpp'
 member 'src/CMakeFiles/kwin.dir/placeholderinputeventfilter.cpp.o' 'WORK/kwin-6.7.6/src/placeholderinputeventfilter.cpp'
 member 'src/CMakeFiles/kwin.dir/placement.cpp.o' 'WORK/kwin-6.7.6/src/placement.cpp'
-member 'src/CMakeFiles/kwin.dir/placementtracker.cpp.o' 'WORK/kwin-6.7.6/src/placementtracker.cpp'
-group 1 8bc1f7f910af16e28eb2a257e7aca471aa6f3d42172de578c974cad6c6e55dd6 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/wayland/slide.cpp.o' 'WORK/kwin-6.7.6/src/wayland/slide.cpp'
+group 1 4a3d6f26aa301f1374da05ba284e1d82153d93ed7878b3d4057d3f4c1aa37c72 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/pluginmanager.cpp.o' 'WORK/kwin-6.7.6/src/pluginmanager.cpp'
-member 'src/CMakeFiles/kwin.dir/effect/effecthandler.cpp.o' 'WORK/kwin-6.7.6/src/effect/effecthandler.cpp'
+member 'src/CMakeFiles/kwin.dir/placementtracker.cpp.o' 'WORK/kwin-6.7.6/src/placementtracker.cpp'
 member 'src/CMakeFiles/kwin.dir/plugin.cpp.o' 'WORK/kwin-6.7.6/src/plugin.cpp'
 member 'src/CMakeFiles/kwin.dir/pointer_input.cpp.o' 'WORK/kwin-6.7.6/src/pointer_input.cpp'
 member 'src/CMakeFiles/kwin.dir/qpainter/qpainterbackend.cpp.o' 'WORK/kwin-6.7.6/src/qpainter/qpainterbackend.cpp'
 member 'src/CMakeFiles/kwin.dir/qpainter/qpainterswapchain.cpp.o' 'WORK/kwin-6.7.6/src/qpainter/qpainterswapchain.cpp'
 member 'src/CMakeFiles/kwin.dir/renderloopdrivenqanimationdriver.cpp.o' 'WORK/kwin-6.7.6/src/renderloopdrivenqanimationdriver.cpp'
 member 'src/CMakeFiles/kwin.dir/rulebooksettings.cpp.o' 'WORK/kwin-6.7.6/src/rulebooksettings.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/virtual/virtual_qpainter_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/virtual/virtual_qpainter_backend.cpp'
+group 1 3f1b292fca53c11c47cf23510553ed09fba738dd0187e9ebb70506cebfe57a48 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/rules.cpp.o' 'WORK/kwin-6.7.6/src/rules.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/atlas.cpp.o' 'WORK/kwin-6.7.6/src/scene/atlas.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/backgroundeffectitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/backgroundeffectitem.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/borderoutline.cpp.o' 'WORK/kwin-6.7.6/src/scene/borderoutline.cpp'
-group 1 9be87be32aac21a4b9be9b27e2d1447d7b0b5a34a5f53b15eafda49f7eb1c55e plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_egl_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_egl_backend.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/borderradius.cpp.o' 'WORK/kwin-6.7.6/src/scene/borderradius.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/decorationitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/decorationitem.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/dndiconitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/dndiconitem.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/imageitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/imageitem.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_backend.cpp'
+group 1 dbf266a73ba9f5c78f2262a916e21a03d17fec9f360c5aba2e3cd3375e78342f plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_layer.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_layer.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/item.cpp.o' 'WORK/kwin-6.7.6/src/scene/item.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/itemgeometry.cpp.o' 'WORK/kwin-6.7.6/src/scene/itemgeometry.cpp'
+member 'src/CMakeFiles/kwin.dir/scene/itemrenderer_opengl.cpp.o' 'WORK/kwin-6.7.6/src/scene/itemrenderer_opengl.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/itemrenderer_qpainter.cpp.o' 'WORK/kwin-6.7.6/src/scene/itemrenderer_qpainter.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/ninepatch.cpp.o' 'WORK/kwin-6.7.6/src/scene/ninepatch.cpp'
-member 'src/CMakeFiles/kwin.dir/scene/opengl/atlas.cpp.o' 'WORK/kwin-6.7.6/src/scene/opengl/atlas.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/contenttype_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/contenttype_v1.cpp'
-group 1 1cc54b68283a574bc752c110b58c95765620d1a38b0adbb370bfbb058c0c8ddf plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/wayland/fixes.cpp.o' 'WORK/kwin-6.7.6/src/wayland/fixes.cpp'
-member 'src/CMakeFiles/kwin.dir/internalinputmethodcontext.cpp.o' 'WORK/kwin-6.7.6/src/internalinputmethodcontext.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/opengl/ninepatch.cpp.o' 'WORK/kwin-6.7.6/src/scene/opengl/ninepatch.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/shadow.cpp.o' 'WORK/kwin-6.7.6/src/wayland/shadow.cpp'
+group 1 1c68b3424403766ab72e3b69f784b5aa462bfcec4ec8d8c16eb9d4186d844f2d plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_pipeline.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_pipeline.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/opengl/texture.cpp.o' 'WORK/kwin-6.7.6/src/scene/opengl/texture.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/outlinedborderitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/outlinedborderitem.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/qpainter/atlas.cpp.o' 'WORK/kwin-6.7.6/src/scene/qpainter/atlas.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/qpainter/texture.cpp.o' 'WORK/kwin-6.7.6/src/scene/qpainter/texture.cpp'
 member 'src/CMakeFiles/kwin.dir/scene/rootitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/rootitem.cpp'
-group 1 8e11c60817dcb0194519cc86f3af6f20d55df4bc839ba91b24d365d7c0848482 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/scene/scene.cpp.o' 'WORK/kwin-6.7.6/src/scene/scene.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/textinput_v2.cpp.o' 'WORK/kwin-6.7.6/src/wayland/textinput_v2.cpp'
+group 1 44e5ce971d773aa33284288a488e8e1df269c7e1b0b01d640ca941238263bfb1 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/backends/drm/drm_buffer.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_buffer.cpp'
-member 'src/CMakeFiles/kwin.dir/sensorproxy_interface.cpp.o' 'WORK/kwin-6.7.6_build/src/sensorproxy_interface.cpp'
-member 'src/CMakeFiles/kwin.dir/screenlocker_interface.cpp.o' 'WORK/kwin-6.7.6_build/src/screenlocker_interface.cpp'
 member 'src/CMakeFiles/kwin.dir/appmenu_interface.cpp.o' 'WORK/kwin-6.7.6_build/src/appmenu_interface.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/drm/drm_blob.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_blob.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/drm/drm_colorop.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_colorop.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/drm/drm_commit.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_commit.cpp'
+group 1 4c6e783473759e998253db069a27099c03df005e987f35df8f9a5ac865aa71f4 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/backends/drm/drm_commit_thread.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_commit_thread.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_commit.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_commit.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/drm/drm_connector.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_connector.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/drm/drm_crtc.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_crtc.cpp'
-group 1 232199f39a1b44e85fdba23a2559d1ae62181a4796622bf33ed76356cb2a0ba2 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/backends/libinput/device.cpp.o' 'WORK/kwin-6.7.6/src/backends/libinput/device.cpp'
-member 'src/CMakeFiles/kwin.dir/popup_input_filter.cpp.o' 'WORK/kwin-6.7.6/src/popup_input_filter.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_egl_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_egl_backend.cpp'
+member 'src/CMakeFiles/kwin.dir/utils/gravity.cpp.o' 'WORK/kwin-6.7.6/src/utils/gravity.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/xwaylandshell_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xwaylandshell_v1.cpp'
+group 1 a385c8f919ab4f805c7a49c0de54645aa1870beb9f0555ec78f1cd560f43a421 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_egl_layer_surface.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_egl_layer_surface.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_gpu.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_gpu.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/appmenu.cpp.o' 'WORK/kwin-6.7.6/src/wayland/appmenu.cpp'
+group 1 50fd25dabc0d22662c1c100a07f2069b0607ad618ccd41e300f318c9f3929eab plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_output.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_output.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_logging.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_logging.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_object.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_object.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_pipeline_legacy.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_pipeline_legacy.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_plane.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_plane.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/drm/drm_property.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_property.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/backgroundeffect_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/backgroundeffect_v1.cpp'
+group 1 8680ff52efe4f2bdb0a7177bb90a6bba44d28503e3d7527ebf99209a04836dfd plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_egl_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_egl_backend.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/drm/drm_qpainter_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_qpainter_backend.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/drm/drm_qpainter_layer.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_qpainter_layer.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/drm/drm_virtual_egl_layer.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_virtual_egl_layer.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/fakeinput/fakeinputbackend.cpp.o' 'WORK/kwin-6.7.6/src/backends/fakeinput/fakeinputbackend.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/fakeinput/fakeinputdevice.cpp.o' 'WORK/kwin-6.7.6/src/backends/fakeinput/fakeinputdevice.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/libinput/connection.cpp.o' 'WORK/kwin-6.7.6/src/backends/libinput/connection.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/libinput/context.cpp.o' 'WORK/kwin-6.7.6/src/backends/libinput/context.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/libinput/events.cpp.o' 'WORK/kwin-6.7.6/src/backends/libinput/events.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/libinput/libinput_logging.cpp.o' 'WORK/kwin-6.7.6/src/backends/libinput/libinput_logging.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/libinput/libinputbackend.cpp.o' 'WORK/kwin-6.7.6/src/backends/libinput/libinputbackend.cpp'
-group 1 213ba64f7bba06a145320414f578e578d0c39bb5f213f3a4f3e7d39a4f5fde22 plain WORK/kwin-6.7.6_build
+group 1 225c43fe3b0918ee3d84754f12940b43ed56e4a4c4e481dda4af069491948b33 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/utils/edid.cpp.o' 'WORK/kwin-6.7.6/src/utils/edid.cpp'
-member 'src/CMakeFiles/kwin.dir/scene/cursoritem.cpp.o' 'WORK/kwin-6.7.6/src/scene/cursoritem.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_qpainter_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_qpainter_backend.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/x11/x11_windowed_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/x11/x11_windowed_backend.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_backend.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/x11/x11_windowed_egl_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/x11/x11_windowed_egl_backend.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/x11/x11_windowed_logging.cpp.o' 'WORK/kwin-6.7.6/src/backends/x11/x11_windowed_logging.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/x11/x11_windowed_output.cpp.o' 'WORK/kwin-6.7.6/src/backends/x11/x11_windowed_output.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/x11/x11_windowed_qpainter_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/x11/x11_windowed_qpainter_backend.cpp'
 member 'src/CMakeFiles/kwin.dir/utils/common.cpp.o' 'WORK/kwin-6.7.6/src/utils/common.cpp'
 member 'src/CMakeFiles/kwin.dir/utils/filedescriptor.cpp.o' 'WORK/kwin-6.7.6/src/utils/filedescriptor.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/idlenotify_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/idlenotify_v1.cpp'
-group 1 6902db27a52817bf8c835e8172aecf52f4f0d9a01d07bb455feaa4750466e559 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/scene/itemrenderer.cpp.o' 'WORK/kwin-6.7.6/src/scene/itemrenderer.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/singlepixelbuffer.cpp.o' 'WORK/kwin-6.7.6/src/wayland/singlepixelbuffer.cpp'
+group 1 a06b1b1555df16d83928e383e4dd53f3ebca61c9e9bd578b3273f6ea7f48cc5b plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/utils/cursortheme.cpp.o' 'WORK/kwin-6.7.6/src/utils/cursortheme.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/abstract_drop_handler.cpp.o' 'WORK/kwin-6.7.6/src/wayland/abstract_drop_handler.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/alphamodifier_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/alphamodifier_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/clientconnection.cpp.o' 'WORK/kwin-6.7.6/src/wayland/clientconnection.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/colormanagement_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/colormanagement_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/datacontroldevice_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/datacontroldevice_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/datacontroldevicemanager_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/datacontroldevicemanager_v1.cpp'
+group 1 e163a3fe0827fa31479d0532dae1962e92fbbf53918028f49d065d0b89f1ae2e plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/utils/orientationsensor.cpp.o' 'WORK/kwin-6.7.6/src/utils/orientationsensor.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/outputmanagement_v2.cpp.o' 'WORK/kwin-6.7.6/src/wayland/outputmanagement_v2.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/pointer.cpp.o' 'WORK/kwin-6.7.6/src/wayland/pointer.cpp'
+group 1 ccc06c32192771958f2a9f5f3f29f1cbd53787743b5f09b38a436e9879528cc6 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/wayland/tablet_v2.cpp.o' 'WORK/kwin-6.7.6/src/wayland/tablet_v2.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/textinput.cpp.o' 'WORK/kwin-6.7.6/src/wayland/textinput.cpp'
+group 1 84a22a0ffa556b30db10cf0bd7768688f3ad1ddf53f351f39af63cf13604ed56 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/wayland/xdgsession_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgsession_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/xdgsystembell_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgsystembell_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/xwaylandkeyboardgrab_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xwaylandkeyboardgrab_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland-client/linuxdmabuf.cpp.o' 'WORK/kwin-6.7.6/src/wayland-client/linuxdmabuf.cpp'
+group 1 91965aa17161dc8533615101b66d4757e28d8b8550e4ba16c5526a78a240fb48 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/core/session_consolekit.cpp.o' 'WORK/kwin-6.7.6/src/core/session_consolekit.cpp'
+member 'src/CMakeFiles/kwin.dir/core/session_noop.cpp.o' 'WORK/kwin-6.7.6/src/core/session_noop.cpp'
+member 'src/CMakeFiles/kwin.dir/core/shmgraphicsbufferallocator.cpp.o' 'WORK/kwin-6.7.6/src/core/shmgraphicsbufferallocator.cpp'
+member 'src/CMakeFiles/kwin.dir/cursor.cpp.o' 'WORK/kwin-6.7.6/src/cursor.cpp'
+member 'src/CMakeFiles/kwin.dir/cursorsource.cpp.o' 'WORK/kwin-6.7.6/src/cursorsource.cpp'
+member 'src/CMakeFiles/kwin.dir/dbusinterface.cpp.o' 'WORK/kwin-6.7.6/src/dbusinterface.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/contenttype_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/contenttype_v1.cpp'
+group 1 f88889096a9e14b86b46bc3a6187d88d802a92f931cb377b9da006360c4db4b2 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/sm.cpp.o' 'WORK/kwin-6.7.6/src/sm.cpp'
+member 'src/CMakeFiles/kwin.dir/tablet_input.cpp.o' 'WORK/kwin-6.7.6/src/tablet_input.cpp'
+member 'src/CMakeFiles/kwin.dir/tiles/customtile.cpp.o' 'WORK/kwin-6.7.6/src/tiles/customtile.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/cursorshape_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/cursorshape_v1.cpp'
+group 1 0466ea68938e447ae2bf97b50e7d3c1201ef4bdca652d9c1b5aadb115fd6465d plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/backends/virtual/virtual_egl_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/virtual/virtual_egl_backend.cpp'
+member 'src/CMakeFiles/kwin.dir/effect/effecthandler.cpp.o' 'WORK/kwin-6.7.6/src/effect/effecthandler.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/virtual/virtual_logging.cpp.o' 'WORK/kwin-6.7.6/src/backends/virtual/virtual_logging.cpp'
+group 1 ca3f8037839d70109415fb9e4228ec29f2c73b7630ad860d1969b82c0e87f9d0 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/utils/lightsensor.cpp.o' 'WORK/kwin-6.7.6/src/utils/lightsensor.cpp'
 member 'src/CMakeFiles/kwin.dir/utils/ramfile.cpp.o' 'WORK/kwin-6.7.6/src/utils/ramfile.cpp'
 member 'src/CMakeFiles/kwin.dir/utils/realtime.cpp.o' 'WORK/kwin-6.7.6/src/utils/realtime.cpp'
 member 'src/CMakeFiles/kwin.dir/utils/softwarevsyncmonitor.cpp.o' 'WORK/kwin-6.7.6/src/utils/softwarevsyncmonitor.cpp'
@@ -369,155 +509,63 @@ member 'src/CMakeFiles/kwin.dir/utils/vsyncmonitor.cpp.o' 'WORK/kwin-6.7.6/src/u
 member 'src/CMakeFiles/kwin.dir/utils/xcbutils.cpp.o' 'WORK/kwin-6.7.6/src/utils/xcbutils.cpp'
 member 'src/CMakeFiles/kwin.dir/utils/executable_path_proc.cpp.o' 'WORK/kwin-6.7.6/src/utils/executable_path_proc.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/abstract_data_source.cpp.o' 'WORK/kwin-6.7.6/src/wayland/abstract_data_source.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/abstract_drop_handler.cpp.o' 'WORK/kwin-6.7.6/src/wayland/abstract_drop_handler.cpp'
-group 1 bacae21f819df870477d8fcf7aa07c5d0fca93fea694077d8cbbcc4f7c863e3b plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/debug_console.cpp.o' 'WORK/kwin-6.7.6/src/debug_console.cpp'
-member 'src/CMakeFiles/kwin.dir/scene/itemrenderer_opengl.cpp.o' 'WORK/kwin-6.7.6/src/scene/itemrenderer_opengl.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/alphamodifier_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/alphamodifier_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/clientconnection.cpp.o' 'WORK/kwin-6.7.6/src/wayland/clientconnection.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/colormanagement_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/colormanagement_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/datacontroldevice_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/datacontroldevice_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/datacontroldevicemanager_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/datacontroldevicemanager_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/dpms.cpp.o' 'WORK/kwin-6.7.6/src/wayland/dpms.cpp'
+group 1 dffd7c758d98763b97009cb2fd63e9fdd58ad61f3c59046bedd2974be67d657a plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/wayland/datacontroloffer_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/datacontroloffer_v1.cpp'
-group 1 28418c7a06789a3048ae06d3d4a9022fc36a3a0f966c9ea048ecb027c99892e6 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/scene/scene.cpp.o' 'WORK/kwin-6.7.6/src/scene/scene.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/fractionalscale_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/fractionalscale_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/fractionalscale_v2.cpp.o' 'WORK/kwin-6.7.6/src/wayland/fractionalscale_v2.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/frog_colormanagement_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/frog_colormanagement_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/keyboard.cpp.o' 'WORK/kwin-6.7.6/src/wayland/keyboard.cpp'
-group 1 c0831677c607943a620e161b45de396aea50032f9badca4fd8d069657988ccd8 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/scene/shadowitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/shadowitem.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/linuxdmabufv1clientbuffer.cpp.o' 'WORK/kwin-6.7.6/src/wayland/linuxdmabufv1clientbuffer.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/pointer.cpp.o' 'WORK/kwin-6.7.6/src/wayland/pointer.cpp'
-group 1 0b886294dc9e2a3800e99d99c547bfcb854ff61f23c5a0c9d1bd0f543421fc94 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/scene/surfaceitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/surfaceitem.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/pointerwarp_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/pointerwarp_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/presentationtime.cpp.o' 'WORK/kwin-6.7.6/src/wayland/presentationtime.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/primaryselectiondevice_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/primaryselectiondevice_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/primaryselectiondevicemanager_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/primaryselectiondevicemanager_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/primaryselectionoffer_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/primaryselectionoffer_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/primaryselectionsource_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/primaryselectionsource_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/region.cpp.o' 'WORK/kwin-6.7.6/src/wayland/region.cpp'
-group 1 09bd4accc68440a0315a0d112fb93d4bcb798e8c77112150843706af380c27cc plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/wayland/server_decoration.cpp.o' 'WORK/kwin-6.7.6/src/wayland/server_decoration.cpp'
-member 'src/CMakeFiles/kwin.dir/scene/surfaceitem_internal.cpp.o' 'WORK/kwin-6.7.6/src/scene/surfaceitem_internal.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/surface.cpp.o' 'WORK/kwin-6.7.6/src/wayland/surface.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/textinput.cpp.o' 'WORK/kwin-6.7.6/src/wayland/textinput.cpp'
-group 1 4ab43360b731d26d935e98248aabf490e0f44f6939f7c0ea40e07999b5431928 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/scene/surfaceitem_wayland.cpp.o' 'WORK/kwin-6.7.6/src/scene/surfaceitem_wayland.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/xdgtopleveldrag_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgtopleveldrag_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/xdgtopleveltag_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgtopleveltag_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/xwaylandkeyboardgrab_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xwaylandkeyboardgrab_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland-client/linuxdmabuf.cpp.o' 'WORK/kwin-6.7.6/src/wayland-client/linuxdmabuf.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland-client/viewporter.cpp.o' 'WORK/kwin-6.7.6/src/wayland-client/viewporter.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland-client/waylandclientlogging.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland-client/waylandclientlogging.cpp'
-member 'src/CMakeFiles/kwin.dir/activities.cpp.o' 'WORK/kwin-6.7.6/src/activities.cpp'
-member 'src/CMakeFiles/kwin.dir/tabbox/clientmodel.cpp.o' 'WORK/kwin-6.7.6/src/tabbox/clientmodel.cpp'
-member 'src/CMakeFiles/kwin.dir/tabbox/switcheritem.cpp.o' 'WORK/kwin-6.7.6/src/tabbox/switcheritem.cpp'
-group 1 d9c9e140cd1f66f2c24415c2392cbabd885e1c7ca6c66c7072df7c6f9ec78857 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/scene/workspacescene.cpp.o' 'WORK/kwin-6.7.6/src/scene/workspacescene.cpp'
-member 'src/CMakeFiles/kwin.dir/scene/texture.cpp.o' 'WORK/kwin-6.7.6/src/scene/texture.cpp'
-member 'src/CMakeFiles/kwin.dir/scene/windowitem.cpp.o' 'WORK/kwin-6.7.6/src/scene/windowitem.cpp'
-member 'src/CMakeFiles/kwin.dir/screenedge.cpp.o' 'WORK/kwin-6.7.6/src/screenedge.cpp'
-member 'src/CMakeFiles/kwin.dir/screenedgegestures.cpp.o' 'WORK/kwin-6.7.6/src/screenedgegestures.cpp'
-member 'src/CMakeFiles/kwin.dir/scripting/dbuscall.cpp.o' 'WORK/kwin-6.7.6/src/scripting/dbuscall.cpp'
-member 'src/CMakeFiles/kwin.dir/scripting/desktopbackgrounditem.cpp.o' 'WORK/kwin-6.7.6/src/scripting/desktopbackgrounditem.cpp'
-member 'src/CMakeFiles/kwin.dir/scripting/gesturehandler.cpp.o' 'WORK/kwin-6.7.6/src/scripting/gesturehandler.cpp'
-member 'src/CMakeFiles/kwin.dir/scripting/screenedgehandler.cpp.o' 'WORK/kwin-6.7.6/src/scripting/screenedgehandler.cpp'
-member 'src/CMakeFiles/kwin.dir/scripting/scripting_logging.cpp.o' 'WORK/kwin-6.7.6/src/scripting/scripting_logging.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/output_order_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/output_order_v1.cpp'
-group 1 ff18015ae62f0e634a1c22e4fead7c9c9337b6254e6f8cc628c0a07723fc097b plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/scripting/scriptedeffect.cpp.o' 'WORK/kwin-6.7.6/src/scripting/scriptedeffect.cpp'
-member 'src/CMakeFiles/kwin.dir/tiles/tilemanager.cpp.o' 'WORK/kwin-6.7.6/src/tiles/tilemanager.cpp'
-member 'src/CMakeFiles/kwin.dir/touch_input.cpp.o' 'WORK/kwin-6.7.6/src/touch_input.cpp'
-member 'src/CMakeFiles/kwin.dir/useractionprompt.cpp.o' 'WORK/kwin-6.7.6/src/useractionprompt.cpp'
-member 'src/CMakeFiles/kwin.dir/useractions.cpp.o' 'WORK/kwin-6.7.6/src/useractions.cpp'
-member 'src/CMakeFiles/kwin.dir/utils/svgcursorreader.cpp.o' 'WORK/kwin-6.7.6/src/utils/svgcursorreader.cpp'
-member 'src/CMakeFiles/kwin.dir/utils/version.cpp.o' 'WORK/kwin-6.7.6/src/utils/version.cpp'
-member 'src/CMakeFiles/kwin.dir/utils/xcursorreader.cpp.o' 'WORK/kwin-6.7.6/src/utils/xcursorreader.cpp'
-member 'src/CMakeFiles/kwin.dir/virtualdesktops.cpp.o' 'WORK/kwin-6.7.6/src/virtualdesktops.cpp'
-member 'src/CMakeFiles/kwin.dir/virtualdesktopsdbustypes.cpp.o' 'WORK/kwin-6.7.6/src/virtualdesktopsdbustypes.cpp'
-member 'src/CMakeFiles/kwin.dir/virtualkeyboard_dbus.cpp.o' 'WORK/kwin-6.7.6/src/virtualkeyboard_dbus.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/outputdevice_v2.cpp.o' 'WORK/kwin-6.7.6/src/wayland/outputdevice_v2.cpp'
-group 1 10019ee8943a7cbccbe13b737c31463a566e6725c5949a47c0ce47fe3ead1078 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/backends/virtual/virtual_egl_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/virtual/virtual_egl_backend.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/virtual/virtual_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/virtual/virtual_backend.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/virtual/virtual_logging.cpp.o' 'WORK/kwin-6.7.6/src/backends/virtual/virtual_logging.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/pointergestures_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/pointergestures_v1.cpp'
-group 1 e23e949e748916c9021d988b0be870b72029274042b5db2e3feb26f036edca18 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/scripting/windowmodel.cpp.o' 'WORK/kwin-6.7.6/src/scripting/windowmodel.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/datacontrolsource_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/datacontrolsource_v1.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/datadevice.cpp.o' 'WORK/kwin-6.7.6/src/wayland/datadevice.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/datadevicemanager.cpp.o' 'WORK/kwin-6.7.6/src/wayland/datadevicemanager.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/dataoffer.cpp.o' 'WORK/kwin-6.7.6/src/wayland/dataoffer.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/datasource.cpp.o' 'WORK/kwin-6.7.6/src/wayland/datasource.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/display.cpp.o' 'WORK/kwin-6.7.6/src/wayland/display.cpp'
-group 1 4c85f7805267c6cc962b8e88463399a53ab49bb24f61a08d61d6c0ed7abf6ce8 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/tabletmodemanager.cpp.o' 'WORK/kwin-6.7.6/src/tabletmodemanager.cpp'
+group 1 b2efc0b0b23f5f56a255eddf7edb5805b45358febc5a1c131b4ac2103e13f0f6 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/wayland/fixes.cpp.o' 'WORK/kwin-6.7.6/src/wayland/fixes.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/fractionalscale_v2.cpp.o' 'WORK/kwin-6.7.6/src/wayland/fractionalscale_v2.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/keyboard.cpp.o' 'WORK/kwin-6.7.6/src/wayland/keyboard.cpp'
+group 1 d52929c8c31256b8727c49a22f5fa3f281f87b2e685c7a73593c204f2ab8e707 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/wayland/pointergestures_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/pointergestures_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/presentationtime.cpp.o' 'WORK/kwin-6.7.6/src/wayland/presentationtime.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/primaryselectiondevice_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/primaryselectiondevice_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/primaryselectionoffer_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/primaryselectionoffer_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/primaryselectionsource_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/primaryselectionsource_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/region.cpp.o' 'WORK/kwin-6.7.6/src/wayland/region.cpp'
+group 1 4884586641e8a7e7feedb4a3521931a9fb84235efce3942fca3e41a67b9a0a1d plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/wayland/textinput_v3.cpp.o' 'WORK/kwin-6.7.6/src/wayland/textinput_v3.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/touch.cpp.o' 'WORK/kwin-6.7.6/src/wayland/touch.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/transaction.cpp.o' 'WORK/kwin-6.7.6/src/wayland/transaction.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/xdgdecoration_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgdecoration_v1.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/xdgdialog_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgdialog_v1.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/xdgforeign_v2.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgforeign_v2.cpp'
-group 1 f6407d3f303a3ae7d1fea7098a533ce9be0e8872c36addb8b613be5ccd87f698 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/scripting/scriptingutils.cpp.o' 'WORK/kwin-6.7.6/src/scripting/scriptingutils.cpp'
-member 'src/CMakeFiles/kwin.dir/scripting/shortcuthandler.cpp.o' 'WORK/kwin-6.7.6/src/scripting/shortcuthandler.cpp'
-member 'src/CMakeFiles/kwin.dir/scripting/windowthumbnailitem.cpp.o' 'WORK/kwin-6.7.6/src/scripting/windowthumbnailitem.cpp'
-member 'src/CMakeFiles/kwin.dir/scripting/workspace_wrapper.cpp.o' 'WORK/kwin-6.7.6/src/scripting/workspace_wrapper.cpp'
-member 'src/CMakeFiles/kwin.dir/shadow.cpp.o' 'WORK/kwin-6.7.6/src/shadow.cpp'
-member 'src/CMakeFiles/kwin.dir/sm.cpp.o' 'WORK/kwin-6.7.6/src/sm.cpp'
-member 'src/CMakeFiles/kwin.dir/tablet_input.cpp.o' 'WORK/kwin-6.7.6/src/tablet_input.cpp'
-member 'src/CMakeFiles/kwin.dir/tiles/customtile.cpp.o' 'WORK/kwin-6.7.6/src/tiles/customtile.cpp'
-member 'src/CMakeFiles/kwin.dir/tiles/tile.cpp.o' 'WORK/kwin-6.7.6/src/tiles/tile.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/singlepixelbuffer.cpp.o' 'WORK/kwin-6.7.6/src/wayland/singlepixelbuffer.cpp'
-group 1 a4a198f019c3d9965dabaa344bb60e7834ba39f5fbbd28d119d827d22edff07f plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/backends/fakeinput/fakeinputdevice.cpp.o' 'WORK/kwin-6.7.6/src/backends/fakeinput/fakeinputdevice.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_output.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_output.cpp'
-member 'src/CMakeFiles/kwin.dir/utils/lightsensor.cpp.o' 'WORK/kwin-6.7.6/src/utils/lightsensor.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/backgroundeffect_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/backgroundeffect_v1.cpp'
-group 1 2f3e91162bf212876471a476be5e475a9acfa4613e7d2432b08d79115e3cd33f plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/scripting/virtualdesktopmodel.cpp.o' 'WORK/kwin-6.7.6/src/scripting/virtualdesktopmodel.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/virtual/virtual_qpainter_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/virtual/virtual_qpainter_backend.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/plasmavirtualdesktop.cpp.o' 'WORK/kwin-6.7.6/src/wayland/plasmavirtualdesktop.cpp'
-group 1 bb1752df7b2e44fdb01580f7d555a30fb2813c4c1ed0b5bc23cfdbdb7b0d88b0 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/backends/drm/drm_output.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_output.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/drm/drm_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_backend.cpp'
-member 'src/CMakeFiles/kwin.dir/utils/cursortheme.cpp.o' 'WORK/kwin-6.7.6/src/utils/cursortheme.cpp'
-member 'src/CMakeFiles/kwin.dir/utils/proximitysensor.cpp.o' 'WORK/kwin-6.7.6/src/utils/proximitysensor.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/cursorshape_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/cursorshape_v1.cpp'
-group 1 518138c2bef49bb210171f7c762359595213b8b7c7e4004f817caf536e18a60c plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/backends/drm/drm_egl_layer.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_egl_layer.cpp'
-member 'src/CMakeFiles/kwin.dir/scripting/tilemodel.cpp.o' 'WORK/kwin-6.7.6/src/scripting/tilemodel.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/drm/drm_virtual_output.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_virtual_output.cpp'
+group 1 b6b05dbdee41ba4decc8dbffa2ab98f75658a438d2e42a6e03d0b6fde7d91baa plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_display.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_display.cpp'
 member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_logging.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_logging.cpp'
-member 'src/CMakeFiles/kwin.dir/utils/gravity.cpp.o' 'WORK/kwin-6.7.6/src/utils/gravity.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/appmenu.cpp.o' 'WORK/kwin-6.7.6/src/wayland/appmenu.cpp'
-group 1 d7284be2d0fb836c8bf982559ba0344bc79d22fc9a625adef2312ad315e5173e plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/backends/drm/drm_layer.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_layer.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/dpms.cpp.o' 'WORK/kwin-6.7.6/src/wayland/dpms.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/xdgsystembell_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgsystembell_v1.cpp'
-group 1 b53afa82f685cba3afe59c096e49a27feeb33b17b8ced8fdd37bbab847d017ba plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_backend.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/x11/x11_windowed_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/x11/x11_windowed_backend.cpp'
 member 'src/CMakeFiles/kwin.dir/wayland/idle.cpp.o' 'WORK/kwin-6.7.6/src/wayland/idle.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/xdgtoplevelicon_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgtoplevelicon_v1.cpp'
-group 1 0c741b2fd2915da9f43b2bbd0a84a93d8dbf3d8e94d3d23509b256cd19b760dc plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/tiles/quicktile.cpp.o' 'WORK/kwin-6.7.6/src/tiles/quicktile.cpp'
-member 'src/CMakeFiles/kwin.dir/backends/virtual/virtual_output.cpp.o' 'WORK/kwin-6.7.6/src/backends/virtual/virtual_output.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/output.cpp.o' 'WORK/kwin-6.7.6/src/wayland/output.cpp'
-group 1 cbf3ee7dd775b61e07e7b867cb4f9d41d90dcb8a3d4d024d5bf888508bd3d814 plain WORK/kwin-6.7.6_build
-member 'src/CMakeFiles/kwin.dir/backends/drm/drm_abstract_output.cpp.o' 'WORK/kwin-6.7.6/src/backends/drm/drm_abstract_output.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/compositor.cpp.o' 'WORK/kwin-6.7.6/src/wayland/compositor.cpp'
-group 1 b503ddcb48e56cd0e4888bd429d8a2bac53680d872590852c5707c4fb46a834d plain WORK/kwin-6.7.6_build
+group 1 3e72935a1d56efa4e09afc7687fc878588a0a0b2643cbafc563984ed93794275 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/window.cpp.o' 'WORK/kwin-6.7.6/src/window.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/keystate.cpp.o' 'WORK/kwin-6.7.6/src/wayland/keystate.cpp'
+group 1 fd33e3beebae7d0946ec8579dc4eda2c3c07145511371a64bcf37853b8859361 plain WORK/kwin-6.7.6_build
 member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_layer.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_layer.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/fifo_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/fifo_v1.cpp'
-member 'src/CMakeFiles/kwin.dir/wayland/keyboard_shortcuts_inhibit_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/keyboard_shortcuts_inhibit_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_output.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_output.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/fractionalscale_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/fractionalscale_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/xdgoutput_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgoutput_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/xdgtoplevelicon_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgtoplevelicon_v1.cpp'
+group 1 880a9ef1fdb032f203701225eae30519a50eb9689a99e8844322fb6c3698f9e8 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/backends/wayland/wayland_qpainter_backend.cpp.o' 'WORK/kwin-6.7.6/src/backends/wayland/wayland_qpainter_backend.cpp'
+member 'src/CMakeFiles/kwin.dir/utils/proximitysensor.cpp.o' 'WORK/kwin-6.7.6/src/utils/proximitysensor.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/primaryselectiondevicemanager_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/primaryselectiondevicemanager_v1.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/xdgshell.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgshell.cpp'
+group 1 67b98523c1c8b931449834ee44db65a6786d8eea2c4bda052f29c477e5f1de88 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/wayland/seat.cpp.o' 'WORK/kwin-6.7.6/src/wayland/seat.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/xdgtopleveldrag_v1.cpp.o' 'WORK/kwin-6.7.6/src/wayland/xdgtopleveldrag_v1.cpp'
+group 1 bb80163a8e6f5befa700d069851f2c476267c270b1d2d4d66b3b3b48a6d9b889 plain WORK/kwin-6.7.6_build
+member 'src/CMakeFiles/kwin.dir/tiles/quicktile.cpp.o' 'WORK/kwin-6.7.6/src/tiles/quicktile.cpp'
+member 'src/CMakeFiles/kwin.dir/wayland/viewporter.cpp.o' 'WORK/kwin-6.7.6/src/wayland/viewporter.cpp'
 group 2 c450a928197e1d9c16e9e49a43f6bf948be83bd9d8d3772392ba9d74bae5ddbe plain WORK/kwin-6.7.6_build
 member 'src/kcms/rules/CMakeFiles/kcm_kwinrules.dir/qrc_kcm_kwinrules.cpp.o' 'WORK/kwin-6.7.6_build/src/kcms/rules/qrc_kcm_kwinrules.cpp'
 member 'src/kcms/rules/CMakeFiles/kcm_kwinrules.dir/kcm_kwinrules_autogen/mocs_compilation.cpp.o' 'WORK/kwin-6.7.6_build/src/kcms/rules/kcm_kwinrules_autogen/mocs_compilation.cpp'
 member 'src/kcms/rules/CMakeFiles/kcm_kwinrules.dir/kcmrules.cpp.o' 'WORK/kwin-6.7.6/src/kcms/rules/kcmrules.cpp'
-group 3 95f243f00e44a8444e934e204e62437f0d7a54fae2be1a62777c71db202ea429 plain WORK/kwin-6.7.6_build
+group 3 a14857dbf774c1dbcd2259cf75f8517eefd425e1eebd95eccfb5813026d75bdb plain WORK/kwin-6.7.6_build
 member 'src/kcms/rules/CMakeFiles/KWinRulesObjects.dir/KWinRulesObjects_autogen/mocs_compilation.cpp.o' 'WORK/kwin-6.7.6_build/src/kcms/rules/KWinRulesObjects_autogen/mocs_compilation.cpp'
 member 'src/kcms/rules/CMakeFiles/KWinRulesObjects.dir/__/__/rulebooksettings.cpp.o' 'WORK/kwin-6.7.6/src/rulebooksettings.cpp'
 member 'src/kcms/rules/CMakeFiles/KWinRulesObjects.dir/__/__/rules.cpp.o' 'WORK/kwin-6.7.6/src/rules.cpp'
@@ -527,6 +575,7 @@ member 'src/kcms/rules/CMakeFiles/KWinRulesObjects.dir/optionsmodel.cpp.o' 'WORK
 member 'src/kcms/rules/CMakeFiles/KWinRulesObjects.dir/ruleitem.cpp.o' 'WORK/kwin-6.7.6/src/kcms/rules/ruleitem.cpp'
 member 'src/kcms/rules/CMakeFiles/KWinRulesObjects.dir/rulesmodel.cpp.o' 'WORK/kwin-6.7.6/src/kcms/rules/rulesmodel.cpp'
 member 'src/kcms/rules/CMakeFiles/KWinRulesObjects.dir/rulebookmodel.cpp.o' 'WORK/kwin-6.7.6/src/kcms/rules/rulebookmodel.cpp'
+group 3 e02aa4c75f6ae2ade32485f24bf10578643eb1e07a154cb82acc4543229d4c1f plain WORK/kwin-6.7.6_build
 member 'src/kcms/rules/CMakeFiles/KWinRulesObjects.dir/rulesettings.cpp.o' 'WORK/kwin-6.7.6_build/src/kcms/rules/rulesettings.cpp'
 member 'src/kcms/rules/CMakeFiles/KWinRulesObjects.dir/rulebooksettingsbase.cpp.o' 'WORK/kwin-6.7.6_build/src/kcms/rules/rulebooksettingsbase.cpp'
 group 4 2275f6eb9e967edf7abff082ad8bdb2bf69a00cb19598f646927f3c21d6208a5 plain WORK/kwin-6.7.6_build
@@ -829,12 +878,10 @@ member 'src/plugins/nightlight/CMakeFiles/nightlight.dir/nightlightadaptor.cpp.o
 group 60 905e3c57c024d22e29277e9824a71d8df1731978780472f8d66d736f7e2f9a41 plain WORK/kwin-6.7.6_build
 member 'src/plugins/outputlocator/CMakeFiles/outputlocator.dir/outputlocator_autogen/mocs_compilation.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/outputlocator/outputlocator_autogen/mocs_compilation.cpp'
 member 'src/plugins/outputlocator/CMakeFiles/outputlocator.dir/.rcc/qmlcache/outputlocator_qml_OutputLabel_qml.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/outputlocator/.rcc/qmlcache/outputlocator_qml_OutputLabel_qml.cpp'
-group 61 53e6e02a6f2872b342d93901b6aa17dd56352887f3d79cc488104927fdf4ad76 plain WORK/kwin-6.7.6_build
+group 61 3d0075c950588a667491eff46517f5087b68b2381e89882f4172919d73c65d73 plain WORK/kwin-6.7.6_build
 member 'src/plugins/overview/CMakeFiles/overview.dir/overview_autogen/mocs_compilation.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/overview/overview_autogen/mocs_compilation.cpp'
 member 'src/plugins/overview/CMakeFiles/overview.dir/main.cpp.o' 'WORK/kwin-6.7.6/src/plugins/overview/main.cpp'
 member 'src/plugins/overview/CMakeFiles/overview.dir/overviewconfig.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/overview/overviewconfig.cpp'
-member 'src/plugins/overview/CMakeFiles/overview.dir/.rcc/qmlcache/overview_qml_Main_qml.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/overview/.rcc/qmlcache/overview_qml_Main_qml.cpp'
-group 61 54a56a6334d0ed4eed3ff095474732c9670e270c524dd89cf2bbf9583d977234 plain WORK/kwin-6.7.6_build
 member 'src/plugins/overview/CMakeFiles/overview.dir/.rcc/qmlcache/overview_qml_DesktopBar_qml.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/overview/.rcc/qmlcache/overview_qml_DesktopBar_qml.cpp'
 member 'src/plugins/overview/CMakeFiles/overview.dir/.rcc/qmlcache/overview_qml_DesktopView_qml.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/overview/.rcc/qmlcache/overview_qml_DesktopView_qml.cpp'
 group 62 6c77acb93092c5cc9f39f0d33d1917343f25210c95941db1fe988d111adfd48a plain WORK/kwin-6.7.6_build
@@ -988,18 +1035,18 @@ member 'src/xwayland/CMakeFiles/KWinXwaylandServerModule.dir/xwayland.cpp.o' 'WO
 group 86 e92381f2d5609d365d8383dabfc8e8f3e661eaed52ce6ee137d52178d9f142db plain WORK/kwin-6.7.6_build
 member 'src/xwayland/CMakeFiles/KWinXwaylandServerModule.dir/xwldrophandler.cpp.o' 'WORK/kwin-6.7.6/src/xwayland/xwldrophandler.cpp'
 member 'src/xwayland/CMakeFiles/KWinXwaylandServerModule.dir/xwaylandlauncher.cpp.o' 'WORK/kwin-6.7.6/src/xwayland/xwaylandlauncher.cpp'
-group 87 249444e679eb95a8b88256ea9c95ba4f0bb8b4bdd56a68ec43886fea56c6c735 plain WORK/kwin-6.7.6_build
+group 87 04f63e99762d1dd2c64b5199d1e305c53343f862fbcf4a008f80bbac88b1c79a plain WORK/kwin-6.7.6_build
+member 'src/plugins/private/CMakeFiles/effectsplugin.dir/.qt/rcc/qrc_effectsplugin_raw_qml_0.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/private/.qt/rcc/qrc_effectsplugin_raw_qml_0.cpp'
+member 'src/plugins/private/CMakeFiles/effectsplugin.dir/.rcc/qmlcache/effectsplugin_qml_WindowHeap_qml.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/private/.rcc/qmlcache/effectsplugin_qml_WindowHeap_qml.cpp'
+member 'src/plugins/private/CMakeFiles/effectsplugin.dir/expoarea.cpp.o' 'WORK/kwin-6.7.6/src/plugins/private/expoarea.cpp'
+member 'src/plugins/private/CMakeFiles/effectsplugin.dir/expolayout.cpp.o' 'WORK/kwin-6.7.6/src/plugins/private/expolayout.cpp'
+member 'src/plugins/private/CMakeFiles/effectsplugin.dir/plugin.cpp.o' 'WORK/kwin-6.7.6/src/plugins/private/plugin.cpp'
+group 87 de37f360e747ae3198cbd0eed248e1129553e5159d947565c0dda076c41150f0 plain WORK/kwin-6.7.6_build
 member 'src/plugins/private/CMakeFiles/effectsplugin.dir/effectsplugin_qmltyperegistrations.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/private/effectsplugin_qmltyperegistrations.cpp'
 member 'src/plugins/private/CMakeFiles/effectsplugin.dir/effectsplugin_autogen/mocs_compilation.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/private/effectsplugin_autogen/mocs_compilation.cpp'
 member 'src/plugins/private/CMakeFiles/effectsplugin.dir/.qt/rcc/qrc_qmake_org_kde_kwin_private_effects.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/private/.qt/rcc/qrc_qmake_org_kde_kwin_private_effects.cpp'
 member 'src/plugins/private/CMakeFiles/effectsplugin.dir/.rcc/qmlcache/effectsplugin_qmlcache_loader.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/private/.rcc/qmlcache/effectsplugin_qmlcache_loader.cpp'
-member 'src/plugins/private/CMakeFiles/effectsplugin.dir/.rcc/qmlcache/effectsplugin_qml_WindowHeap_qml.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/private/.rcc/qmlcache/effectsplugin_qml_WindowHeap_qml.cpp'
-group 87 3df5d2e2f798aa6534d475e8036741a76d175835318a3ea01a6ea888afa6b95b plain WORK/kwin-6.7.6_build
-member 'src/plugins/private/CMakeFiles/effectsplugin.dir/.qt/rcc/qrc_effectsplugin_raw_qml_0.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/private/.qt/rcc/qrc_effectsplugin_raw_qml_0.cpp'
 member 'src/plugins/private/CMakeFiles/effectsplugin.dir/.rcc/qmlcache/effectsplugin_qml_WindowHeapDelegate_qml.cpp.o' 'WORK/kwin-6.7.6_build/src/plugins/private/.rcc/qmlcache/effectsplugin_qml_WindowHeapDelegate_qml.cpp'
-member 'src/plugins/private/CMakeFiles/effectsplugin.dir/expoarea.cpp.o' 'WORK/kwin-6.7.6/src/plugins/private/expoarea.cpp'
-member 'src/plugins/private/CMakeFiles/effectsplugin.dir/expolayout.cpp.o' 'WORK/kwin-6.7.6/src/plugins/private/expolayout.cpp'
-member 'src/plugins/private/CMakeFiles/effectsplugin.dir/plugin.cpp.o' 'WORK/kwin-6.7.6/src/plugins/private/plugin.cpp'
 group 88 835e25adee8a4f897fc3e18152313d91e39e5e1c70f022e6557da601e0097e67 plain WORK/kwin-6.7.6_build
 member 'src/kcms/decoration/declarative-plugin/CMakeFiles/kdecorationprivatedeclarative.dir/kdecorationprivatedeclarative_qmltyperegistrations.cpp.o' 'WORK/kwin-6.7.6_build/src/kcms/decoration/declarative-plugin/kdecorationprivatedeclarative_qmltyperegistrations.cpp'
 member 'src/kcms/decoration/declarative-plugin/CMakeFiles/kdecorationprivatedeclarative.dir/kdecorationprivatedeclarative_autogen/mocs_compilation.cpp.o' 'WORK/kwin-6.7.6_build/src/kcms/decoration/declarative-plugin/kdecorationprivatedeclarative_autogen/mocs_compilation.cpp'
@@ -1074,9 +1121,7 @@ member 'kconf_update/CMakeFiles/kwin-6.0-remove-breeze-tabbox-default.dir/kwin-6
 group 105 868e170b3d29027dbb418d5003fb62c48931e3f5d275e2da65a2a596f143bd86 plain WORK/kwin-6.7.6_build
 member 'kconf_update/CMakeFiles/kwin-6.0-reset-active-mouse-screen.dir/kwin-6.0-reset-active-mouse-screen_autogen/mocs_compilation.cpp.o' 'WORK/kwin-6.7.6_build/kconf_update/kwin-6.0-reset-active-mouse-screen_autogen/mocs_compilation.cpp'
 member 'kconf_update/CMakeFiles/kwin-6.0-reset-active-mouse-screen.dir/kwin-6.0-reset-active-mouse-screen.cpp.o' 'WORK/kwin-6.7.6/kconf_update/kwin-6.0-reset-active-mouse-screen.cpp'
-group 106 8c223d7668b3842f9b0b4bf2c53e7679a813415a1831919f90ddd19efcc36e9e plain WORK/kwin-6.7.6_build
-member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/WaylandProtocols_xml_autogen/mocs_compilation.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/WaylandProtocols_xml_autogen/mocs_compilation.cpp'
-member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-wayland.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-wayland.cpp'
+group 106 5f55871018386ee0349b7c27957b8856406e79bced8ecb440601cb9d60a94003 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-appmenu.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-appmenu.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-dpms.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-dpms.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-fake-input.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-fake-input.cpp'
@@ -1084,67 +1129,75 @@ member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-idle.cpp
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-kde-external-brightness-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-kde-external-brightness-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-kde-lockscreen-overlay-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-kde-lockscreen-overlay-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-kde-output-device-v2.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-kde-output-device-v2.cpp'
+group 106 f7d59eae596018e453cf95f26b971dbe4b68422dd5b2aa59da7141c6eae4951d plain WORK/kwin-6.7.6_build
+member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/WaylandProtocols_xml_autogen/mocs_compilation.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/WaylandProtocols_xml_autogen/mocs_compilation.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-kde-output-management-v2.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-kde-output-management-v2.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-kde-output-order-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-kde-output-order-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-kde-screen-edge-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-kde-screen-edge-v1.cpp'
-group 106 793dd36ff15b5125f07702e0ec6ddd084dc0b3d08169e356efe91fd59d07bae6 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-keystate.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-keystate.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-org-kde-plasma-virtual-desktop.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-org-kde-plasma-virtual-desktop.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-plasma-shell.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-plasma-shell.cpp'
+group 106 e4a27a8d4188307ae66d7a3158dca9102baea11c6e739c0b2c793aefad9d0814 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-plasma-window-management.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-plasma-window-management.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-server-decoration-palette.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-server-decoration-palette.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-server-decoration.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-server-decoration.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-shadow.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-shadow.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-slide.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-slide.cpp'
+group 106 f6585412ba52915bf4e2d785e2e4ab8f99f13af0c50cf4300c457cc53056ee50 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-text-input-unstable-v2.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-text-input-unstable-v2.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-zkde-screencast-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-zkde-screencast-unstable-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-frog-color-management-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-frog-color-management-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-wlr-layer-shell-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-wlr-layer-shell-unstable-v1.cpp'
-group 106 9c330391b05079aa848bd35336a542f123fa18477978e21b5dbad471c297fcd9 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xx-fractional-scale-v2.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xx-fractional-scale-v2.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xx-pip-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xx-pip-v1.cpp'
+group 106 3027acd3a7939eaff56414d38d68ade352c61db281ae140c47be967bbd02fa32 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-presentation-time.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-presentation-time.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-tablet-v2.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-tablet-v2.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-viewporter.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-viewporter.cpp'
+group 106 54bda5d41db7f1ba9a228ac5121a31936dcc3aa921386a6e4a945ead192b3ff8 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-shell.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-shell.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-alpha-modifier-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-alpha-modifier-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-color-management-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-color-management-v1.cpp'
+group 106 10887ca9a7ef14e143161e1845a1860f4f11367f8f0f2e4ac385820c7ac9bc75 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-color-representation-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-color-representation-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-content-type-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-content-type-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-cursor-shape-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-cursor-shape-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-drm-lease-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-drm-lease-v1.cpp'
-group 106 6eaf0c65758321715f108e7227ddeec091d530a2a65ed83d6757f4cbc23adec3 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-ext-background-effect-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-ext-background-effect-v1.cpp'
+group 106 63eb7ab087a446d164c9dba18f83d8752dfcad21cfc07fc2f92b802165d0b55e plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-ext-data-control-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-ext-data-control-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-ext-idle-notify-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-ext-idle-notify-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-fifo-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-fifo-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-fractional-scale-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-fractional-scale-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-linux-drm-syncobj-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-linux-drm-syncobj-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-pointer-warp-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-pointer-warp-v1.cpp'
+group 106 497ebb07b0e674a0f4c0fb74fa6c50b1a68ffb272c7f42bb7438c052c9267989 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-security-context-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-security-context-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-single-pixel-buffer-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-single-pixel-buffer-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-tearing-control-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-tearing-control-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-activation-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-activation-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-dialog-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-dialog-v1.cpp'
-group 106 23c1f750874038acdb870798b81d6d92235f48707c2a5d85ca36d8086c30c0bd plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-session-management-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-session-management-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-system-bell-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-system-bell-v1.cpp'
+group 106 5bcb4db1ee28d785722b2ddbbf9d63708690fecb38850210c1a85301b00a5a93 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-toplevel-drag-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-toplevel-drag-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-toplevel-icon-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-toplevel-icon-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-toplevel-tag-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-toplevel-tag-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xwayland-shell-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xwayland-shell-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-idle-inhibit-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-idle-inhibit-unstable-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-input-method-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-input-method-unstable-v1.cpp'
+group 106 7675ff2d2105504e8170652547ca5bb52b0a42d7308946d6a6a9bd16ef7dbd81 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-keyboard-shortcuts-inhibit-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-keyboard-shortcuts-inhibit-unstable-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-linux-dmabuf-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-linux-dmabuf-unstable-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-pointer-constraints-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-pointer-constraints-unstable-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-pointer-gestures-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-pointer-gestures-unstable-v1.cpp'
-group 106 ef2b49e335a85b2d3db03b4ef2a104ff6375ee323d141a02aef059530f779bc2 plain WORK/kwin-6.7.6_build
+group 106 38d5f09ffe975d9d25d6881d11435ef56caa0c07fc28707b1fa7b058cf56808b plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-primary-selection-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-primary-selection-unstable-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-relative-pointer-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-relative-pointer-unstable-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-text-input-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-text-input-unstable-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-text-input-unstable-v3.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-text-input-unstable-v3.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-decoration-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-decoration-unstable-v1.cpp'
+group 106 f248700c82a57525a5c5f792e58b1f0bb37d5d12951e71ca8e9c8819b9e8ccb5 plain WORK/kwin-6.7.6_build
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-foreign-unstable-v2.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-foreign-unstable-v2.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xdg-output-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xdg-output-unstable-v1.cpp'
 member 'src/wayland/CMakeFiles/WaylandProtocols_xml.dir/qwayland-server-xwayland-keyboard-grab-unstable-v1.cpp.o' 'WORK/kwin-6.7.6_build/src/wayland/qwayland-server-xwayland-keyboard-grab-unstable-v1.cpp'
@@ -1220,6 +1273,7 @@ read fbea8c913c7d86bff1f2b968dfb6757b3ec085e4468e6df6b6706e88a722ed11 /usr/inclu
 read 9e225a9933dea312d735a2520927771d93ca88b1cfc01a2037aaa14d298c1cc0 /usr/include/KF6/KConfigCore/kcoreconfigskeleton.h
 read 5b890ff8e186cc31392eb809cd719ee417bcc8871feacab10be3352970c2a831 /usr/include/KF6/KConfigCore/kdesktopfile.h
 read 5406a27b5b99dbb85b82b1ba46eccc0b6c574fa05d38299c9ad04800ca87cd38 /usr/include/KF6/KConfigCore/ksharedconfig.h
+read 8e8c41fea9e0f4fa25a68032f93c867279d6ab4f4eac1ecea70964a78926fe70 /usr/include/KF6/KConfigGui/KConfigLoader
 read 294a66fb1469743477b0c8f877fdbb59b28ad1de7d05a36b5e6c860043b996b6 /usr/include/KF6/KConfigGui/KConfigSkeleton
 read 393b16f49228f5d67cf634142ba064f5157d033ebf56587a71eee0a79d9aea38 /usr/include/KF6/KConfigGui/KStandardActions
 read e2699126d9acd55c168c7759f0e44eafc89d32278b49830618f81a933291b938 /usr/include/KF6/KConfigGui/KStandardShortcut
@@ -2465,6 +2519,7 @@ read 8b80e1250dc846746d8c68e5f70394a4444be2972fc7e3725097d2496ecb4706 /usr/inclu
 read ad07152dc11d61721ea5956a7ec0137b214e1cc40ac73053444d1e9f51bb92c1 /usr/include/qt6/QtWidgets/QTableView
 read fe0dbe204dcdd6266c555e76b2264bf1b2de1b30f719353bdfcfdf10ac23cc3a /usr/include/qt6/QtWidgets/QTextEdit
 read f887cfd9fb61fb72a74afd8be963aebcc34c7ad89b2ca3aadcacd6da7107ef3d /usr/include/qt6/QtWidgets/QToolButton
+read e2bdc8c44bda7d3da75eb2ccd56933f6087be9a646323c89578cc2d43196c4c4 /usr/include/qt6/QtWidgets/QToolTip
 read add90e7cf61584238d691f248958cc68e9245362122ce8a9b87d873a73525808 /usr/include/qt6/QtWidgets/QTreeView
 read ba4c5ff36617e8e8342ef59af24c6ba5e678aedd2154242843c702e39aeb725b /usr/include/qt6/QtWidgets/QVBoxLayout
 read f69a0bb59002e073213149c1698b5fdea9da5070a76addd5bc317747eccb7402 /usr/include/qt6/QtWidgets/QWidget
@@ -2515,6 +2570,7 @@ read ba25271480bace30f7debb9c29e139d89909e9db18ff9596ab532a50b0ed7ab1 /usr/inclu
 read ae7f4e79fb3123e8444768d8e2cefc2dc8de55cacfb6356c2e896fc388435476 /usr/include/qt6/QtWidgets/qtabwidget.h
 read 1d595bb0b87d27e31ec20effe1a16b95d22de99b320f5f5ad7d9878dd2136480 /usr/include/qt6/QtWidgets/qtextedit.h
 read 91b873f55f2822c4c5b202877828796d10d333f55adc1d5854b0e9264120ae87 /usr/include/qt6/QtWidgets/qtoolbutton.h
+read c75e2ee98372aac37190fb46ae2a0c141858c232d75286909d8e54c319155677 /usr/include/qt6/QtWidgets/qtooltip.h
 read 9a3a990fd54ecaada1503eb32ee15c3475301a9a7225cc19c3f3ca60d386a757 /usr/include/qt6/QtWidgets/qtreeview.h
 read a45e731f5bada0f1ce52bff05444f8f9e62ba167b4cdec793a1cff92120f3f1f /usr/include/qt6/QtWidgets/qtwidgets-config.h
 read 89cdd9dcfcdf0b5dad60569da841d03fb0e9f3a4f2afbb9b5d2d61a57e71bebc /usr/include/qt6/QtWidgets/qtwidgetsexports.h
@@ -3117,20 +3173,29 @@ read a8d83e31276e771577efef7c30e569320dff2027ca440766a92806a8e63a117e WORK/kwin-
 read 4046ccd79b24edf243b19ce593a110c8c9087a3ec814312c8b656b7b31ab30b1 WORK/kwin-6.7.6/src/backends/drm/drm_connector.h
 read 1c317f4974d82994a9ef9f90666f99a1ce856c1a04b9459675738529ae253b95 WORK/kwin-6.7.6/src/backends/drm/drm_crtc.cpp
 read df5afa5f93e66858e5cdda4d8ff378cc2192e5d397569afe7a7b75b7d10fba28 WORK/kwin-6.7.6/src/backends/drm/drm_crtc.h
+read 07b3848fd46ceb9eed6565ed82edcb048cb48e83497401e0c4d443172742da96 WORK/kwin-6.7.6/src/backends/drm/drm_egl_backend.cpp
 read 72e4d46ad2667e4601b75f9d5f1881c59ece1991ab04e896d506127cf05788cf WORK/kwin-6.7.6/src/backends/drm/drm_egl_backend.h
 read a7990bbd9fd984ecb7f0388a4f92ef291881b88a60c2c8de9aacb468e5b2a7ed WORK/kwin-6.7.6/src/backends/drm/drm_egl_layer.cpp
 read 1312ee21ee78385389817dd919411d5a116e88a641a3aad3d77d409fe7dd0009 WORK/kwin-6.7.6/src/backends/drm/drm_egl_layer.h
+read 733c43e180e8274ff6855b0e554a0509081e6285a50fcfb44bd94a6a3e038052 WORK/kwin-6.7.6/src/backends/drm/drm_egl_layer_surface.cpp
 read bcf012b99b76de99fcb51b50c1a13f5cacce5bf93adf818e1068249fbbd5e17b WORK/kwin-6.7.6/src/backends/drm/drm_egl_layer_surface.h
+read 907a021be62915650dc5ba2e176e7ecc650c33448659355c138202bc84be1d6a WORK/kwin-6.7.6/src/backends/drm/drm_gpu.cpp
 read c8b4976bc9a62599516423f8e5082dc5e7a891d9ac945e4fe44ffe296bca4067 WORK/kwin-6.7.6/src/backends/drm/drm_gpu.h
 read 60b9fbc8ac7a3bb2a870afece659d131a0ec62d0ab42d505bc25a2613e5eaab2 WORK/kwin-6.7.6/src/backends/drm/drm_layer.cpp
 read fb8fdba2deb4954557b561dccf119bfebfa8957c4c9fa6a5d2ba710497a2dfaf WORK/kwin-6.7.6/src/backends/drm/drm_layer.h
+read 13c9aed3ac6f056b4836b8b5995891972157c266a28bc4cc44d4aa550a53ff38 WORK/kwin-6.7.6/src/backends/drm/drm_logging.cpp
 read a0f2d788cebf4ebdfca8bb5e08f4c8a8b600e392ee7e1363bfe6beb0b0fb41f9 WORK/kwin-6.7.6/src/backends/drm/drm_logging.h
+read 3bc221358d49782d6aa9f2c05e805aa2070a72c7ec4ea990d388c924ab1640ec WORK/kwin-6.7.6/src/backends/drm/drm_object.cpp
 read 9aa9d772fe68299ed413d020a44763b4ffca4945e3e958d038b410d3588047a4 WORK/kwin-6.7.6/src/backends/drm/drm_object.h
 read add5abb151455931dc48283c5b97c91f908c0d7a330ab0c5b932deaf1bed39b8 WORK/kwin-6.7.6/src/backends/drm/drm_output.cpp
 read cdedaa54cb7d22d0a2c75768573ddf3bf43b8829654616956716273ad445ab80 WORK/kwin-6.7.6/src/backends/drm/drm_output.h
+read 570ed13668762f5a2c6ee75c2490003d6bc3c2188c93a149f4f332c64d6dfde3 WORK/kwin-6.7.6/src/backends/drm/drm_pipeline.cpp
 read 44981b46f2a601b8031179811ac9ae324d1a74e50e31409caa90add2a85c27f8 WORK/kwin-6.7.6/src/backends/drm/drm_pipeline.h
+read a0d530244b4030fe0d359ec39a338464d979c80949418086173c9e41f01bf74b WORK/kwin-6.7.6/src/backends/drm/drm_pipeline_legacy.cpp
+read 54604ed30d79365d3c34ea26509dfab299c40278364dbd679a45e2bb08449f0b WORK/kwin-6.7.6/src/backends/drm/drm_plane.cpp
 read a1cca9f1ebb23459efcc4de1c5f56c9710608876d3cc64fe37abfe7ed189bd4e WORK/kwin-6.7.6/src/backends/drm/drm_plane.h
 read 76b5495b7870281fa6704e4597002c2dfdb2914f88a4e75bf2983fce902c5a3f WORK/kwin-6.7.6/src/backends/drm/drm_pointer.h
+read 6ca4b3dc8cb65ea39852ab8aec8d2a5df83a8063590a056dd981d0ad25fb1889 WORK/kwin-6.7.6/src/backends/drm/drm_property.cpp
 read 949f14d7e195249b0008545e35280cea6fa85bc2cc3949a0ff28a39c6e200ef5 WORK/kwin-6.7.6/src/backends/drm/drm_property.h
 read 64c0f8cb4a42c80b85894fc0968bea067f5457d5a9be91fa8e3ab04ed6ea7d23 WORK/kwin-6.7.6/src/backends/drm/drm_qpainter_backend.cpp
 read ccf7c8419fbc579cd539b69457aec13551560b48df6718efc45d2e1dfd740a7d WORK/kwin-6.7.6/src/backends/drm/drm_qpainter_backend.h
@@ -3163,7 +3228,6 @@ read 4eec1c62337b8d6c1b4939bd4e86a1e666d6d8c73a1df747b628e1fd451c657e WORK/kwin-
 read 98ab9277135044b2f78e3cf70639ec45c5f26fe05b2517b4fca4baad2cf9da9b WORK/kwin-6.7.6/src/backends/virtual/virtual_egl_backend.h
 read be51a53450fbb6bccef9f0e0ec08c66496ef2247cac5a8bc246ac366e7c527b2 WORK/kwin-6.7.6/src/backends/virtual/virtual_logging.cpp
 read 4415c97a748b0637b03897f36ce6e294c525501155535b37f2852fa02f61ade7 WORK/kwin-6.7.6/src/backends/virtual/virtual_logging.h
-read 607e63986b775b9cd7ca43cc08e1de48ebcb783699d7f831f621253bf53312b1 WORK/kwin-6.7.6/src/backends/virtual/virtual_output.cpp
 read a0a9656ab9cc9fe840deb6672e50fe765f9745caed13e336167b618fa8a44226 WORK/kwin-6.7.6/src/backends/virtual/virtual_output.h
 read 460bc0a843eb8816a7a6f3a30a9e63a23efbb8828ac3acf017037030c49803e2 WORK/kwin-6.7.6/src/backends/virtual/virtual_qpainter_backend.cpp
 read 02d9b316421418bab630318cf0740a9c0ba4a32a6b9803dd6c271630aebca570 WORK/kwin-6.7.6/src/backends/virtual/virtual_qpainter_backend.h
@@ -3259,16 +3323,24 @@ read 942b57cc9c4f4f4218a8d59d2fb19f01b44f0d778dccb2f911944c6c9e72d00b WORK/kwin-
 read 543c390009d3d98a8501c3e51f1b8222b948a99fd00621e7179050a355ef2083 WORK/kwin-6.7.6/src/core/session.h
 read 496604cdf0e48b106418e6ac63d20135998961f23ef309a9aedc4cd910212a81 WORK/kwin-6.7.6/src/core/session_consolekit.cpp
 read 4b3d252b50795d5d07d3780c1cda6b0a18b0a2244aa677f5490490d7bf37183a WORK/kwin-6.7.6/src/core/session_consolekit.h
+read e874e3e390258c3cd896de0bbe786e3b94d3417fe1b3b107f438bbec2c8734d2 WORK/kwin-6.7.6/src/core/session_logind.cpp
 read 27c445c15730a16784505ca0a80167d78093d0583c3dd35db8defde8c82e2423 WORK/kwin-6.7.6/src/core/session_logind.h
+read 9e20aa19d136e1397db1f1d2a892b26f2a41f34513a512a59dcf9c57edfcc735 WORK/kwin-6.7.6/src/core/session_noop.cpp
 read 834e5845d43769ec3d9198b20bdb6248a28d89e4876facaa47f726ff6160d279 WORK/kwin-6.7.6/src/core/session_noop.h
+read 1f6f1c4f848960ca33b1c59780c2682204f6529d86c2da0446b2be9bf0b22cf4 WORK/kwin-6.7.6/src/core/shmgraphicsbufferallocator.cpp
 read 37892f3a5b40c3cc21ecd5ba2f416689a476ea377debf4670f6eb46552c3e59c WORK/kwin-6.7.6/src/core/shmgraphicsbufferallocator.h
 read 0f34bf856b54fe8931641975c61e9bf4f1d49efcbb34d8dcf991812a5769fecf WORK/kwin-6.7.6/src/core/syncobjtimeline.h
+read 70e98110ad081bcb90bdd40e6c094a155af2c0a12175efef83e0b2875cdeaf59 WORK/kwin-6.7.6/src/cursor.cpp
 read 946fd1481e3ac7f52614a5cda2cf1f0dbd61fdac671c41ee9beb6a8a56f54c95 WORK/kwin-6.7.6/src/cursor.h
+read 1536e286f9ff1e2de814ddae7ae40ec048d74fa38098f2192fbf51266c25d4db WORK/kwin-6.7.6/src/cursorsource.cpp
 read c9afa23f6a75a0727413841500b3371bf6851f0a27044ca67e88d23f96335b6d WORK/kwin-6.7.6/src/cursorsource.h
+read a751a1b141ba186b2ebd17100adc283caa8f678e5933071f5746dff2120f0a70 WORK/kwin-6.7.6/src/dbusinterface.cpp
 read 7679ca7a0ad2a2340459354370e3dcc51adf198c48da28f5083ced4ec5b9d45a WORK/kwin-6.7.6/src/dbusinterface.h
 read 649df23a6b9190080cbab6a52b45f88ea8b42d3569ff45fe32e5df1c195f6518 WORK/kwin-6.7.6/src/debug_console.cpp
 read 17514336bf77379a9ef3408a6e9539f6b682f2f94eaaca22b5aa422f2958e308 WORK/kwin-6.7.6/src/debug_console.h
+read d1fdf23deef1efd2d9acf3b792d6c122e4a62e0b4584be8c4a6d944673de8522 WORK/kwin-6.7.6/src/decorations/decoratedwindow.cpp
 read 8d87c92dfbce06d27cddfff8eb33c6a39db79beb5e47976a7d749931adedc791 WORK/kwin-6.7.6/src/decorations/decoratedwindow.h
+read 19e1f61836e910292e0d0b215bcaacd5191cdbdbe4cf9ec59d99eede35431f23 WORK/kwin-6.7.6/src/decorations/decorationbridge.cpp
 read 1df5c6b04da2ad326dcad63195a8ed3f7707dc9bce147b2675c62f42a225299d WORK/kwin-6.7.6/src/decorations/decorationbridge.h
 read d93ad8c9110d5e6bcc2045a50da200c0d08568153c3681048d9d56aa9ba60577 WORK/kwin-6.7.6/src/decorations/decorationpalette.cpp
 read c3e49a43768f55c32272b93621e4598282afdb1257e66498fcebd6de878f0e4c WORK/kwin-6.7.6/src/decorations/decorationpalette.h
@@ -3880,6 +3952,7 @@ read da04680561bd9000507004afc0cddd8bcf8d1b95e08a4dc822a934bafbfe432a WORK/kwin-
 read 3e7469e97b93b234344e6872c87fbeeef3763268298275b9160362b5c30d2f5b WORK/kwin-6.7.6/src/scripting/screenedgehandler.h
 read 665ba493616718929d4c26169951d5d2d860a3a8653663cc22f01f0c4678d21f WORK/kwin-6.7.6/src/scripting/scriptedeffect.cpp
 read 7fdb8dd94aff49e59b4d66aa46c3a7019f120f44789656fe1fce25c8949d5b41 WORK/kwin-6.7.6/src/scripting/scriptedeffect.h
+read 32748da43930edd7269474415e42224287a661582711447d53634d761d25a04b WORK/kwin-6.7.6/src/scripting/scriptedquicksceneeffect.cpp
 read f384d12e1993f281b5490217eed983a1501a267e6d1adeadc32e92a82b5fe71a WORK/kwin-6.7.6/src/scripting/scriptedquicksceneeffect.h
 read c19916a25b2595b6db3bdfe4e8fb820a3a6a68dab7305d3da1a352c1cdbb23e1 WORK/kwin-6.7.6/src/scripting/scripting.cpp
 read f960097069ac9f7cf8c7f0b8f07f175fcc413cea512e1733ff2fad0ad66a1fed WORK/kwin-6.7.6/src/scripting/scripting.h
@@ -4071,6 +4144,7 @@ read b1c894f9286e988d2aab70b8eeaf35164269a5a80ff14f9d9359d362baf0a53c WORK/kwin-
 read 85c3ef55f4c1f258a481c9360ba2212d185180757d4b50ea55bf8d446abd8f1f WORK/kwin-6.7.6/src/wayland/idle.cpp
 read c21bb0176b53590b0d14cafb5c0aa3d1e0ef1746b658cc43a18730bca997f789 WORK/kwin-6.7.6/src/wayland/idle.h
 read 54d08d412c3197d4edebacf82f56db2ee15a3d5fb1b2723e15e8848668a5df2c WORK/kwin-6.7.6/src/wayland/idle_p.h
+read d28b54b8c02d459bb3f6485be5dd906c9fab14a8632f597d12f4155282ba086e WORK/kwin-6.7.6/src/wayland/idleinhibit_v1.cpp
 read 42a40a9cab3237877f353839104e818fda83f03d1c3ccc892552d55848d506d5 WORK/kwin-6.7.6/src/wayland/idleinhibit_v1.h
 read 5439a652e71aa723e8a1c4932b6988f7f9a2347776d278e34ec83d1469bc086d WORK/kwin-6.7.6/src/wayland/idleinhibit_v1_p.h
 read a6f06a9dd9522ec42b0b7e8d0dcba0c0352def53266fd7766e046270028fe60e WORK/kwin-6.7.6/src/wayland/idlenotify_v1.cpp
@@ -4081,19 +4155,18 @@ read d10cd3941dadec0c99a02136b8e636d0a78fa49cb749248bd28f8aa16949825e WORK/kwin-
 read 42561c4def3caeddf42a4d38c3bbcc16826b621b7ee7fc0a33c3990a54329fc5 WORK/kwin-6.7.6/src/wayland/keyboard_p.h
 read 3f36df45d679fe64ab0d0e63116d4ceca53ab5e8a59a9471c5fd20d0e738ddad WORK/kwin-6.7.6/src/wayland/keyboard_shortcuts_inhibit_v1.cpp
 read 78112d66a94dc9cba9d2c1b89664fe1618b65ed74be65beefd97513d8262216d WORK/kwin-6.7.6/src/wayland/keyboard_shortcuts_inhibit_v1.h
+read bb785786ab0d6ee4fb2416835859d8240f9d1fd8a4b8ddd294de128f35548137 WORK/kwin-6.7.6/src/wayland/keystate.cpp
 read 53cc4fc9c8ab0bf1d5428507412e896001ec8e1e9b3fba17e732b5b4701f4300 WORK/kwin-6.7.6/src/wayland/keystate.h
 read 22cd3354a09293e27f1f23454ba6b60852c2931e7bbfa1b44b52591c3f0a4ab0 WORK/kwin-6.7.6/src/wayland/layershell_v1.h
 read 71f20c6f6e50a7b4e42487033e8592c2d958ea1d589edbfbefa9bd05681fc9ce WORK/kwin-6.7.6/src/wayland/linux_drm_syncobj_v1.h
-read 1e872d6746b6ed2500b9d75905b6a348bc092650217bfe7407047d8eb8defd36 WORK/kwin-6.7.6/src/wayland/linuxdmabufv1clientbuffer.cpp
 read 1c404275217537bc555dc32d0116df4ece9f237438abf25e35b5d148a67fd41c WORK/kwin-6.7.6/src/wayland/linuxdmabufv1clientbuffer.h
 read b828bf7b03ffaa00674ac86d30b7015c9a42cafe1c42ebbaf7790b6be51cbdc1 WORK/kwin-6.7.6/src/wayland/linuxdmabufv1clientbuffer_p.h
+read 6cfc043c7611491a9c2012dd28a6968293b8aa9b26febb7e8cf96d7074328ace WORK/kwin-6.7.6/src/wayland/lockscreen_overlay_v1.cpp
 read c734f7fe9529619165d380723645b047cea6589ed1ef37e7d72803d1fe1e6263 WORK/kwin-6.7.6/src/wayland/lockscreen_overlay_v1.h
-read 13c2e707c440010ba27fe3a2e24b2da4079b8f319b12f4533f0f4c106cacf584 WORK/kwin-6.7.6/src/wayland/output.cpp
 read 54934df6313c8af8631f7f77c4d5c9a724558049f4a0e16c4f1fe3ae0e27cf64 WORK/kwin-6.7.6/src/wayland/output.h
-read 46c2045d2f93063163cada31fbce9ccdd484c70c47c2cf5ac9898b9579e740b3 WORK/kwin-6.7.6/src/wayland/output_order_v1.cpp
 read 09566ee63978815a6d8b43044452f9ce4946b57b4b7e54161d0b490e30737b39 WORK/kwin-6.7.6/src/wayland/output_order_v1.h
-read e5fc2de1876468856a2c962c05d6fcbe5cea49e861b04d5b8a34fca65f8a5d0d WORK/kwin-6.7.6/src/wayland/outputdevice_v2.cpp
 read e7d9356eec9533bd978c0465cfd04686932922265e7566ae2d832d395225a197 WORK/kwin-6.7.6/src/wayland/outputdevice_v2.h
+read 4c6b6a23c3a2b001bbb5d0c50715b7810de80f8d7b87b4b70b826cabc6f203b6 WORK/kwin-6.7.6/src/wayland/outputmanagement_v2.cpp
 read 75c1cface1f90d8d4855684e65c2885621af0d4d92be3875ccb8c4a06f8fbaaf WORK/kwin-6.7.6/src/wayland/outputmanagement_v2.h
 read 6ef656ca449e477ad9b6141a6d94146d2e80710b1a4954d66a3670c9f2064d36 WORK/kwin-6.7.6/src/wayland/plasmashell.h
 read f42cd3b4dca6f60ebf878d9e863b9b82bf63936b507fcf3ff785f572984dafdb WORK/kwin-6.7.6/src/wayland/plasmavirtualdesktop.cpp
@@ -4122,32 +4195,41 @@ read 3316e3c00f4ea04381967e8d0083a694ab622350beb873c9b2b76fb8dddd17c3 WORK/kwin-
 read 64bc9d2960653786ff7cf0117ad8ef17d2f30f060d9e916a05be0c0449222fed WORK/kwin-6.7.6/src/wayland/quirks.h
 read 851e4a88eec8e87c3c161696370114ed3ea68b70644ee87afbfeb8e80e40652b WORK/kwin-6.7.6/src/wayland/region.cpp
 read 295a371c0a54756de5a6fb6e6d1890ca10239e4d578b4f0261c03dc3ce2ca9f7 WORK/kwin-6.7.6/src/wayland/region_p.h
+read e47a85bf66b3b7437a9ffe14d9aa9b28064f9850028cc02e432a7fe7ff958f0a WORK/kwin-6.7.6/src/wayland/relativepointer_v1.cpp
 read 5a4c1ac76481537c2b73d303ad4189db0495ed37605132db4f3af11d4edf53d9 WORK/kwin-6.7.6/src/wayland/relativepointer_v1.h
 read 0077272aad23dc77649248cd15967e0718dbcf73bed2baea09402d444940aa16 WORK/kwin-6.7.6/src/wayland/relativepointer_v1_p.h
+read 902b4530efa0b6c95f99fad987f7b2b89706e58cb3fddb3a1694823c9e57c805 WORK/kwin-6.7.6/src/wayland/screencast_v1.cpp
 read de1259d69f9fc5a074403eab0afb68f0e3cd47ac51d03fdd14b256c266d6299a WORK/kwin-6.7.6/src/wayland/screencast_v1.h
 read 0bfef929b335c4b274e75595fec2224df9aa14d65af52711151975a4708ce291 WORK/kwin-6.7.6/src/wayland/screenedge_v1.h
+read 451cf6f0676f6816715525533a1efb60003fd1594741cdd52dc1581fd34dbddc WORK/kwin-6.7.6/src/wayland/seat.cpp
 read 6f07e6e45ea554225296c4dae74e7635ad5522f4970ae097ab41fb151e2a28e0 WORK/kwin-6.7.6/src/wayland/seat.h
 read bb19ee88f6d0a1ecf966590d769dcafdd92544fbace4f157cfedbeab9e2dec37 WORK/kwin-6.7.6/src/wayland/seat_p.h
+read 1766bcb4a725d0ba66167c100861bcac76faf67754ab5edddf1d77454b841c1f WORK/kwin-6.7.6/src/wayland/securitycontext_v1.cpp
 read 193b6f576ab3f756303bb83b37b5996e3b4b4a70f46c9bfbcafaf1b752da2045 WORK/kwin-6.7.6/src/wayland/securitycontext_v1.h
-read 97050e65f652e2e4324d065bee133120de8d9686b5853c4075a6ebce29621a0e WORK/kwin-6.7.6/src/wayland/server_decoration.cpp
 read c0c25f9e3aad57e608b3f2d9050c05e0f8b853b434508ff329fdcc39778f601d WORK/kwin-6.7.6/src/wayland/server_decoration.h
 read 1748baa83fdb665553776a18bdb80fe4e027450e72585e1bf2ff5b369886d47c WORK/kwin-6.7.6/src/wayland/server_decoration_palette.h
+read 06b874ff14f70f22e2c2ffd963f75a0ea21b5624c5f314692328e7ef70c30b2d WORK/kwin-6.7.6/src/wayland/shadow.cpp
 read 8dad7a252b671ed69fa75b65ac633de9203421b710be9ee959eb528b9da84d73 WORK/kwin-6.7.6/src/wayland/shadow.h
-read 1a5b70c3103a5b3964195676fb8b62cc9544f98aeeb51dc3a26fcbd119974a22 WORK/kwin-6.7.6/src/wayland/shmclientbuffer.cpp
 read 1e0e3d417d26997c68829a2eb8922b21bebb51499e733388648914ee239f63f0 WORK/kwin-6.7.6/src/wayland/shmclientbuffer.h
 read 27090387caa5482e2a1b0bb6a24ea675374aa79310757e827b14dacc40e5445e WORK/kwin-6.7.6/src/wayland/shmclientbuffer_p.h
 read 528cbfb0b897a33ce590f54a41bc017f962105744b25bfd10fa1bb1fcc856971 WORK/kwin-6.7.6/src/wayland/singlepixelbuffer.cpp
 read 1f3986799607bc671109fd1da743deda258c10f8619d03824eeeb0e0b8d75021 WORK/kwin-6.7.6/src/wayland/singlepixelbuffer.h
+read 5fef9cba550a1e40653cf1fd7c323b46c1feaf11943c1f70c14c9727c2a708ae WORK/kwin-6.7.6/src/wayland/slide.cpp
 read 20cb58d955013334a346c677bf36397c3ddce3b93c422783a5850cd731557173 WORK/kwin-6.7.6/src/wayland/slide.h
+read d5ab72409e47a327315ae56e8ccc0c878c59906bfb9e6d06cb9bbbbfe8e271c7 WORK/kwin-6.7.6/src/wayland/subcompositor.cpp
 read 6d6f253e59369857dd30338282ee075032c6bb94f5dca123ca05c3cdba94a535 WORK/kwin-6.7.6/src/wayland/subcompositor.h
+read 5c66cdcc2b0246cc381002fa04900574319d3bc433a48bd845421e01ea8ac3c9 WORK/kwin-6.7.6/src/wayland/subsurface_p.h
 read fa7bb7660046337bf27b5d0e6028fbc4cbaa1926fd527207a78d89bcf13c23e2 WORK/kwin-6.7.6/src/wayland/surface.cpp
 read 3dc1abb7c415f8fdae1939e71e5f777d6230b617e182e9ecb7be79a347848e6d WORK/kwin-6.7.6/src/wayland/surface.h
 read 84cefb2dc414bc8bb35e012f1735f54d285fab6440c7dc55f48c71918cf7771a WORK/kwin-6.7.6/src/wayland/surface_p.h
+read bf2a6801bc1a4fe4a01e6ecd2a5a0c0a58978d0564ecc0a0440268da017c457d WORK/kwin-6.7.6/src/wayland/tablet_v2.cpp
 read ef969c10584320178749c3d78208a73e2d8181e71de12cd9b16cefa2536d5e98 WORK/kwin-6.7.6/src/wayland/tablet_v2.h
 read 6c1f1948af485f39945355738f9a21801b4e61d538be0c500b668daf79317e6d WORK/kwin-6.7.6/src/wayland/tearingcontrol_v1.h
 read f856bb77d38de2c43091464f59b2ca5d30b8b63cb2d5f7d715fe9e8dbdde6a3d WORK/kwin-6.7.6/src/wayland/textinput.cpp
 read fbbc6b17f2a41233a20ae6ac9263e4fc7b6f7fbb8d690cc476ce6856987a08fb WORK/kwin-6.7.6/src/wayland/textinput.h
+read f0879f66eaf247f021c767a72070d0cdfeb3fe191f20fe791c42fd685fd431d1 WORK/kwin-6.7.6/src/wayland/textinput_v2.cpp
 read 009fe09143d423659d38d37c03cd1358ec71f39f8ea906cdbd01bb7e4d52d538 WORK/kwin-6.7.6/src/wayland/textinput_v2.h
+read ebc06e2d925caf411e4adb18a5f467b3b1e58e4034e8d247b38708e75afbb65f WORK/kwin-6.7.6/src/wayland/textinput_v2_p.h
 read f5f3084193dcb6af2379708954910854c1cf184cd7a0dbdbf2cc93728f9cf3b3 WORK/kwin-6.7.6/src/wayland/textinput_v3.cpp
 read 788a8cf45a9a43e3ccf7c993524fcd0ad40ddbc24e6aaa176df6fb382e778fdb WORK/kwin-6.7.6/src/wayland/textinput_v3.h
 read 332c10241a302746ca57ff833e97f52f3546f767bc41cec3e724401749a8a53e WORK/kwin-6.7.6/src/wayland/textinput_v3_p.h
@@ -4157,7 +4239,9 @@ read c0366098c1c685528de590e14236e089668b7634f712a66752f4cc9a818add3b WORK/kwin-
 read fad59ba8633d3c8b3f08990ae2594325c6d020cd0a5fd6dd8ea8a3c1128f23f3 WORK/kwin-6.7.6/src/wayland/touch_p.h
 read 3e7e2714c47fc0c4de7821a93ce09ee3ce0caacddcf24088fc6b08c96f04633e WORK/kwin-6.7.6/src/wayland/transaction.cpp
 read 6932999cef985541430d6a885a33ff7b30ee54c01d8a20b9abbf4e4be8cfa1e9 WORK/kwin-6.7.6/src/wayland/transaction.h
+read 73d5125bf0bcfb2dc36f87cab5896cd0412dddfd828d3b41fd1be846d0f46730 WORK/kwin-6.7.6/src/wayland/viewporter.cpp
 read 666f7f75a5f2607d3f872a1313c3b76b2843ef9d00de19165e891bb3ec99d1f5 WORK/kwin-6.7.6/src/wayland/viewporter.h
+read 4af30a4d81c0e2efdd053f189952cfd3f8afc108a1abffd099cb2be3dfc579a8 WORK/kwin-6.7.6/src/wayland/viewporter_p.h
 read d9e60eafa5042ed6030b252a7c2e7e47e4ef1651b000b8afd0509bb32b5332d3 WORK/kwin-6.7.6/src/wayland/xdgactivation_v1.h
 read d17e6e9e60b98a74f1c643690e018461d28c50a082290291bf54fdb04d136a3b WORK/kwin-6.7.6/src/wayland/xdgdecoration_v1.cpp
 read 658b94358b69bcd22f83041f78c773ef86e1f0461c21ba25fd74e722722d86f3 WORK/kwin-6.7.6/src/wayland/xdgdecoration_v1.h
@@ -4167,8 +4251,11 @@ read f86ce1daa76b1e4b74d334ab8a2ab1cad16a20b49ad4deed140704279ae3d666 WORK/kwin-
 read 69fbea392911a6842c456aa188a8201f034a206366a6116a14c2b05fe7dd91a4 WORK/kwin-6.7.6/src/wayland/xdgforeign_v2.cpp
 read 59c79a844685473c5624082f7e1d35b80d392a2b229742d4fefbfa98e4412ca0 WORK/kwin-6.7.6/src/wayland/xdgforeign_v2.h
 read 7bb7521d3facc4dafc302de7e6da89841829219f25c5f07f1d5ae775b15165ba WORK/kwin-6.7.6/src/wayland/xdgforeign_v2_p.h
+read 299e9d32b728f05c87e74e852b4e105ce86e8873cb13750f29640662c7690246 WORK/kwin-6.7.6/src/wayland/xdgoutput_v1.cpp
 read 05570d6151ff4568255356640674fda2be159a3f45289648b9270ed8987759b5 WORK/kwin-6.7.6/src/wayland/xdgoutput_v1.h
+read 84006de801c05e38ad780d830963d8758c96a1ad41d5bbe025b5d25b600074a6 WORK/kwin-6.7.6/src/wayland/xdgsession_v1.cpp
 read 7952953634c33fdee1fbecc94788337a77b7ba64f1e6937720dfa34d59081608 WORK/kwin-6.7.6/src/wayland/xdgsession_v1.h
+read 3d00a5f4985ab7309ef67d63c53fb7f74c3e89236355c500ffa7e6daea6826ab WORK/kwin-6.7.6/src/wayland/xdgshell.cpp
 read d2f169245a787fbd169edef7f28ba18aa1f0313796033f6091426bbb6e502473 WORK/kwin-6.7.6/src/wayland/xdgshell.h
 read 75eb162054280aafc4b8f841a313b430d4bf2652f724b318a6a846743daae949 WORK/kwin-6.7.6/src/wayland/xdgshell_p.h
 read 062668014421399ace55233ab4b71312c7120a37509da1bc47a058e00e8b2224 WORK/kwin-6.7.6/src/wayland/xdgsystembell_v1.cpp
@@ -4181,6 +4268,7 @@ read 1b048d435e9a2c4ce73f6496fa3c3e52148c720aa644313d8cf14dab9b4bc7ef WORK/kwin-
 read ed398a9f51c313087f54759ce025d1ed986652575cff7f22a75a6bd2bacc51fc WORK/kwin-6.7.6/src/wayland/xdgtopleveltag_v1.h
 read f8498be9631563ba279ebc607116779a4e0e5ca72955ce2b0a32533641d9b356 WORK/kwin-6.7.6/src/wayland/xwaylandkeyboardgrab_v1.cpp
 read bfa844bf40d8785ddc9447ae4f750659879ad2083d959c3ed8dc0266d45a662a WORK/kwin-6.7.6/src/wayland/xwaylandkeyboardgrab_v1.h
+read 309feaddceb40c7d40f4730d82638f700fcb0912a6e1c8a4fddf8edf39bbfde4 WORK/kwin-6.7.6/src/wayland/xwaylandshell_v1.cpp
 read 0cc3eb645e2df648000f71710393f1dbc8477b17b892b44ff9b4a1d3aa62c60a WORK/kwin-6.7.6/src/wayland/xwaylandshell_v1.h
 read 367022492176ab97c5c8220da290a8f7cefb8dd1e8dfa8e351bbd465b28517c2 WORK/kwin-6.7.6/src/wayland/xxpip_v1.h
 read f05060efe434abba4a028ce42c3ca1915d019527386cca9cf65a56d5e4df18e3 WORK/kwin-6.7.6/src/wayland_server.cpp
@@ -4193,7 +4281,6 @@ read a76d7b81b3b1022e93b6c8e62d631ff55b2a458b62296edec584ebafd8c72df4 WORK/kwin-
 read db7af9c432285fd5a8047f58ed078f70e1aa6784f2e3ba56f73e9994681e5aaa WORK/kwin-6.7.6/src/window.h
 read ec640c3e1a5f881d7d69f28fa6c7fe5487730968ca2cbb6743ab979df868c224 WORK/kwin-6.7.6/src/window_property_notify_x11_filter.cpp
 read 204b086dc74a484e3d3b245bee89adc7f1368efafd4033f59dc3d69e1f2e61be WORK/kwin-6.7.6/src/window_property_notify_x11_filter.h
-read 9ac644ce9b7546e22a32f748f894a685859007e039e9d16346dbab211327126c WORK/kwin-6.7.6/src/workspace.cpp
 read 4edea003ce0d34e67fc390efcd4bd9dd528eb17998c2f07b05b31e631572d0cd WORK/kwin-6.7.6/src/workspace.h
 read 3c11508ba11f7c0b199ce7749ddc568299b4e0a1b70f86cb4b8a831a0c96dd49 WORK/kwin-6.7.6/src/x11eventfilter.cpp
 read 9ca01769d27e14568f5c7572c2695b29364074c15d3e1a6dff664656b3e11e12 WORK/kwin-6.7.6/src/x11eventfilter.h
@@ -4504,7 +4591,9 @@ read bef4cbec8021b90771a94f3ddfad301b30e510c74b6945aac315829adef078a3 WORK/kwin-
 read 0cbc6f9028f1463e9c990986873339418b658a33ba03fefa8f455c320d150480 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_compositor.cpp
 read 7c280afeac7b7548d7858e978441bff660e6e14eaff704ee80bc347b43088172 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_connection.cpp
 read b4c0e3f609c8084ead3c0b8892a42ab640b73a9c52f057d9fd46d0693263f62c WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_contenttype_v1.cpp
+read 915de9b39623c1ca41636afccbe0ab57d770f34018f0fdca1ef800f4071a4ace WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_cursor.cpp
 read ef891a452afdd65bc8a14731cc138ca6af753c7349aa7af8fc805ef0abd923f0 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_cursoritem.cpp
+read 0cf24831b0a2f55d6e5dcf4210fabef20584f0e838edc6cc7863b3c7f1c90ca5 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_cursorsource.cpp
 read 0abedad307be10dc01cde4b1662184e5d66f9e695eb678d0c2725efe7574bfcf WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_customtile.cpp
 read adbe27c4c08bdc324a14ab869ea8f7220105929ad0f29adffb9b87bd3522657c WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_datacontroldevice_v1.cpp
 read 0f293870a87e86c59412f04acf1936840b59256691b8bb5f668f86aed3b51c7d WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_datacontroldevicemanager_v1.cpp
@@ -4515,7 +4604,10 @@ read 8aef6aaf8efb37251bac88f1189f2e417638784e7ee2f8e2ea4d7262dc1e10b3 WORK/kwin-
 read 8a77132742cf7712bcb29a397b5d4e1aa3875d0b0563e960f6e60c3a63a80899 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_dataoffer.cpp
 read a5e9fb6419e1da3fdd647bd79856debedee0b559b5fa6852f972953c37d51ed8 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_datasource.cpp
 read be37c717998bc12551416caed5ae7703b58dbdb50c601a0526fbd4b925bf2a7f WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_dbuscall.cpp
+read c4feb41c76ae73b1e0e1d36322edf78bddcff33f9afb47f109992a1f488b52b2 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_dbusinterface.cpp
 read 6ddf0703aca52d71563b109cb5de1428ed8765b53c5be857d49f5ff32b435aeb WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_debug_console.cpp
+read c77f92ff9233269f4efdb01d587feb741ef3cce8411dc37759042b4b1b51559d WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_decoratedwindow.cpp
+read 90d1e3535e354bccbc215305fe204b25a4ecb84303f91a1272a4b96ea76c9369 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_decorationbridge.cpp
 read 5c6a1711d8913ecc390b11edca8612b2ec729e1893d72ec0c2ed7105615127a7 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_decorationitem.cpp
 read 51b42f8fda8e46dcb757d2923a68b80048b7891a0a613d464bc75b05bb4a0b03 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_decorationpalette.cpp
 read c23e089ea14f7c18a706a3d3d71485fef277fdbfc73262e1e16a925dcbeffa71 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_desktopbackgrounditem.cpp
@@ -4526,7 +4618,11 @@ read 226a25b33647edefacbac9c23f673c134a37b1043659ed518e2aef3261fd966d WORK/kwin-
 read 1e16665765ab05640d35b8fa3b40dd9065223527056a18151d3c0abfb63c9023 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_dpmsinputeventfilter.cpp
 read 63e2ad154785a3cfd9b9477c7f9ce5cbfcd5e592ca42f6ba5346531270c04081 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_drm_abstract_output.cpp
 read 281ee20336464986865d20f22ce7712aa61250c83ba1a68d7ec3b8b98c3b8c45 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_drm_backend.cpp
+read 0138321da3512b8a127493ee4d0e26b123f8b17596922d71c69789582c334e99 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_drm_egl_backend.cpp
+read 11e46398e604dd52b9cc3b69b60e6566803a677bf2b29b425ca71c3f18363b51 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_drm_egl_layer_surface.cpp
+read f3467ae3520d13bfdc569aa370d6a8c7106282f4e0a22ebcf7cd2738b629a728 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_drm_gpu.cpp
 read a714353b1ea5eca6940d19999560127845f798a13ca6dda31d3da33be1203009 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_drm_output.cpp
+read 1082ef5b82e52ed614673c41b893aaddde57da6e85090514cd6b62b79e73b10a WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_drm_plane.cpp
 read 9cb9f10c5c81e125b21e65e27ac6b926f634e2c5ee17bf572bb089ea5e7ba6b7 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_drm_qpainter_backend.cpp
 read 65fa900de89a73c37242e177dc029c595785bec294173f7bd9e0dff7af30dbb0 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_drm_virtual_output.cpp
 read a2b0cddbed2061df1d2fd0e4fbd21d5f0aba89219fa26dd169b0eaf96174e816 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_drmlease_v1.cpp
@@ -4556,6 +4652,8 @@ read 9346196205f63f5ed91c0880771b7e9fa2a166654431035edd36a05a13b4e417 WORK/kwin-
 read d9c808c7297ffe0dfe7f17b3be5e7583865864e46079f40d3139b7dbfa1f218e WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_idle_inhibition.cpp
 read 1a46bef4f94317742019a0d3c4992c04b6a38d98cbc2fd472dc51bf60240c245 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_idle_p.cpp
 read ec3bc1591892e942a0a25540af55934a1aff3ad78c27f0c00e5e1b42e19ade34 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_idledetector.cpp
+read 360ec87d3eb9f7bf4ea9e51e39a7f5d30340747a80249ac9762c405bd2ec5366 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_idleinhibit_v1.cpp
+read e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_idleinhibit_v1_p.cpp
 read ba750a78c88b71f5a753b8d0f8a9d97e89a12505ab96b38604fe5381d169e0f6 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_idlenotify_v1.cpp
 read bbff7fb1f85e43973da32c509b9d88317fc66d7d48a6c16a473095b4fe74119d WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_imageitem.cpp
 read 53598a3a84dc3cd53138961b065971092d8b910ac4a1052fb9de31ef3ba06f66 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_input.cpp
@@ -4572,14 +4670,14 @@ read c2bb0e8432d7f03d9f1d5d070f69ab6e159bbc2d6a79153228d4200678c15da4 WORK/kwin-
 read 7f0b365846b73d202ec40fc449641926fa20cc679b7729d0aeeba30d50ae635f WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_keyboard_layout_switching.cpp
 read 338d6c3c195cd1a313fe1cee62f0f4b8673a914876e62c618ec7247d7d1e07ec WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_keyboard_repeat.cpp
 read b49b4d6cec6e91200778b9ed53f8cb82c66653b55c5e01103e1335534bc31af8 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_keyboard_shortcuts_inhibit_v1.cpp
+read 95c0773a4b9b1a50136973320b42b56244fa138073fb212316d319b0b82360ab WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_keystate.cpp
 read a96dbd9571227d6c3d5b0df3dea537e1529b2718cce9528cf744b3790b4674a6 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_layershellv1integration.cpp
 read aec34c4e2deb73851c1a1b1649c3048b2077f85c83c9f0fea65e23593a708eb9 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_layershellv1window.cpp
 read 3e15f5517ae833aeac0f17db2fc1b71be908ba37ca1d064939c4af96aa7e5280 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_libinputbackend.cpp
 read cc6c447db82f7b374f80cdbe89a4f956b8bae40eb053e1ae41120056c78155ab WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_lidswitchtracker.cpp
 read f31def8738aa3888a0a8fca607ec02371453cef0a1734c14116c3d7e41756707 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_lightsensor.cpp
 read a8ef1bd3b608a1d2bb760435e6f95dfd3b8e27875dc5b74cf5dee850a0c78177 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_linuxdmabuf.cpp
-read a5f4833cb087fc8162fba7376e93b2a367504768db054eb057d44a62133e9d39 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_linuxdmabufv1clientbuffer.cpp
-read 7eb30c6ed3d055a49270b9ab9460ff438056afc6ea3b35cf5ac6b000fc539bcb WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_linuxdmabufv1clientbuffer_p.cpp
+read c0366a23ddf6ee5a5bdb36fd2599f0a9b945375110f986d34aeddf3ab6a99435 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_lockscreen_overlay_v1.cpp
 read 0517ab1d0adeff5e7b493ad4a1f9ee1e29cb33bf24be6a62b4e0240eff8d2b87 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_main.cpp
 read f1b21823ca0afa78bd70758147f33765f37befe0d052280ec68922c9d30519f6 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_offscreeneffect.cpp
 read 071cc585f53ecb05a014e6a8a0770fa149516bad26a374fd31a8c79e64638beb WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_offscreenquickview.cpp
@@ -4589,10 +4687,9 @@ read c8662a85c5991cdf771908804e42634000b3f36483edea215fa0e906cc9ae9dd WORK/kwin-
 read 74054d5dbffc0c046dfe57b72274be19e9073d5f67bf791dd52dca0dc9918e65 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_outline.cpp
 read 932131d835ed821e4d48d2f5598392d8952ec3066e3abf1a8e320c189163aec9 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_outlinedborderitem.cpp
 read aa523d0af37487e5580512798b9d813f9959e0a010346b47e0959fe217882fac WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_output.cpp
-read 62e323766d0ff4984dadc5208bd036d8aa06d4093877591346860d85b596559e WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_output_order_v1.cpp
 read 4a1837cc9cb32f7b6ab3864c042252927f5eb314ed615f933fbad76cd4113c75 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_outputbackend.cpp
-read dc4132db628ceac9b1cf96b29c04beee9ec744d4fa7bd274e4d5f3654f96d3de WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_outputdevice_v2.cpp
 read daf2d27304ae943cae734f53cdcb04ad1a25e7b45f57304c2d87ad3631d90d7b WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_outputlayer.cpp
+read c21d1f5a42b0117331742dcc0ce47b440d9a2c453e5dacca71dde1df7ac78dfe WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_outputmanagement_v2.cpp
 read 7ce0199a5f7d00d122f66d9351a9ba60faa6b5f934aea1271182e7b9ebe5ada3 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_placeholderoutput.cpp
 read ce3e318d377b759521f73b0663cd87c86de4ad59c7e8a43197a42e7b431e6aa1 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_placementtracker.cpp
 read 8047629de542cb3886d0bd386982495d9c39785539660aca97b67906ec53f891 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_plasmavirtualdesktop.cpp
@@ -4610,26 +4707,32 @@ read 0f5b146408fd9e612dd6fee4afc19366e8e5a222adfa86aea56539ce05ea29c0 WORK/kwin-
 read e929a27babcb669ad418598778b2dec2d8fd7078b44a6c119e498a1875e4e667 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_qpainterbackend.cpp
 read 24d22b023ab58735bef41c5e459cc0a689e496f9c4577821c88502a5baa307ea WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_quickeffect.cpp
 read 0cd25d1d0e850f2235704e675b4c0a4cb07ba9858fc315fb8111fbcfa51e10c7 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_quicktile.cpp
+read 73f7e56e40404ab796b512f7d1b371a56692ed2a76e420adb5c4178856d73e88 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_relativepointer_v1.cpp
 read 5c9b89ee49fe40fb40c9a2447ee3dbbb88f78350e6e7daa54151b43c0070445a WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_renderbackend.cpp
 read 36d3cd35fd39ea1e601344cb8b4e47791d0b92821c9ac50655f7ea97f931250f WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_renderloop.cpp
 read 201ddace084f90f4246011d8b5376baf08375bba0fffd87d2014f88730cfa05a WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_rules.cpp
 read d0f2b6b6fecc49e0e545345fb10f9f164e0ee1abf47db6f6292cf098d0782c74 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_scene.cpp
+read 1bbfd7e59cbac0a8ed504448f3d1872b77820963710548e9f718614dfebb56a1 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_screencast_v1.cpp
 read 7f4de73ea4561c18c2c6b872f3e61da42666bdee28ef292ff956c64f2320066d WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_screenedge.cpp
 read d12be586576369285d0e756afb93f5155af6924560f09e81105f7fdf5c4f2c1f WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_screenedgegestures.cpp
 read f1775f410c8f17ecf42aefaf220af5d3ed5b3e4381a12488f788042388829266 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_screenedgehandler.cpp
 read f6960026e1a2b06cf7d814773f6568f4c0695d41eccd20ae4adbbc6efacab734 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_scriptedeffect.cpp
+read 5ca5a36dc6b7e1c20ab2750ab9074b1c483ee23304c1ff4784a312353b9aac9c WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_scriptedquicksceneeffect.cpp
 read 49d08abe4ca81bbbf8965e45511828c0a12feddbf87e5c71b48e3ef0c5c3f1c0 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_scripting.cpp
-read a0d6fb712d6ac1fe1ff91c11a2d4c5a8ee73c95d3f956927017272295ebc9987 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_server_decoration.cpp
+read 2ed3097c74353545a042ed773639767d7dc5f2b7092e6b2007ad35537be78b07 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_seat.cpp
 read bdf584d7f4e83123004b48582eb33327eb8fcacec50ebfa9d7cc930b04039a62 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_session.cpp
 read 385549fa90224f81310b54c3e21efd054b46c34e518e825fc35d4a37f570eb1f WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_session_consolekit.cpp
+read 91a137fcab1e3ee74f3da75f67a3e3f8a882a73ee4939183b207abbde1a7053b WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_session_logind.cpp
+read 270b7005c22a72d5a06f43a66edce09e96ddaf8f98835ef7a761d8d78c7ca22f WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_session_noop.cpp
 read efed5bad14f08bf2837343c868fbfabe96799ba3eb738f11964628e526a86009 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_settings.cpp
 read 7138585d03b8182166649dbf6e33ab741bea7731e745c795dc37f439596bbc18 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_shadow.cpp
 read 95c70fc9e8301c982624424da0a3407214945c4b544a5d50bdb7d23b2d4b063d WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_shadowitem.cpp
-read 3d4d344139a909a816d5e04fc5831d5f4d92ab0c9986066e43dec7e8975fc626 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_shmclientbuffer.cpp
-read 95a288cef3935fd75992c71fba4a3523426d9cb23ef9735b22a0c1f6156831f8 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_shmclientbuffer_p.cpp
+read e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_shmgraphicsbufferallocator.cpp
 read f8679ced27cc395f483237f080092dccbe4c3c26d113c4a2d169309f44c71616 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_shortcuthandler.cpp
+read e217b7747dc20597ba71098a28eae02977a1f8bce1399d905c2ccf646f417537 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_slide.cpp
 read 97ae69eb0b187d338d0443eeae7a09b693ee798fd1894f2ea9b0cc53705bb729 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_sm.cpp
 read 56d7b8752efc76480ec43ec2c1691a53c6a507b93887fdf699ae6833c44c2059 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_softwarevsyncmonitor.cpp
+read e4d4a73b6822f954c6283141a998388446f7fc6663a6002b89c749e727a47856 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_subcompositor.cpp
 read 5028cb176f97d28eb94e632488f837a8fdf8e281d4089a57b6f73b14aede0acf WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_subsurfacemonitor.cpp
 read 8a23eb20ea6bb81edab9b69313f1e248a1d094ad404a7b3df42a9436afa009b6 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_surface.cpp
 read 8ead9de0431d9489f95dfd2603dc7525c2595a3a9278fe9834e916dae82ea135 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_surfaceitem.cpp
@@ -4639,8 +4742,10 @@ read 357f3f4f8ac6d82e343639fb1ca7ea791010b65ae79f25250c6bd4d2555f48a8 WORK/kwin-
 read c1855087e59a2b90740182fc47f3598e880037b36b9d955fd12100d58e7f463d WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_tabbox.cpp
 read 7da208c93fbc8adb3a9d611cc4d1a5ce70f2aff4a58d2a12677f1a80cb7a7f3b WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_tabboxhandler.cpp
 read cdee6595d90e11ca573135f63c8f1169873350429b912352185ef93d72817525 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_tablet_input.cpp
+read 3a4dd6fd04b24f9d150bc434cd981535796708e1961bb5dba972475d3d128156 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_tablet_v2.cpp
 read 5e8d676565fb309d9ba830eaaf41dc9ffc3340e43ac318747f2c4f9f4d432e5d WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_tabletmodemanager.cpp
 read e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_textinput.cpp
+read 6b105f70908daa53a69f79d123c8ba75990f2aaba3c4e6d8dd4d92785a456d18 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_textinput_v2.cpp
 read cc63f4d68e45c4572297ecd07e787446b3c2aecdd20e81409c38a9f5b27b8d07 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_textinput_v3.cpp
 read f30b5771cd5403cf96035278e6cbb6e7f27852084a7ab2194a399635d9014dda WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_tile.cpp
 read 0aec6275342d3572d8913bc24632f7767f571644cc450f69fa7a90db9ebec7e8 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_tilemanager.cpp
@@ -4648,9 +4753,9 @@ read 13f77ff4b51ccc75b8a14eb666a4b090124e3bece1a3035b0b205b08360326cc WORK/kwin-
 read 4be778b9bd5dcba300e4436986912c2c137155176eac17222bddb839c812e8a0 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_touch.cpp
 read 03b30058953d6bab67141b6f88a59393d48494585e058426fc06c8ee29193605 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_touch_input.cpp
 read a5b84bb9bf96331f41bb3c431cead10759f343ce979eec871d5b41f28543393b WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_useractions.cpp
+read d68e5d508c0b6ee57408689e3cfd817a69ea565620ea5ac10c465da6a9ee3446 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_viewporter.cpp
 read 0432ff9125f705f87cd3ffc344cdbf9cba3ee41af862254168cafd316e54b2b5 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_virtual_backend.cpp
 read 6dd1b773bcd9dfa71996401060d51b243503142b2c369a58a557edaa8d63e500 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_virtual_egl_backend.cpp
-read 9f04afecba6a0e03cb9232bb4e696943e20bb359848b16ddb7d2594de2573cf0 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_virtual_output.cpp
 read 1fa24c9ac9ab15d20500699501bce1cb8a5f57f5989a460f03eb88a752e9446c WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_virtual_qpainter_backend.cpp
 read 35de13e606e8dbcada8b5aafe35cc69b68bf983c5f6551cacbf8b200dbbd0169 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_virtualdesktopmodel.cpp
 read eaaf575ae8190208972df810e98f95600f041f5671ffb87689c92cdfca566898 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_virtualdesktops.cpp
@@ -4670,7 +4775,6 @@ read 375a9a995cffb9f3eefe260859afa07f52b59aa391d0054bb3dd961bd9a0d3e8 WORK/kwin-
 read 0d38ddaf20df095955e186764081e724346b1bcf8f8d0d96eb07c20b2a6bf9fc WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_windowitem.cpp
 read 49853dfc8d8abd87e3a6002474806499cf5b77d89d8aa81742483dc5237046a9 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_windowmodel.cpp
 read 441a6b3bf8b660a036ff9fe75fd559bac94867135a6f5d01aaf2012330f67958 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_windowthumbnailitem.cpp
-read 682f861c0e55621dde59f017862382011729ceecca34da0ff42825d91e7839f4 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_workspace.cpp
 read 63c5aec662337ece91aa4959fe66b33ec2ae883ab9b16938195c4deb37b2d132 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_workspace_wrapper.cpp
 read 5aaded344858c15d6352ee4cb527a5e629e15a87e416ca1dcf05aa094ce9f4b0 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_workspacescene.cpp
 read 293f191eefcde43865db1b398e47a96f65a65402e472d2f5f7615ac55c24b1d8 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_x11_windowed_backend.cpp
@@ -4682,15 +4786,20 @@ read ca573747b4b63ed56fb9256a6c623503322ae36a2bee275f628900c1b9f85222 WORK/kwin-
 read 294fc2eb9d8e9841d4dfaafdf5ca28f1d96d7c284ae4730bb21537fb8d3ad228 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xdgdecoration_v1.cpp
 read 7430aa652e9597215034ffe320901b94f20de16c4d675f114f961d61a8c6ef07 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xdgforeign_v2.cpp
 read c36cf2a7e5e9c887df4a9001f559b8ce6d18760cfa8372c48348c8b9ba22571d WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xdgforeign_v2_p.cpp
+read 5ff532d84878fac0a8e58eb80ffb3162dfe04c47816b845fa58f12de0f12046c WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xdgoutput_v1.cpp
+read e71028ff9cea0df1af0d4844bd67ef57b96ac6658e15f4bef7d34d2a2a1f7e1f WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xdgshell.cpp
 read 126f2cf7570c2e0fd117b8a49cec10d3273636dd9b0723ed5c006c165085446d WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xdgshellintegration.cpp
 read b6bbc08ae6c78859c17824325e474bcc98ea645de5624e4aeb8f33a4ff29876b WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xdgshellwindow.cpp
 read fdc3bfb61e6d8f9b1f4557f70c9e7c93468c2b52d48350f385d1ff4889bd9694 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xdgtopleveldrag_v1.cpp
 read bbec489a3f822c2094617fc25bfb44656d1a4dd78a308d88714705f71db3e396 WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xkb.cpp
 read 5b636749a3225333195fe5839afed88c093cf11b6eb4a015081e44178498817f WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xwaylandkeyboardgrab_v1.cpp
+read 4236afe42f5dcea7873e309cac85574e53a6867e649ae296bf7483e44aad96ee WORK/kwin-6.7.6_build/src/kwin_autogen/include/moc_xwaylandshell_v1.cpp
 read cc1d2d4d049c5c09cfac813c14c07f0ea69ffa68aa67651a6f27f67d94e4aa40 WORK/kwin-6.7.6_build/src/kwin_autogen/include/orientationsensor.moc
+read b7770cfd1d5db051e68135a88a1b5c061816f1eaf5e9575b0c86f301ea666ab6 WORK/kwin-6.7.6_build/src/kwin_autogen/include/outputmanagement_v2.moc
 read 74db3eeec54e78acd597f8e8546b1d1c1bf0690a9a565e3c0d4e787004248b7b WORK/kwin-6.7.6_build/src/kwin_autogen/include/proximitysensor.moc
+read 41c2ba88fb1be6e264189aa45b0baa76cf758da68071d77bb1be7e4f8695c3a2 WORK/kwin-6.7.6_build/src/kwin_autogen/include/shmgraphicsbufferallocator.moc
 read 6bd3739485fe597d14324eac2553c708ea59ddc39f1c02030ec78e7da67aeb11 WORK/kwin-6.7.6_build/src/kwin_autogen/include/wayland/moc_compositor.cpp
-read b2feddd46eef3c1f49225ca8994c87abf2441782e2a753c98e96486dfb013769 WORK/kwin-6.7.6_build/src/kwin_autogen/include/wayland/moc_output.cpp
+read 0aef7c5ff7f48be491cad2ba4dd5768ec951c80b21fe7caff225d97a2993c4fa WORK/kwin-6.7.6_build/src/kwin_autogen/include/wayland/moc_shadow.cpp
 read 9b689354d937edd638b62fe479eb873e468ae8793572f77e2e31c9e607ec7a54 WORK/kwin-6.7.6_build/src/kwin_autogen/include/wayland_display.moc
 read bbbf9157fc2356cf3bd522a3734eaa2f8f00b14578261ff352788dfd99d40487 WORK/kwin-6.7.6_build/src/kwin_autogen/mocs_compilation.cpp
 read ab9a832fc42a275365b415647aa255bfab8e3911ab40b2026d35aa8946cef726 WORK/kwin-6.7.6_build/src/kwin_export.h
@@ -4881,7 +4990,6 @@ read 202870246dbbfe8361b7f252fd4a6e3639280116db417b233fb123390dce9e5f WORK/kwin-
 read 3a980c470f20620fec75ec0a390d792f1dcc9ba7d99f4ec5fc30ff04b3b16412 WORK/kwin-6.7.6_build/src/plugins/outputlocator/outputlocator_autogen/mocs_compilation.cpp
 read 3689d8c994b00a2c8431617fd618cec3fc1220737346e24ec9b27c923c6718b1 WORK/kwin-6.7.6_build/src/plugins/overview/.rcc/qmlcache/overview_qml_DesktopBar_qml.cpp
 read 6606d9855094b277ce0505e1d1dc3c206e0f7ec6934983a6644eaac66e14cf96 WORK/kwin-6.7.6_build/src/plugins/overview/.rcc/qmlcache/overview_qml_DesktopView_qml.cpp
-read d0645e4cf96577eacca996fc3f0a109db0ad478e6062767bf1892a27ed50d2cd WORK/kwin-6.7.6_build/src/plugins/overview/.rcc/qmlcache/overview_qml_Main_qml.cpp
 read c33f215a2ef0a8e9fa657132c358a96414387e8b3fe29b67d873ab7977391f30 WORK/kwin-6.7.6_build/src/plugins/overview/kcm/kwin_overview_config_autogen/include/moc_overvieweffectkcm.cpp
 read 4fd09fb9af160eb6af6e850fb8e621bec64fbd507b9f3a3cef911162311f219b WORK/kwin-6.7.6_build/src/plugins/overview/kcm/kwin_overview_config_autogen/include/overvieweffectkcm.moc
 read 3a980c470f20620fec75ec0a390d792f1dcc9ba7d99f4ec5fc30ff04b3b16412 WORK/kwin-6.7.6_build/src/plugins/overview/kcm/kwin_overview_config_autogen/mocs_compilation.cpp
@@ -5176,7 +5284,6 @@ read 6c1b1e317804280b7d10a2c5162ec9a8ddfa1f90b0e2b4e78dc4d73733a913c4 WORK/kwin-
 read f76d96c004b13098803805609f53a6e8ede02f55ede991865f55c4e5d8a88bb2 WORK/kwin-6.7.6_build/src/wayland/qwayland-server-text-input-unstable-v3.h
 read 66da02cdcf924c4c752aae1c59234cfaaab60a4e0f5676d9575032da3fa5cf18 WORK/kwin-6.7.6_build/src/wayland/qwayland-server-viewporter.cpp
 read a68993aabc8945213f4d2a0ed1d37537ed424e8c280c3fc8132f0691127f1511 WORK/kwin-6.7.6_build/src/wayland/qwayland-server-viewporter.h
-read 5a8f69bb1aeabdecb351fdb546e28bf239d15224bbc260c5b124126352e8f143 WORK/kwin-6.7.6_build/src/wayland/qwayland-server-wayland.cpp
 read d1d67ac19c33b523f06418dbd2940e442c7d449e9cf51e2c10c9ede2e73a90e1 WORK/kwin-6.7.6_build/src/wayland/qwayland-server-wayland.h
 read 837f87f1bf73a0af8c9f234b64a571c235189b057cb5ffa7693faca26cd02b09 WORK/kwin-6.7.6_build/src/wayland/qwayland-server-wlr-layer-shell-unstable-v1.cpp
 read 99039cc415ff59d839748c558f940ff73c82fb4b7e52026b0e790962af0bd86c WORK/kwin-6.7.6_build/src/wayland/qwayland-server-wlr-layer-shell-unstable-v1.h
