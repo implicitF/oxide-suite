@@ -43,7 +43,6 @@ rm -rf "$D/pool"; mkdir "$D/real"; ln -s "$D/real" "$D/pool"
 is "refuses a link" "$(join 4 $a 2>&1 | grep -c 'belongs to someone else')" 1; rm "$D/pool"; kill $a
 
 # With real build tools and the hooks.
-{ printf 'all:'; printf ' t%d' {1..40}; echo; printf 't%d:\n\t@echo + >> log; sleep 0.05; echo - >> log\n' $(printf '%d ' {1..40}); } | sed 's/^\(t[0-9]*\):$/\1:/' > /dev/null
 { printf 'all:'; printf ' t%d' {1..40}; echo; for i in {1..40}; do printf 't%d:\n\t@echo + >> log; sleep 0.05; echo - >> log\n' $i; done; } > "$W/Makefile"
 { printf 'rule r\n  command = echo + >> log; sleep 0.05; echo - >> log\n'; for i in {1..40}; do echo "build t$i: r"; done; } > "$W/build.ninja"
 most() { awk '/\+/ { n++; if (n > m) m = n } /-/ { n-- } END { print m }' "$1"; }
@@ -54,7 +53,8 @@ hooks() { # COMMANDS: runs them between the hooks, as a phase of Portage does
 }
 out=$(hooks 'make $MAKEOPTS > /dev/null'); is "make: runs 6 at once" "$(most "$W/log")" 6
 is "... and its options are back afterwards" "$(grep after <<< "$out")" "after: [-j6 -l99] [unset]"
-is "... with a line about it" "$(grep -c 'info: lockjaw: 40 jobs seen' <<< "$out")" 1
+printf 'all: a b c\na b c:\n\t@sleep 1\n' > "$W/slow.mk"
+is "... with a line about it" "$(hooks 'make $MAKEOPTS -f slow.mk' | grep -c 'info: lockjaw: 3 jobs seen, up to 3 at once')" 1
 hooks 'ninja > /dev/null' > /dev/null; is "ninja: runs 6 at once" "$(most "$W/log")" 6
 mkdir "$W/2"; cp "$W/Makefile" "$W/build.ninja" "$W/2"
 hooks 'make $MAKEOPTS > /dev/null & ninja -C 2 > /dev/null; wait %1; cat 2/log >> log' > /dev/null

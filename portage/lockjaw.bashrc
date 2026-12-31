@@ -12,14 +12,14 @@ lockjaw_start() {
 		einfo "lockjaw: off, because MAKEFLAGS already names a pool of job slots"
 		return 0
 	fi
-	local jobs out expect args=()
+	local jobs out expect args=() phase=${BASHPID} # not the same inside $( )
 	jobs=$(sed -nE 's/.*(^|[[:space:]])(-j|--jobs[= ])[[:space:]]*([0-9]+).*/\3/p' <<< "${MAKEOPTS}")
 	# Without a number, or with 1, there is nothing to share.
 	[[ ${jobs:-0} -gt 1 ]] || return 0
 	expect=$(sed -n 1p "${LOCKJAW_HISTORY:-/var/cache/lockjaw}/${CATEGORY}/${PN}" 2>/dev/null)
 	[[ ! ${expect} =~ ^[0-9]+$ ]] || args+=(--expect "${expect}")
 	[[ ${EUID} != 0 ]] || args+=(--owner "$(id -u "${PORTAGE_USERNAME:-portage}"):$(id -g "${PORTAGE_USERNAME:-portage}")")
-	if ! out=$("${LOCKJAW:-lockjaw}" join --dir "${LOCKJAW_SHM_ROOT:-/dev/shm}/lockjaw" --jobs "${jobs}" --watch ${BASHPID} --report "${T}/lockjaw.report" "${args[@]}" 2>&1); then
+	if ! out=$("${LOCKJAW:-lockjaw}" join --dir "${LOCKJAW_SHM_ROOT:-/dev/shm}/lockjaw" --jobs "${jobs}" --watch ${phase} --report "${T}/lockjaw.report" "${args[@]}" 2>&1); then
 		ewarn "lockjaw: building without it: ${out}"
 		return 0
 	fi
