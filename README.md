@@ -9,7 +9,7 @@ Two tools that make Gentoo build C++ packages from source in less time, on one c
 
 Nothing runs in the background between builds, nothing is sent anywhere, and a check can't be
 skipped. Each tool does nothing until it is turned on for a package. They belong next to
-`hemod`, which shares precompiled headers. For one package, use either `hemod` or `alloy`.
+[`hemod`](https://github.com/implicitF/hemod), which shares precompiled headers. For one package, use either `hemod` or `alloy`.
 
 Why things are the way they are, and what was left out: [docs/PLAN.md](docs/PLAN.md).
 
