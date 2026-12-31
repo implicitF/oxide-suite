@@ -15,7 +15,7 @@ if [[ $1 != --inside ]]; then
 fi
 set -e
 for d in /var/tmp /dev/shm /var/cache/edb /var/log; do mount -t tmpfs -o mode=1777 tmpfs "$d"; done
-W=/var/tmp/w; mkdir -p "$W/oxide"; cp -r "$ROOT/portage" "$BIN" "$W/oxide/"; ROOT=$W/oxide BIN=$W/oxide/build # the build user can't read a home directory
+W=/var/tmp/w; mkdir -p "$W/oxide"; cp -r "$ROOT/portage" "$BIN" "$W/oxide/"; HOOKER=$ROOT/tests/hooker.sh ROOT=$W/oxide BIN=$W/oxide/build # the build user can't read a home directory
 mount -t tmpfs -o mode=1777 tmpfs /tmp
 mount -t devpts -o newinstance,ptmxmode=0666,mode=620 devpts /dev/pts; mount --bind /dev/pts/ptmx /dev/ptmx
 cd /
@@ -25,7 +25,13 @@ mkdir -p "$C"/etc/portage/{env,package.env,repos.conf} "$O"/{metadata,profiles,t
 ln -s "$(readlink -f /etc/portage/make.profile)" "$C/etc/portage/make.profile"
 printf 'masters = gentoo\nthin-manifests = true\n' > "$O/metadata/layout.conf"; echo oxidetest > "$O/profiles/repo_name"; echo test-oxide > "$O/profiles/categories"
 printf '[DEFAULT]\nmain-repo = gentoo\n[gentoo]\nlocation = %s\nauto-sync = no\n[oxidetest]\nlocation = %s\nauto-sync = no\n' "$(portageq get_repo_path / gentoo)" "$O" > "$C/etc/portage/repos.conf/r.conf"
-printf 'post_src_compile() { echo "user post compile, MAKEFLAGS=[${MAKEFLAGS-unset}]"; }\nsource "%s/portage/bashrc"\n' "$ROOT" > "$C/etc/portage/bashrc"
+cp "$HOOKER" "$W/hooker"
+cat > "$C/etc/portage/bashrc" <<B
+[[ \${OXIDETEST} == nouser ]] || post_src_compile() { echo "user post compile, MAKEFLAGS=[\${MAKEFLAGS-unset}]"; }
+[[ \${OXIDETEST} != after ]] || source "$W/hooker"
+source "$ROOT/portage/bashrc"
+[[ \${OXIDETEST} == after ]] || source "$W/hooker"
+B
 printf 'LOCKJAW_ENABLE="yes"\nLOCKJAW="%s/lockjaw"\nLOCKJAW_HISTORY="%s/history"\nMAKEOPTS="-j6"\n' "$BIN" "$W" > "$C/etc/portage/env/lockjaw.conf"
 printf 'CC="clang"\nCXX="%s/alloycc++"\nALLOY_ENABLE="yes"\nALLOY="%s/alloy"\nALLOY_ALLOWLIST="%s/allow"\nALLOY_VERIFIED="%s/verified"\n' "$BIN" "$BIN" "$C" "$C" > "$C/etc/portage/env/alloy.conf"
 printf 'test-oxide/mak lockjaw.conf\ntest-oxide/nin lockjaw.conf alloy.conf\n' > "$C/etc/portage/package.env/oxide"; echo test-oxide/nin-1 > "$C/allow"
@@ -85,12 +91,14 @@ within() { [[ $1 -ge $2 && $1 -le $3 ]] && echo "$2 to $3" || echo "$1"; }
 left() { for _ in {1..50}; do [[ -z $(ls "/dev/shm/$1") ]] && break; sleep 0.1; done; ls "/dev/shm/$1" | wc -l; }
 started() { for _ in {1..300}; do [[ -e $W/$1/portage/test-oxide/mak-1/temp/started ]] && return; sleep 0.1; done; return 1; }
 procs() { grep -lzE "=$W/$1(/|\$)" /proc/[0-9]*/environ 2>/dev/null | cut -d/ -f3; }
-for p in one two mixed die nin patched crash; do pool $p; done
+for p in one two mixed die nin patched crash after nouser; do pool $p; done
 export -f m; export W C O
 m one mak &
 (share=two count=two m two1 mak & share=two count=two m two2 mak & wait) &
 (share=mixed count=mixed m mixed1 mak & share=mixed count=mixed features="-userpriv" m mixed2 mak & wait) &
 OXIDETEST=die m die mak &
+OXIDETEST=after m after mak &
+OXIDETEST=nouser m nouser mak &
 m nin nin &
 OXIDETEST=patched m patched nin &
 ( OXIDETEST=wait m crash mak & started crash; sleep 0.3; while p=$(procs crash); [[ $p ]]; do kill -KILL $p; sleep 0.05; done; wait; ls /dev/shm/crash | wc -l > "$W/crash.left"; share=crash m crash-next mak ) 2>/dev/null &
@@ -103,6 +111,8 @@ has "... runs the user's own hook, too, after MAKEFLAGS is as before" "$(log one
 is "... without a sandbox violation" "$(grep -ciE 'access violation' "$W/one/log")" 0
 is "... and leaves nothing in /dev/shm" "$(left one)" 0
 is "... root keeps what a job needed" "$([[ $(cat "$W/history/test-oxide/mak") =~ ^[0-9]+$ ]] && stat -c %u "$W/history/test-oxide/mak")" 0
+for n in one after nouser; do has "another tool with hooks ($n): both run" "$(rc $n) $(grep -c 'other tool: before' "$W/$n/log" | sed 's/^[1-9]$/yes/') $(log $n)" "0 yes"; done
+has "... and lockjaw, too" "$(log after)$(log nouser)" "lockjaw: 60 jobs seen"
 is "two at once: both succeed" "$(rc two1) $(rc two2)" "0 0"
 is "... and share the jobs" "$(within "$(most two)" 6 7)" "6 to 7" # each has one job that needs no slot
 is "... and leave nothing" "$(left two)" 0

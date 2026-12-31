@@ -91,12 +91,13 @@ see the number of jobs, and use that as before.
     make install    # as root, to /usr/local. Changes nothing in /etc/portage
 
 To turn it on, add `source /usr/local/share/oxide/bashrc` to `/etc/portage/bashrc`, after any
-hooks of your own, and set the variables above. To turn it off, remove them, then
+hooks of your own and before the line of `hemod`, and set the variables above. To turn it off, remove them, then
 `make uninstall`. `alloy learn` runs from this directory, and isn't needed where packages are
 only built.
 
     make check
     tests/lockjaw.sh
     tests/alloy.sh
+    tests/hooks.sh
     tests/portage-root.sh     # emerge as root, in a private user namespace
     tests/lockjaw-memory.sh   # needs a systemd user session, and about 4 GB of memory

@@ -1,16 +1,32 @@
-# oxide-suite: put this line into /etc/portage/bashrc, after any hooks of your own:
+# oxide-suite: put this line into /etc/portage/bashrc, after any hooks of your own, and before
+# tools that add theirs in the same way, such as hemod:
 #     source /usr/local/share/oxide/bashrc
 # lockjaw and alloy each do nothing unless they are turned on for a package.
 source "${BASH_SOURCE[0]%/*}/lockjaw.bashrc"
 source "${BASH_SOURCE[0]%/*}/alloy.bashrc"
 
+# Portage loads this file for each phase, on top of the functions from the phase before. So
+# our hook can be there already, maybe behind that of another tool, which took it for one of
+# the user's: tools keep that as _TOOL_user_NAME. To add ours again would make a circle.
+_oxide_hooked() {
+	local name=$1 next=$1 text i
+	for i in 1 2 3 4 5 6 7 8 9; do
+		text=$(declare -f "${next}")
+		[[ ${text} != *": oxide-hook;"* ]] || return 0
+		[[ ${text#*"{"} =~ _[a-z0-9]+_user_${name} ]] || return 1
+		next=${BASH_REMATCH[0]}
+	done
+	return 1
+}
+
 # Makes NAME run the user's own hook of that name, if there is one, and these commands.
 _oxide_hook() {
 	local name=$1 when=$2 commands=$3 old
+	! _oxide_hooked "${name}" || return 0
 	old=$(declare -f "${name}")
 	if [[ -z ${old} ]]; then
 		eval "${name}() { : oxide-hook; ${commands}; }"
-	elif [[ ${old} != *": oxide-hook;"* ]]; then # otherwise Portage reloaded it from an earlier phase
+	else
 		eval "_oxide_user_${old}"
 		if [[ ${when} == last ]]; then
 			eval "${name}() { : oxide-hook; _oxide_user_${name}; ${commands}; }"
