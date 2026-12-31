@@ -281,19 +281,23 @@ impl Record {
     }
 }
 
-/// CMake names some lists of files `CMakeFiles/d/SHA256.d`, after the whole path of what they
-/// are for, so they are different in each directory. What they are for is in the same step.
+/// Some names are made from the whole path of what they are for, so they are different in each
+/// directory: CMake's lists of files, `CMakeFiles/d/SHA256.d`, and the steps for translations of
+/// KDE's KI18n, `pofiles-MD5` and `tsfiles-MD5`. What they are for is in the same step.
 fn without_path_names(text: &str) -> String {
-    const PLACE: &str = "CMakeFiles/d/";
-    let mut parts = text.split(PLACE);
-    let mut out = parts.next().unwrap_or_default().to_string();
-    for part in parts {
-        out += PLACE;
-        let named = part.len() > 66 && part.as_bytes()[..64].iter().all(|c| c.is_ascii_hexdigit()) && part[64..].starts_with(".d");
-        out += if named { "PATH" } else { "" };
-        out += if named { &part[64..] } else { part };
-    }
-    out
+    [("CMakeFiles/d/", 64), ("pofiles-", 32), ("tsfiles-", 32)].iter().fold(text.to_string(), |text, &(place, len)| {
+        let mut parts = text.split(place);
+        let mut out = parts.next().unwrap_or_default().to_string();
+        for part in parts {
+            let digits = part.bytes().take_while(u8::is_ascii_hexdigit).count();
+            // Exactly a checksum, and not the start of a longer name.
+            let named = digits == len && !part[len..].starts_with(|c: char| c.is_ascii_alphanumeric() || c == '_');
+            out += place;
+            out += if named { "PATH" } else { "" };
+            out += if named { &part[len..] } else { part };
+        }
+        out
+    })
 }
 
 /// Which file in `DIR/out` tells the wrapper what to do for an object.
@@ -457,6 +461,14 @@ mod tests {
         assert_ne!(auto("0a".repeat(32), ""), auto("0a".repeat(32), "x"));
         assert_ne!(auto("0a".repeat(31), ""), auto("f1".repeat(31), ""));
         assert_ne!(auto("0é".repeat(32), ""), auto("1é".repeat(32), ""));
+        // KDE's steps for translations are named after the path too, but only those.
+        let (one, two) = ("0123456789abcdef".repeat(2), "fedcba9876543210".repeat(2));
+        for name in ["pofiles-", "CMakeFiles/tsfiles-"] {
+            assert_eq!(sum(&format!("build {name}{one}: phony x\n")), sum(&format!("build {name}{two}: phony x\n")));
+            assert_ne!(sum(&format!("build {name}{one}: phony x\n")), sum(&format!("build {name}{two}: phony y\n")));
+            assert_ne!(sum(&format!("build {name}{one}0: phony x\n")), sum(&format!("build {name}{two}0: phony x\n")));
+        }
+        assert_ne!(sum(&format!("build other-{one}: phony x\n")), sum(&format!("build other-{two}: phony x\n")));
         // Portage's own Python is in a directory next to it.
         let temp = std::env::temp_dir().to_string_lossy().into_owned();
         assert_eq!(sum(&format!("c = {temp}/temp/python3.14/bin/python3 x\n")), sum("c = TEMP/python3.14/bin/python3 x\n"));

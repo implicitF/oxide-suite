@@ -58,8 +58,10 @@ in the check, the wrapper compiles its files one by one and joins them with `ld 
 
 **What a record locks:** the compiler and its libraries, what Clang makes of the options on
 this processor, every step in `build.ninja`, and every file that a group reads. The directory
-that the package is built in can be another one. CMake names some files after its path, so those
-names don't count, and neither does the path of Portage's directory for temporary files.
+that the package is built in can be another one. CMake and KDE's KI18n name some steps and files
+after its path, so those names don't count, and neither does the path of Portage's directory for
+temporary files. Other tools may do the same, such as `qt_add_ui` of Qt. Then the record only fits
+where it was made, and the package builds without groups elsewhere.
 
 **A source that the build makes itself** may not be there yet when its group is compiled for
 another file. Then the group is compiled file by file, and `compare-package.sh` writes no

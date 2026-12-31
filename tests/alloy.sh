@@ -37,6 +37,8 @@ int main() { std::printf("%d %d %d %d %d %d %d %d\n", fb(), fc(), fd(), fe(), ff
 		printf 'rule link\n  command = clang++ -shared -o $out $in\nrule ar\n  command = rm -f $out && ar rcs $out $in\nrule exe\n  command = clang++ -o $out $in -Wl,-rpath,.\nrule gen\n  command = echo "#define MADE 7" > $out\n'
 		# CMake names such a file after the whole path of the build directory.
 		printf 'rule auto\n  command = touch $out && echo "$out: %s/src/a.cpp" > $depfile\n  depfile = CMakeFiles/d/%s.d\nbuild auto.stamp: auto\n' "$s" "$(sha256sum <<< "$1" | cut -d' ' -f1)"
+		# as KDE's translations do
+		printf 'build pofiles-%s: phony auto.stamp\n' "$(md5sum <<< "$1" | cut -d' ' -f1)"
 		echo "build made.h: gen"; mkdir -p "$1/b/CMakeFiles/d"
 		for f in a b c d e f g h s t u main; do printf 'build %s.o: cxx %s/src/%s.cpp || made.h\n  name = %s\n' $f "$s" $f $f; done
 		echo "build lib.so: link a.o b.o c.o d.o e.o f.o g.o h.o"; echo "build libs.a: ar s.o t.o u.o"; echo "build prog: exe main.o lib.so libs.a"
