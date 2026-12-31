@@ -73,10 +73,12 @@ impl Job<'_> {
                 }
             }
         }
-        let text = alloy::learn::text(&sources.iter().map(|(p, t)| (p.as_str(), t.as_str())).collect::<Vec<_>>());
+        let text = alloy::learn::text(self.cwd, &sources.iter().map(|(p, t)| (p.as_str(), t.as_str())).collect::<Vec<_>>());
         let path = format!("{}/{n}.cpp", self.dir);
         std::fs::write(&path, text).map_err(|e| format!("{path}: {e}"))?;
-        let made = run(command(self.args, self.source, &path, self.out, None))?;
+        let mut compile = command(self.args, self.source, &path, self.out, None);
+        compile.args(alloy::learn::as_always(self.cwd, sources.iter().map(|s| s.0.as_str())));
+        let made = run(compile)?;
         if !made.status.success() {
             let text = String::from_utf8_lossy(&made.stderr).into_owned();
             return Err(format!("the group doesn't compile: {}", text.lines().find(|l| l.contains("error: ")).unwrap_or("no reason given")));

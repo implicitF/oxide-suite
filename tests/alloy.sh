@@ -86,6 +86,22 @@ printf '#!/bin/bash\n[[ "${!#}" =~ /to/[0-9]+[.]cpp$ ]] && { echo "x.cpp:1:1: er
 ALLOY_CXX="$W/bin/clang++" singly "no group compiles" "on purpose"
 fresh; plan > /dev/null; echo 'int broken( { }' >> "$W/w/src/b.cpp"; out=$(build) && bad "an error in a file: the build fails" "$out" || has "an error in a file: the build fails, and shows it" "$out" "b.cpp:4"
 
+# Meson and others write ../src/a.cpp, and not the whole path.
+relative() {
+	rm -rf "$W/w" "$W/to"; project "$W/w"; local n="$W/w/b/build.ninja" s
+	s=$(< "$n"); s=${s//"$W/w/src"/../src}; s=${s//"${W// /\$ }/w/src"/../src}; echo "$s" > "$n"
+	echo 'inline const char *header() { return __FILE__; }' >> "$W/w/src/common.h"
+	for f in b f u; do echo "const char *file_$f() { return __FILE__; } const char *header_$f() { return header(); }" >> "$W/w/src/$f.cpp"; done
+}
+names() { (cd "$W/w/b" && strings -a lib.so libs.a | grep '\.\./src/' | sort -u); }
+relative; build > "$W/relative.log" || cat "$W/relative.log"; wanted=$(names)
+is "relative names: the project uses them" "$(paste -sd' ' <<< "$wanted")" "../src/b.cpp ../src/common.h ../src/f.cpp ../src/u.cpp"
+mv "$W/record" "$W/absolute"; "$BIN/alloy" learn --work "$W/w" --record "$W/record" --package a/b-1 --share 1 "$W/w/b" > "$W/relative.log" 2>&1 || cat "$W/relative.log"
+relative; has "... there are groups, too" "$(plan)" " files in "; build > /dev/null
+is "... the program is right" "$(run)" "$good"; is "... no group was compiled file by file" "$(cat "$W/to/singly" 2>/dev/null)" ""
+is "... and __FILE__ is as always" "$(names)" "$wanted"
+mv "$W/absolute" "$W/record"
+
 # The hook.
 hook() { T="$W/T" WORKDIR="$W/w" CATEGORY=a PF=${PF-b-1} ALLOY="$BIN/alloy" ALLOY_ENABLE=${ENABLE-yes} ALLOY_ALLOWLIST="$W/allow" ALLOY_VERIFIED="$W/verified" bash -c 'einfo() { echo "info: $*"; }; ewarn() { echo "warn: $*"; }; . "$1/portage/alloy.bashrc"; alloy_start; echo "dir=[${ALLOY_DIR#$T}]"; [[ ! $LOG ]] || echo "$LOG" > "$ALLOY_DIR/singly"; alloy_report' _ "$ROOT" 2>&1; }
 mkdir -p "$W/T" "$W/verified/a"; cp "$W/good" "$W/verified/a/b-1.txt"; cp "$W/good" "$W/verified/a/b-2.txt"; echo a/b-1 > "$W/allow"

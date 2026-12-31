@@ -68,11 +68,23 @@ fn blamed(errors: &str, sources: &[&str]) -> Vec<usize> {
     found
 }
 
-/// The text of a group. Macros that a file defines for itself must not reach the next one.
-pub fn text(sources: &[(&str, &str)]) -> String {
+/// The name by which a group includes a source. The group's own file is somewhere else, so
+/// a name like `../a.cpp` needs the directory in front that the compiler runs in.
+pub fn included(dir: &str, source: &str) -> String {
+    if source.starts_with('/') { source.into() } else { format!("{dir}/{source}") }
+}
+
+/// The option that takes this directory away again, so that `__FILE__` is as always.
+pub fn as_always<'a>(dir: &str, mut sources: impl Iterator<Item = &'a str>) -> Option<String> {
+    sources.any(|s| !s.starts_with('/')).then(|| format!("-fmacro-prefix-map={dir}/="))
+}
+
+/// The text of a group, from the names and contents of its sources. Macros that a file
+/// defines for itself must not reach the next one.
+pub fn text(dir: &str, sources: &[(&str, &str)]) -> String {
     let mut out = String::new();
     for (path, contents) in sources {
-        out += &format!("#include \"{path}\"\n");
+        out += &format!("#include \"{}\"\n", included(dir, path));
         let mut names: Vec<&str> = contents.lines().filter_map(|l| l.trim_start().strip_prefix('#')?.trim_start().strip_prefix("define")?.trim_start().split(|c: char| !c.is_alphanumeric() && c != '_').next()).filter(|n| !n.is_empty()).collect();
         names.sort();
         names.dedup();
@@ -189,7 +201,12 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
             Err(_) => *notes.entry("doesn't compile again alone").or_default() += 1,
         }
     }
-    let sources: HashMap<usize, String> = meaning.keys().map(|i| (*i, String::from_utf8_lossy(&std::fs::read(&files[*i].source).unwrap_or_default()).into_owned())).collect();
+    let mut sources: HashMap<usize, String> = HashMap::new();
+    for i in meaning.keys() {
+        let path = join(&files[*i].dir, &files[*i].source);
+        let text = std::fs::read(&path).map_err(|e| format!("{path}: {e}"))?;
+        sources.insert(*i, String::from_utf8_lossy(&text).into_owned());
+    }
 
     // A group that takes too long would leave the other processors idle at the end.
     let total: f64 = took.iter().sum();
@@ -304,17 +321,19 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
             let results = in_parallel(&work, s.jobs, |(_, g, _)| {
                 let first = &files[g[0]];
                 let list: Vec<(&str, &str)> = g.iter().map(|i| (files[*i].source.as_str(), sources[i].as_str())).collect();
-                let text = text(&list);
+                let text = text(&first.dir, &list);
+                let mut flags = first.flags.clone();
+                flags.extend(as_always(&first.dir, list.iter().map(|l| l.0)));
                 let tag = format!("{tmp}/g{}", g.iter().map(usize::to_string).collect::<Vec<_>>().join("-").chars().take(120).collect::<String>());
                 let path = format!("{tag}.cpp");
                 if let Err(e) = std::fs::write(&path, &text) {
                     return Err((format!("{path}: {e}"), Vec::new()));
                 }
-                let result = compile(&first.dir, &first.flags, &path, &tag);
+                let result = compile(&first.dir, &flags, &path, &tag);
                 let why = |d: &ir::Difference| {
                     let name = d.what.split(": ").next().unwrap_or("");
                     let Some(file) = d.files.last().filter(|_| s.explain).map(|f| &files[g[*f]]) else { return d.what.clone() };
-                    let both = code(&file.dir, &file.flags, &file.source, &tag).and_then(|a| Ok((a, code(&first.dir, &first.flags, &path, &tag)?)));
+                    let both = code(&file.dir, &file.flags, &file.source, &tag).and_then(|a| Ok((a, code(&first.dir, &flags, &path, &tag)?)));
                     both.map_or_else(|e| e, |(a, b)| format!("{}{}", d.what, explain(&a.0, &b.0, name)))
                 };
                 let result = match result {
@@ -328,7 +347,8 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
                         }
                     }
                     Err(e) => {
-                        let names: Vec<&str> = list.iter().map(|l| l.0).collect();
+                        let names: Vec<String> = list.iter().map(|l| included(&first.dir, l.0)).collect();
+                        let names: Vec<&str> = names.iter().map(String::as_str).collect();
                         Err((e.lines().find(|l| l.contains("error: ")).unwrap_or("fails").to_string(), blamed(&e, &names)))
                     }
                 };
@@ -414,7 +434,7 @@ mod tests {
 
     #[test]
     fn macros_end_with_their_file() {
-        let t = text(&[("/a.cpp", "#define X 1\n #  define F(a) a\n#define X 2\n"), ("/b.cpp", "")]);
+        let t = text("/", &[("/a.cpp", "#define X 1\n #  define F(a) a\n#define X 2\n"), ("/b.cpp", "")]);
         assert_eq!(t, "#include \"/a.cpp\"\n#undef F\n#undef X\n#include \"/b.cpp\"\n");
     }
 
@@ -424,6 +444,13 @@ mod tests {
         assert!((a - 1.0).abs() < 1e-9 && (b - 2.0).abs() < 1e-9);
         assert_eq!(line(&[(1.0, 4.0), (1.0, 2.0)]), (3.0, 0.0));
         assert_eq!(line(&[(1.0, 4.0), (3.0, 2.0)]), (3.0, 0.0)); // more code can't be faster
+    }
+
+    #[test]
+    fn includes_relative_names_from_the_build_directory() {
+        assert_eq!(text("/b", &[("../a.cpp", "# define X 1\n"), ("/c.cpp", "")]), "#include \"/b/../a.cpp\"\n#undef X\n#include \"/c.cpp\"\n");
+        assert_eq!(as_always("/b", ["../a.cpp", "/c.cpp"].into_iter()).as_deref(), Some("-fmacro-prefix-map=/b/="));
+        assert_eq!(as_always("/b", ["/a.cpp", "/c.cpp"].into_iter()), None);
     }
 
     #[test]
