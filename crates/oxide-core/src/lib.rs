@@ -1,5 +1,5 @@
 //! What the programs of this suite share. Hashing, reading Ninja's list and splitting
-//! commands come from hemod, where they are tested, too.
+//! commands come from hemod (../../../hemod/rust), where they are tested, too.
 
 pub mod json;
 pub mod sha256;

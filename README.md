@@ -1,21 +1,31 @@
 # oxide-suite
 
-Two tools that make Gentoo build C++ packages from source in less time, on one computer:
+Three tools that make Gentoo build C++ packages from source in less time, on one computer:
 
-- **`alloy`** compiles C++ files in groups, so that headers are read once for each group. Only
-  groups that were checked to mean the same as their files alone are used.
 - **`lockjaw`** lets all packages that are being compiled share one pool of job slots, and
   starts no more jobs than there is memory for.
+- **`hemod`** compiles the headers that many files share only once per package, and keeps them
+  in memory until the package is built. It has [its own page](hemod/README.md).
+- **`alloy`** compiles C++ files in groups, so that headers are read once for each group. Only
+  groups that were checked to mean the same as their files alone are used.
 
 Nothing runs in the background between builds, nothing is sent anywhere, and a check can't be
-skipped. Each tool does nothing until it is turned on for a package. They belong next to
-[`hemod`](https://github.com/implicitF/hemod), which shares precompiled headers. For one package, use either `hemod` or `alloy`.
+skipped. Each tool does nothing until it is turned on for a package.
 
-Why things are the way they are, and what was left out: [docs/PLAN.md](docs/PLAN.md).
+| | Good for | State |
+|---|---|---|
+| `lockjaw` | several packages at once, or little memory | in use on one computer, for all packages |
+| `hemod` | computers with 4 to 8 threads, and versions that are built several times | in use on two computers, for two packages |
+| `alloy` | versions that are built several times on the same system | works in tests, not in use |
 
-**State:** `lockjaw` is in use on one computer, for all packages. Builds with Ninja, Make
-and Cargo take their jobs from the pool. Go doesn't, but builds as before. `alloy` was tried
-with real packages in scratch directories, and isn't in use yet.
+`lockjaw` can be used together with either of the others. For one package, use either `hemod`
+or `alloy`: both save the reading of headers.
+
+The rest of this page is about `lockjaw` and `alloy`. Why they are the way they are, and what
+was left out: [docs/PLAN.md](docs/PLAN.md).
+
+Builds with Ninja, Make and Cargo take their jobs from `lockjaw`'s pool. Go doesn't, but builds
+as before.
 
 ## Results
 
@@ -96,9 +106,12 @@ see the number of jobs, and use that as before.
     make            # needs Rust 1.90; no other crates are downloaded
     make install    # as root, to /usr/local. Changes nothing in /etc/portage
 
-To turn it on, add `source /usr/local/share/oxide/bashrc` to `/etc/portage/bashrc`, after any
-hooks of your own and before the line of `hemod`, and set the variables above. To turn it off, remove them, then
-`make uninstall`. `alloy learn` runs from this directory, and isn't needed where packages are
+This is for all three tools. `make -C hemod` and `make -C hemod install` are for `hemod` alone.
+
+To turn on `lockjaw` or `alloy`, add `source /usr/local/share/oxide/bashrc` to
+`/etc/portage/bashrc`, and set the variables above. The line has to be after any hooks of your
+own and before the line of `hemod`, or `hemod` would run twice. To turn them off, remove both
+again. `make uninstall` removes all three tools. `alloy learn` runs from this directory, and isn't needed where packages are
 only built.
 
     make check
@@ -107,3 +120,5 @@ only built.
     tests/hooks.sh
     tests/portage-root.sh     # emerge as root, in a private user namespace
     tests/lockjaw-memory.sh   # needs a systemd user session, and about 4 GB of memory
+
+`hemod` has [its own tests](hemod/README.md#run-the-tests).

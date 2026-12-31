@@ -1,6 +1,8 @@
 [workspace]
 members = ["crates/oxide-core", "crates/lockjaw", "crates/alloy", "crates/alloy-steady"]
 resolver = "2"
+# hemod has its own lock file and settings, and is also built alone, in tests/target.sh there.
+exclude = ["hemod"]
 
 [workspace.package]
 version = "0.1.0"
