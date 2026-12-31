@@ -70,7 +70,8 @@ fresh; sed -i 's/ -O2/ -O1/' "$W/w/b/build.ninja"; refused "other options" "buil
 fresh; sed -i 's/link a.o b.o/link b.o a.o/' "$W/w/b/build.ninja"; refused "another order of objects" "build.ninja changed"
 fresh; cp "$W/record" "$W/good"; sed -i '0,/^program [0-9a-f]\{8\}/s//program 00000000/' "$W/record"; refused "another compiler" "the compiler changed"
 cp "$W/good" "$W/record"; sed -i '0,/^flags [0-9a-f]\{8\}/s//flags 00000000/' "$W/record"; refused "other settings of Clang" "are different"
-head -c 3000 "$W/good" > "$W/record"; refused "half a record" "it isn't complete"
+head -n -1 "$W/good" > "$W/record"; refused "a record without its last line" "it isn't complete"
+head -c 3000 "$W/good" > "$W/record"; refused "a record that ends within a line" "$W/record: "
 rm "$W/record"; refused "no record" "there is no record"; cp "$W/good" "$W/record"
 
 # From here on, the record fits at first, and something is different when the files compile.
