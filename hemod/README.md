@@ -167,3 +167,9 @@ pull requests are still there, and are called `hemod#1` and so on. The open ones
 
 - Problems and open questions go in [issues](https://github.com/implicitF/oxide-suite/issues).
 - Changes go through pull requests that link the issue they fix.
+
+## License
+
+Copyright 2026 implicitF
+
+Distributed under the terms of the [GNU General Public License v2](../LICENSE).

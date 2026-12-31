@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.90"
 publish = false
+license = "GPL-2.0-only"
 
 # No dependencies, so that it builds without a network, as Portage does.
 [dependencies]

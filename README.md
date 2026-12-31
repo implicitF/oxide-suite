@@ -170,3 +170,10 @@ As a normal user. None of them changes the system.
 
 Problems and open questions are in the [issues](https://github.com/implicitF/oxide-suite/issues).
 Please don't report problems to Gentoo for packages that were built with one of these tools.
+
+## License
+
+Copyright 2026 implicitF
+
+Distributed under the terms of the [GNU General Public License v2](LICENSE), as Gentoo itself.
+This is for everything in this repository, `hemod` included.
