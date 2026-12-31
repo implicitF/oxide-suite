@@ -1,0 +1,76 @@
+namespace hemod_plan
+
+fn words(line: str) -> str {
+    try { std.text.join(split(line)?, "|") } catch {
+        SplitError.Shell { at } => "shell at $at",
+        SplitError.Unterminated { at } => "unterminated at $at",
+    }
+}
+
+test "words are split as a shell does" {
+    assert words("  clang++  -c a.cpp ") == "clang++|-c|a.cpp"
+    assert words(r#"a 'b c' "d e" f\ g '' """#) == "a|b c|d e|f g||"
+    assert words(r#"-DX=\"q\" "-DY=\"r\\s\"" '-DZ="t"' "a\b""#) == r#"-DX="q"|-DY="r\s"|-DZ="t"|a\b"#
+    assert words("a\\\nb") == "ab"
+}
+
+test "commands only a shell understands are refused" {
+    for c in ["&", "|", ";", "<", ">", "(", ")", "$", "`", "*", "?", "[", "#", "~", "\n"] {
+        assert words("a $c b") == "shell at 2"
+        assert words("a '$c' b") == "a|$c|b"
+    }
+    assert words("a \"$$x\"") == "shell at 3"
+    assert words("a \"`x`\"") == "shell at 3"
+    assert words("a 'b") == "unterminated at 2"
+    assert words("a \"b") == "unterminated at 2"
+    assert words("a \\") == "unterminated at 2"
+}
+
+fn why_text(why: Map<str, u64>) -> str {
+    let s: Vec<str> = []
+    for k in why.keys_view() { s.push("${why.lookup_str(k) ?? 0} $k") }
+    s.sort()
+    std.text.join(s, ", ")
+}
+
+test "only compiles that go through hemocc++ count" {
+    let why: Map<str, u64> = Map.new()
+    let db = r#"[
+        {"directory": "/b", "command": "/usr/bin/hemocc++ -O2 -o a.o -c /w/a.cpp", "file": "a.cpp", "output": "a.o"},
+        {"directory": "/b", "command": "hemocc -c c.c", "file": "c.c", "output": "c.o"},
+        {"directory": "/b", "command": "hemocc++ a.o -o a", "file": "a.o", "output": "a"},
+        {"directory": "/b", "command": "clang++ -c b.cpp", "file": "b.cpp", "output": "b.o"},
+        {"directory": "/b", "command": "", "file": "", "output": "x"},
+        {"directory": "/b", "command": "hemocc++ -c d.cpp && true", "file": "d.cpp", "output": "d.o"}]"#
+    let found = units(std.bytes.of_str(db), mut why)?
+    assert found.len() == 1
+    assert found[0].dir == "/b" && found[0].argv.len() == 6 && found[0].out == "a.o"
+    assert why_text(why) == "1 needs a shell"
+    assert (try units(std.bytes.of_str("[{"), mut why)).is_err()
+}
+
+test "the batch for hemod-key" {
+    let b = batch([Unit { dir: "/b", argv: ["x", "-c", "a b"] }, Unit { dir: "/c", argv: ["y"] }])
+    assert text_of(b) == "/b\03\0x\0-c\0a b\0/c\01\0y\0"
+}
+
+test "grouping by key" {
+    let u: Vec<Unit> = [Unit { dir: "/b$i", argv: ["x$i"], out: "$i.o" } for i in 0..5]
+    let why: Map<str, u64> = Map.new()
+    let .Some(g) = group(u, "k1\ta\nk2\tb\n-\tno -c\nk1\tc\nk1\ta\n", mut why) else { assert false; return }
+    assert g.len() == 2
+    assert g[0].key == "k1" && g[0].dir == "/b0" && std.text.join(g[0].sources, " ") == "a c" // "a" was there twice
+    assert [o.1.clone() for o in g[0].objects] == ["0.o", "3.o", "4.o"] // but both have an object
+    assert g[1].key == "k2" && g[1].argv[0] == "x1"
+    assert why_text(why) == "1 no -c"
+    assert group(u, "k1\ta\n", mut why).is_none()
+    assert group([Unit { dir: "/", argv: [] }], "nonsense\n", mut why).is_none()
+}
+
+test "what the build makes" {
+    let made = Set.new<str>()
+    add_made("src/gen.h: CUSTOM_COMMAND\n/w/a:b.h: phony\nnothing\n", "/w/build", mut made)
+    assert made.contains("gen.h") && made.contains("/w/build/src/gen.h")
+    assert made.contains("/w/a:b.h") && made.contains("a:b.h")
+    assert made.len() == 4
+}

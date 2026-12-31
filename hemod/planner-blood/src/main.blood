@@ -1,0 +1,708 @@
+namespace hemod_plan
+
+/// A PCH has to save more than it costs, so it needs a few compiles.
+pub type Enough = u64 where self >= 2
+
+const MIN_SOURCES: Enough = 4
+/// A header goes in the PCH if this many sources include it.
+const MIN_USES: Enough = 3
+
+@derive(cli.Command)
+@cli.Command(name: "hemod-plan", about: "Builds precompiled headers for groups of similar C++ compiles")
+pub struct Args {
+    @cli.Command(long: "dir", help: "Where the PCHs and the index go", value_name: "DIR")
+    dir: str,
+    @cli.Command(long: "headers", help: "Where the umbrella headers go", value_name: "DIR")
+    headers: str,
+    @cli.Command(long: "work", help: "The package's work directory. Headers in it never go in a PCH", value_name: "DIR")
+    work: str,
+    @cli.Command(long: "build-dir", help: "Ninja build directory. Can be given more than once", value_name: "DIR")
+    build_dir: Vec<str>,
+    @cli.Command(long: "jobs", short: "j", help: "How many programs to run at once", default: "1")
+    jobs: u64,
+    @cli.Command(long: "pchs", help: "How many PCHs to build at most, if memory allows. As many as jobs, if 0", value_name: "N", default: "0")
+    pchs: u64,
+    // One of these three, so that a check can't be left out by mistake.
+    @cli.Command(long: "record", help: "Plan nothing unless everything is as in this record", value_name: "FILE", default: "")
+    record: str,
+    @cli.Command(long: "write-record", help: "Write a record of this plan. Needs --deps and --built", value_name: "FILE", default: "")
+    write_record: str,
+    @cli.Command(long: "no-record", help: "Don't check anything. Only for hemod's own tests")
+    no_record: bool,
+    @cli.Command(long: "deps", help: "What the compiles read: 'build-dir DIR' and the output of 'ninja -t deps' there, for each directory", value_name: "FILE", default: "")
+    deps: str,
+    @cli.Command(long: "built", help: "Where the work directory of that finished build is now", value_name: "DIR", default: "")
+    built: str,
+}
+
+@derive(std.Show)
+pub enum PlanError {
+    /// Clang runs in the build directory, so relative paths would lead elsewhere.
+    Relative { path: str },
+    Io { err: std.sys.IoError },
+    Key { why: str },
+    /// Not exactly one of the options about records.
+    NoRecord,
+    /// The record can't be written.
+    Record { why: str },
+}
+
+pub struct Report {
+    pub compiles: u64 = 0,
+    pub planned: u64 = 0,
+    pub pchs: u64 = 0,
+    pub bytes: u64 = 0,
+    /// Why the other compiles don't get a PCH.
+    pub why: Map<str, u64> = Map.new(),
+    /// One line for each group.
+    pub groups: Vec<str> = [],
+    /// What is no longer as in the record. If there is anything, no compile gets a PCH.
+    pub stale: Vec<str> = [],
+}
+
+/// A source that may use its group's PCH.
+struct Source {
+    name: str,
+    node: u64,
+    /// What it always includes from outside.
+    headers: Set<str>,
+    /// The same with everything behind an `#if`.
+    maybe: Set<str>,
+}
+
+struct Plan {
+    group: Group,
+    flags: Vec<str>,
+    project: Project,
+    sources: Vec<Source>,
+    names: Vec<str>,
+    /// Every other header these sources may include.
+    rare: Vec<str> = [],
+    /// See `empty_source`.
+    empty: str = "",
+    /// What the record has to say about it.
+    lock: Pch,
+}
+
+/// Its prefix would run even if it is disabled, and distcc has no use for a PCH.
+fn past_ccache() -> Vec<(str, str)> { [("CCACHE_DISABLE", "1"), ("CCACHE_PREFIX", "")] }
+
+fn clang(p: Plan, flags: Vec<str>, more: Vec<str>) -> Req {
+    let argv: Vec<str> = [p.group.argv[0].clone()]
+    for f in flags { argv.push(f.clone()) }
+    for m in more { argv.push(m.clone()) }
+    Req { argv, cwd: p.group.dir.clone(), set_env: past_ccache() }
+}
+
+/// The hemod-key that was installed with this hemocc++.
+fn key_tool(hemocc: str) -> str {
+    if hemocc.contains("/") { std.path.join(std.path.parent(hemocc) ?? "/", "hemod-key") } else { "hemod-key" }
+}
+
+/// The compiles of every build directory, and everything the builds make.
+/// Not with `run_all`, which has a limit for output that huge packages can reach.
+fn find_units(a: Args, mut made: Set<str>, mut why: Map<str, u64>) -> Vec<Unit> needs { Runner } fails { std.sys.IoError } {
+    let all: Vec<Unit> = []
+    for d in a.build_dir {
+        let commands = Runner.run(Req { argv: ["ninja", "-t", "compdb"], cwd: d.clone() })?
+        let targets = Runner.run(Req { argv: ["ninja", "-t", "targets", "all"], cwd: d.clone() })?
+        if !commands.ok() || !targets.ok() {
+            note(mut why, "ninja can't read a build directory", 1)
+            continue
+        }
+        try {
+            let found = units(commands.out, mut why)?
+            Vec.append_move(mut all, move found)
+            add_made(text_of(targets.out), d, mut made)
+        } catch {
+            std.json.Bad { .. } => note(mut why, "ninja's output can't be read", 1),
+        }
+    }
+    all
+}
+
+fn is_generated(source: str) -> bool {
+    source.contains("_autogen/") || source.contains(".qt/") || base(source).starts_with("qrc_") || base(source).starts_with("moc_")
+}
+
+/// Picks the sources and candidate headers of one group.
+fn study(move g: Group, flags: Vec<str>, a: Args, real_work: str, made: Set<str>, mut cache: Cache, mut why: Map<str, u64>) -> Plan needs { std.sys.Fs } {
+    let project = Project { work: a.work.clone(), real_work: real_work.clone(), made: made.clone() }
+    project.add_dirs(g.dir, flags)
+    let there: Vec<str> = []
+    let paths: Vec<str> = []
+    for s in g.sources {
+        let path = from_dir(g.dir, s)
+        if is_generated(s) || made.contains(path) {
+            note(mut why, "generated file", 1)
+        } else if !(std.sys.Fs.exists(path) ?? false) {
+            note(mut why, "doesn't exist yet", 1)
+        } else {
+            there.push(s.clone())
+            paths.push(path)
+        }
+    }
+    project.read(paths, mut cache)
+    let sources: Vec<Source> = []
+    let uses: Map<str, u64> = Map.new()
+    for i in 0..there.len() {
+        let node = project.ids.lookup_str(paths[i]) ?? continue
+        if project.refuses(node) is .Some(reason) {
+            note(mut why, reason, 1)
+            continue
+        }
+        let headers = project.system_headers(node)
+        for h in headers.items_view() { note(mut uses, h, 1) }
+        sources.push(Source { name: there[i].clone(), node, headers, maybe: project.all_headers(node) })
+    }
+    let names: Vec<str> = []
+    for h in uses.keys_view() { if (uses.lookup_str(h) ?? 0) >= MIN_USES { names.push(h.clone()) } }
+    names.sort()
+    let others = Set.new<str>()
+    for s in sources { for h in s.maybe.items_view() { if (uses.lookup_str(h) ?? 0) < MIN_USES { let _ = others.insert_str_view(h) } } }
+    let rare: Vec<str> = [h.clone() for h in others.items_view()]
+    rare.sort()
+    Plan { group: move g, flags: flags.clone(), project, sources, names, rare, lock: Pch { args: "", headers: [], sources: [] } }
+}
+
+/// Drops the sources for which these headers would mean something else than
+/// without a PCH, or that would mean something else with these headers.
+fn settle(mut p: Plan, c: Chosen, t: Tree, mut why: Map<str, u64>) needs { std.sys.Fs } {
+    let reached: Vec<Vec<u64>> = [p.project.reach(s.node, false) for s in p.sources]
+    let macros = time_words()
+    let tested = Set.new<str>()
+    for r in reached {
+        for n in r {
+            for m in p.project.nodes[n].macros { let _ = macros.insert_str_view(m) }
+            for m in p.project.nodes[n].tests { let _ = tested.insert_str_view(m) }
+        }
+    }
+    let used = Set.new<str>()
+    let usable = true
+    // What each source always and maybe includes from the system, and what those
+    // files test. Files in the PCH were read without the source, so they don't count.
+    let in_pch: Vec<bool> = Vec.filled<bool>(t.paths.len(), false)
+    for f in c.files { in_pch[f] = true }
+    let own: Vec<Vec<u64>> = [t.closure(c.tops_of(s.headers)) for s in p.sources]
+    let maybe: Vec<Vec<u64>> = [t.closure(c.tops_of(s.maybe)) for s in p.sources]
+    let tests: Vec<Vec<str>> = [[] for f in t.paths]
+    let looked: Vec<bool> = in_pch.clone()
+    for files in maybe {
+        for f in files {
+            if looked[f] { continue }
+            looked[f] = true
+            if read_source(t.paths[f]) is .Some(src) {
+                for x in scan(src) { if x.kind == Kind.Test { tests[f].push(x.name.clone()) } }
+            }
+            for m in tests[f] { let _ = tested.insert_str_view(m) }
+        }
+    }
+    let sets: Map<str, Vec<u64>> = Map.new() // for each tested macro, the files of the PCH that set it
+    for f in c.files {
+        if read_source(t.paths[f]) is .Some(src) {
+            words_in(src, macros, mut used)
+            for x in scan(src) {
+                if (x.kind == Kind.Macro || x.kind == Kind.Guard) && tested.contains(x.name) {
+                    let _ = sets.update_or_insert_str(x.name, { => [f] }) { mut v => v.push(f) }
+                }
+            }
+        } else {
+            usable = false
+        }
+    }
+    for w in time_words().items_view() { if used.contains(w) { usable = false } }
+    let clash: Vec<bool> = [n.macros.view_of().any { m => used.contains(m) } for n in p.project.nodes]
+    let kept: Vec<Source> = []
+    for i in 0..p.sources.len() {
+        let s = p.sources[i]
+        let hit = reached[i].view_of().any { n => clash[n] }
+        if hit || !usable {
+            note(mut why, "a project header sets a macro that the PCH's headers use", 1)
+        } else if c.refuses(s.headers, own[i], t) is .Some(reason) {
+            note(mut why, reason, 1)
+        } else if tests_foreign(p.project, reached[i], own[i], maybe[i], tests, sets) {
+            note(mut why, "tests a macro that only the PCH's headers set", 1)
+        } else {
+            kept.push(s.clone())
+        }
+    }
+    p.sources = move kept
+}
+
+/// Does a source test a macro that it wouldn't have without the PCH? With
+/// `#ifdef PATH_MAX`, it would silently take the other branch. `files` are the
+/// project's files that it includes, `own` those of the system, and `maybe` the
+/// latter with everything behind an `#if`.
+fn tests_foreign(p: Project, files: Vec<u64>, own: Vec<u64>, maybe: Vec<u64>, tests: Vec<Vec<str>>, sets: Map<str, Vec<u64>>) -> bool {
+    if sets.is_empty() { return false }
+    let mine = Set.new<u64>()
+    for f in own { let _ = mine.insert(f) }
+    for n in files { for m in p.nodes[n].tests { if is_foreign(m, mine, sets) { return true } } }
+    for f in maybe { for m in tests[f] { if is_foreign(m, mine, sets) { return true } } }
+    false
+}
+
+/// Is this macro set in the PCH, but by none of the source's own headers?
+fn is_foreign(name: str, own: Set<u64>, sets: Map<str, Vec<u64>>) -> bool {
+    if sets.get_view_str(name) is .Some(by) { !(by.view_of().any { f => own.contains(f) }) } else { false }
+}
+
+/// Drops the sources that need a header no one has. The build must be about to
+/// make it, without telling ninja.
+fn drop_missing(mut p: Plan, missing: Set<str>, mut why: Map<str, u64>) {
+    let kept: Vec<Source> = []
+    for s in p.sources {
+        if p.project.needs_any(s.node, missing) { note(mut why, "includes a file that doesn't exist", 1) } else { kept.push(s.clone()) }
+    }
+    p.sources = move kept
+    p.names.retain { n => !missing.contains(n) }
+}
+
+/// Drops the sources with a rare header that Clang's list doesn't have, after it
+/// stopped at an error. It may not have read all of the last one it lists.
+fn drop_unread(mut p: Plan, c: Chosen, t: Tree, mut why: Map<str, u64>) {
+    let last = if t.top.is_empty() { std.u64.MAX } else { t.top[t.top.len() - 1] }
+    let kept: Vec<Source> = []
+    for s in p.sources {
+        let unread = p.rare.view_of().any { n => s.maybe.contains(n) && (c.tops.lookup_str(n) ?? last) == last }
+        if unread { note(mut why, "has a header that doesn't work on its own", 1) } else { kept.push(s.clone()) }
+    }
+    p.sources = move kept
+}
+
+fn too_few(p: Plan, mut why: Map<str, u64>) -> bool {
+    let few = p.sources.len() < MIN_SOURCES
+    if few { note(mut why, "too few similar compiles", p.sources.len()) }
+    few
+}
+
+const NO_ERROR: str = "no error message"
+
+fn first_error(text: str) -> str {
+    for l in text.lines() { if l.contains("error: ") { return l.clone() } }
+    NO_ERROR
+}
+
+/// With a PCH, Clang leaves types that a source doesn't use out of its debug
+/// info. The code is the same, but the files are not.
+fn makes_debug_info(flags: Vec<str>) -> bool { flags.view_of().any { f => f.starts_with("-g") && f != "-g0" } }
+
+pub fn plan(a: Args) -> Report needs { Runner, std.sys.Fs } fails { PlanError } {
+    let paths: Vec<str> = [a.dir.clone(), a.headers.clone(), a.work.clone()]
+    for d in a.build_dir { paths.push(d.clone()) }
+    for p in [a.record.clone(), a.write_record.clone(), a.deps.clone(), a.built.clone()] { if !p.is_empty() { paths.push(p.clone()) } }
+    for p in paths { if !p.starts_with("/") { fail PlanError.Relative { path: p.clone() } } }
+    let modes: u64 = 0
+    for x in [!a.record.is_empty(), !a.write_record.is_empty(), a.no_record] { if x { modes += 1 } }
+    if modes != 1 || a.write_record.is_empty() != a.deps.is_empty() || a.deps.is_empty() != a.built.is_empty() { fail PlanError.NoRecord }
+    // Whatever happens now, nothing of an earlier plan may be used.
+    remove_quiet(std.path.join(a.dir, "index"))
+    sweep(a.dir, Set.new<str>())
+    try { make(a)? } catch {
+        std.sys.IoError { kind, path } => fail PlanError.Io { err: std.sys.io(kind, path) },
+        PlanError.Relative { path } => fail PlanError.Relative { path },
+        PlanError.Io { err } => fail PlanError.Io { err },
+        PlanError.Key { why } => fail PlanError.Key { why },
+        PlanError.NoRecord => fail PlanError.NoRecord,
+        PlanError.Record { why } => fail PlanError.Record { why },
+    }
+}
+
+fn read_lock(path: str) -> Lock needs { std.sys.Fs } fails { RecordError } {
+    let text = try { std.sys.Fs.read_text(path)? } catch {
+        std.sys.IoError { .. } | std.Malformed { .. } => fail RecordError.Bad { why: "the record can't be read" },
+    }
+    Lock.parse(text)?
+}
+
+fn make(a: Args) -> Report needs { Runner, std.sys.Fs } fails { PlanError, std.sys.IoError } {
+    let report = Report { }
+    let checks = !a.record.is_empty()
+    let locks = !a.no_record
+    let made = Set.new<str>()
+    let found = find_units(a, mut made, mut report.why)?
+    report.compiles = found.len()
+    if found.is_empty() { return report }
+    let old = Lock { compiler: "" }
+    if checks {
+        try { old = read_lock(a.record)? } catch {
+            RecordError.Bad { why } => {
+                report.stale.push(why)
+                return report
+            },
+        }
+    }
+
+    let tool = key_tool(found[0].argv[0])
+    let keys = Runner.run(Req { argv: [tool.clone(), "--batch"], cwd: "/", stdin: batch(found) })?
+    if !keys.ok() { fail PlanError.Key { why: text_of(keys.err) } }
+    let groups = group(found, text_of(keys.out), mut report.why) ?? fail PlanError.Key { why: "an answer is missing" }
+
+    // Flags of the groups worth a look.
+    let large: Vec<Group> = []
+    for g in move groups {
+        if g.sources.len() < MIN_SOURCES {
+            note(mut report.why, "too few similar compiles", g.sources.len())
+        } else {
+            large.push(move g)
+        }
+    }
+    let asks: Vec<Req> = []
+    for g in large {
+        let argv: Vec<str> = [tool.clone(), "--flags", "-C", g.dir.clone(), "--"]
+        for w in g.argv { argv.push(w.clone()) }
+        asks.push(Req { argv, cwd: g.dir.clone() })
+    }
+    // Which Clang is this, behind hemocc++ and maybe ccache?
+    if locks { asks.push(Req { argv: [found[0].argv[0].clone(), "-###", "-c", "-x", "c++", "/dev/null", "-o", "/dev/null"], cwd: "/", set_env: past_ccache() }) }
+    let answers = Runner.run_all(asks, a.jobs)?
+    let real_work = std.sys.Fs.resolve(a.work) ?? a.work.clone()
+    let work = Work { given: a.work.clone(), real: real_work.clone() }
+    let now = Lock { compiler: "" }
+    let programs: Vec<str> = []
+    if locks {
+        let (version, program) = compiler_of(text_of(answers[answers.len() - 1].err)) ?? fail PlanError.Record { why: "can't tell which Clang this is" }
+        now.compiler = version.clone()
+        if checks && version != old.compiler {
+            report.stale.push("Clang is now \"$version\", and was \"${old.compiler}\"")
+            return report
+        }
+        programs.push(program.clone())
+        for f in libraries(text_of(Runner.run(Req { argv: ["ldd", program], cwd: "/" })?.out)) { programs.push(f.clone()) }
+    }
+    let cache = Cache { }
+    let plans: Vec<Plan> = []
+    let i: u64 = 0
+    for g in move large {
+        if !answers[i].ok() { fail PlanError.Key { why: text_of(answers[i].err) } }
+        let flags = text_of(answers[i].out).split("\0")
+        flags.truncate(std.num.max(flags.len(), 1) - 1) // nothing follows the last NUL
+        i += 1
+        if makes_debug_info(flags) {
+            note(mut report.why, "makes debug info, which a PCH changes", g.sources.len())
+            continue
+        }
+        let p = study(move g, flags, a, real_work, made, mut cache, mut report.why)
+        if p.names.is_empty() {
+            note(mut report.why, "no common system headers", p.sources.len())
+        } else if !too_few(p, mut report.why) {
+            plans.push(move p)
+        }
+    }
+
+    // The largest groups first, as many as memory allows. Between equal ones, the
+    // order must not depend on where the package is built, as the keys do.
+    let allowed = allowance(a.dir)
+    plans.sort_by { x, y =>
+        match y.sources.len().cmp(x.sources.len()) {
+            .Equal => "${x.group.dir} ${std.text.join(x.group.argv, " ")}".cmp("${y.group.dir} ${std.text.join(y.group.argv, " ")}"),
+            o => o,
+        }
+    }
+    // A record has to have all of them, whatever this machine can do at once.
+    let most = most_groups(allowed, if !a.write_record.is_empty() { 32 } else if a.pchs > 0 { a.pchs } else { a.jobs })
+    if !a.write_record.is_empty() && most < std.num.min(plans.len(), 32) { fail PlanError.Record { why: "not enough memory for all PCHs" } }
+    let limited = plans.len() - std.num.min(most, plans.len())
+    for n in most..std.num.max(most, plans.len()) { note(mut report.why, "over the limit for memory or jobs", plans[n].sources.len()) }
+    plans.truncate(most)
+
+    // Ask Clang what the candidates lead to.
+    let probes: Vec<Req> = []
+    for p in plans {
+        let file = std.path.join(a.headers, "${p.group.key}.probe.h")
+        std.sys.Fs.write_atomic(file, std.bytes.of_str(probe(p.names)).view_of())?
+        probes.push(clang(p, p.flags, ["-w", "-H", "-fshow-skipped-includes", "-E", "-o", "/dev/null", "-x", "c++-header", file.clone()]))
+        // Without the project's directories, so a file the build is just making doesn't count.
+        let file = std.path.join(a.headers, "${p.group.key}.missing.h")
+        std.sys.Fs.write_atomic(file, std.bytes.of_str(missing_probe(p.project.needed())).view_of())?
+        probes.push(clang(p, p.project.system_flags, ["-w", "-E", "-P", "-x", "c++-header", file.clone()]))
+        // On its own, so that a rare header that doesn't work here only affects its
+        // sources. With -MG, Clang reads on after an include that doesn't exist.
+        let file = std.path.join(a.headers, "${p.group.key}.rare.h")
+        std.sys.Fs.write_atomic(file, std.bytes.of_str(probe(p.rare)).view_of())?
+        probes.push(clang(p, p.flags, ["-w", "-H", "-fshow-skipped-includes", "-M", "-MG", "-o", "/dev/null", "-x", "c++-header", file.clone()]))
+        // As for an object, because for a header Clang leaves out options such as -flto.
+        if locks { probes.push(clang(p, p.flags, ["-###", "-c", "-x", "c++", "/dev/null", "-o", "/dev/null"])) }
+    }
+    if locks && !plans.is_empty() { // reads 250 MB, so do it next to the others
+        let argv: Vec<str> = ["sha256sum", "--"]
+        for f in programs { argv.push(f.clone()) }
+        probes.push(Req { argv, cwd: "/" })
+    }
+    let trees = Runner.run_all(probes, a.jobs)?
+    if locks && !plans.is_empty() {
+        now.programs = sums_of(text_of(trees[trees.len() - 1].out))
+        if checks { report.stale = old.changed_programs(now.programs) }
+        if !checks && now.programs.len() != programs.len() { fail PlanError.Record { why: "Clang's own files can't be read" } }
+    }
+    let ready: Vec<Plan> = []
+    let i: u64 = 0
+    for p in move plans {
+        remove_quiet(std.path.join(a.headers, "${p.group.key}.probe.h"))
+        remove_quiet(std.path.join(a.headers, "${p.group.key}.missing.h"))
+        remove_quiet(std.path.join(a.headers, "${p.group.key}.rare.h"))
+        let r = trees[i]
+        let m = trees[i + 1]
+        let rare = trees[i + 2]
+        let args = if locks { trees[i + 3].err.clone() } else { [] }
+        i += if locks { 4 } else { 3 }
+        if !r.ok() || !m.ok() {
+            report.groups.push("${p.group.key}: can't read its headers: ${first_error(text_of(if r.ok() { m.err } else { r.err }))}")
+            note(mut report.why, "the common headers don't work together", p.sources.len())
+            continue
+        }
+        if has_assertions(text_of(m.out)) {
+            note(mut report.why, "checks libstdc++'s assertions, whose messages a PCH changes", p.sources.len())
+            continue
+        }
+        drop_missing(mut p, missing(text_of(m.out)), mut report.why)
+        let t = Tree.parse("${text_of(r.err)}\n${text_of(rare.err)}")
+        let c = choose(p.names, p.rare, t, p.project)
+        if !rare.ok() { drop_unread(mut p, c, t, mut report.why) }
+        settle(mut p, c, t, mut report.why)
+        if too_few(p, mut report.why) { continue }
+        if locks {
+            p.lock.args = one_line(work.args_of(text_of(args)) ?? fail PlanError.Record { why: "can't read Clang's own arguments" })
+            for s in p.sources { p.lock.sources.push(work.hide(from_dir(p.group.dir, s.name))) }
+            p.lock.sources.sort()
+        }
+        p.lock.headers = c.names.clone()
+        report.groups.push("${p.group.key}: ${p.sources.len()} sources, ${c.names.len()} of ${p.names.len()} common headers: ${std.text.join(c.names, " ")}")
+        p.empty = empty_source(c)
+        ready.push(move p)
+    }
+
+    // Everything that can be compared before building a PCH.
+    let same = Match { }
+    if checks {
+        let planned: Vec<Pch> = [p.lock.clone() for p in ready]
+        same = old.match_plan(planned, limited)
+        for r in same.reasons { report.stale.push(r.clone()) }
+        for r in old.changed_files(work) { report.stale.push(r.clone()) }
+        if !report.stale.is_empty() { return report }
+        let all: Vec<Plan> = move ready
+        ready = []
+        let i: u64 = 0
+        for p in move all {
+            p.lock = old.pchs[same.of[i]].clone()
+            i += 1
+            if p.lock.unused.is_empty() { ready.push(move p) } else { note(mut report.why, p.lock.unused, p.sources.len()) }
+        }
+    }
+    let builds: Vec<Req> = []
+    let touch: Vec<str> = ["touch", "-d", "@1", "--"]
+    for p in ready {
+        let file = std.path.join(a.headers, "${p.group.key}.h")
+        std.sys.Fs.write_atomic(file, std.bytes.of_str(umbrella(p.lock.headers)).view_of())?
+        touch.push(file.clone())
+        let pch = std.path.join(a.dir, "${p.group.key}.pch")
+        let argv: Vec<str> = ["-Xclang", "-fno-pch-timestamp", "-c", "-x", "c++-header", file]
+        if locks { for x in ["-MD", "-MF", "$pch.d"] { argv.push(x.clone()) } }
+        argv.push("-o")
+        argv.push(pch)
+        builds.push(clang(p, p.flags, argv))
+    }
+
+    // The build runs at the same time, and Ninja goes by when a compile started. If
+    // the compile waited for us, an umbrella header would look newer than its
+    // result, and "ninja install" would compile everything again.
+    if ready.is_empty() { return report }
+    let dated = Runner.run(Req { argv: touch, cwd: "/" })?
+    if !dated.ok() { fail std.sys.io(std.sys.IoKind.Invalid, "touch: ${text_of(dated.err).trim()}") }
+
+    // Build the PCHs. A failed one only costs its group the speedup.
+    let results = Runner.run_all(builds, a.jobs)?
+    let clean = test_pchs(a, ready)?
+    let keep = Set.new<str>()
+    let used: Vec<u64> = []
+    for i in 0..ready.len() {
+        let key = ready[i].group.key.clone()
+        let there = try { std.sys.Fs.stat(std.path.join(a.dir, "$key.pch"))?.len } catch { std.sys.IoError { .. } => 0 }
+        let size = if results[i].ok() { there } else { 0 }
+        if size == 0 {
+            let error = first_error(text_of(results[i].err))
+            report.groups.push("$key: no PCH: $error")
+            // A record must not keep what may only have gone wrong this time.
+            if !a.write_record.is_empty() && (error == NO_ERROR || error.contains("No space left")) { fail PlanError.Record { why: "a PCH couldn't be built: $error" } }
+            ready[i].lock.unused = "its PCH couldn't be built"
+        } else if clean[i] is .None {
+            if !a.write_record.is_empty() { fail PlanError.Record { why: "a PCH couldn't be tested" } }
+            ready[i].lock.unused = "its PCH couldn't be tested"
+        } else if clean[i] is .Some(same) && !same {
+            ready[i].lock.unused = "its PCH would add something to every object"
+        } else if report.bytes + size > allowed {
+            if !a.write_record.is_empty() { fail PlanError.Record { why: "not enough memory for all PCHs" } }
+            ready[i].lock.unused = "over the limit for memory or jobs"
+        } else {
+            if locks { // Clang's own list, because the one from before the build could miss a file
+                let files = files_in(work, ready[i], std.path.join(a.dir, "$key.pch.d"), std.path.join(a.headers, "$key.h"))?
+                if checks { for r in ready[i].lock.changed_files(files) { report.stale.push(r.clone()) } } else { ready[i].lock.files = files }
+            }
+            let _ = keep.insert("$key.pch")
+            let _ = keep.insert("$key.pch.d") // hemocc++ needs to know what is in it
+            report.bytes += size
+            report.pchs += 1
+            used.push(i)
+        }
+        note(mut report.why, ready[i].lock.unused, if ready[i].lock.unused.is_empty() { 0 } else { ready[i].sources.len() })
+    }
+    if !report.stale.is_empty() {
+        report.pchs = 0
+        report.bytes = 0
+        sweep(a.dir, Set.new<str>())
+        for p in ready { remove_quiet(std.path.join(a.headers, "${p.group.key}.h")) } // the hook takes these as a sign of a PCH
+        return report
+    }
+    sweep(a.dir, keep)
+    if !a.write_record.is_empty() {
+        let read = what_was_read(a, tool, work, mut ready, used)?
+        for p in ready { now.pchs.push(p.lock.clone()) }
+        sort_files(work, made, read, mut now)?
+        std.sys.Fs.write_atomic(a.write_record, std.bytes.of_str(now.render()).view_of())?
+    }
+    let lines: Vec<str> = []
+    let count: u64 = 0
+    for i in used {
+        for s in ready[i].sources {
+            lines.push("${ready[i].group.key}\t${s.name}\t${ready[i].lock.reads_of(work.hide(from_dir(ready[i].group.dir, s.name)))}")
+            count += ready[i].objects_of(s.name).len()
+        }
+    }
+    if !lines.is_empty() { publish(std.path.join(a.dir, "index"), std.bytes.of_str(render(work, lines)).view_of())? }
+    report.planned = count
+    report
+}
+
+/// The files in a finished PCH, with their checksums.
+fn files_in(work: Work, p: Plan, list: str, umbrella: str) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let all: Vec<str> = []
+    for f in dependencies(std.sys.decode_utf8_lossy(std.sys.Fs.read(list)?), p.group.dir) {
+        if f != std.path.normalize(umbrella) { all.push(work.sum(f) ?? fail std.sys.io(std.sys.IoKind.NotFound, f)) }
+    }
+    all.sort_by { x, y => path_of(x).cmp(path_of(y)) }
+    all
+}
+
+/// The objects made from a source. Two targets can compile one with the same flags.
+fn Plan.objects_of(p: Plan, source: str) -> Vec<str> { [o.1.clone() for o in p.group.objects if o.0 == source] }
+
+/// Fills in the checksums of what each compile with a PCH read, and returns the lines
+/// that they are made of (see `reads.h`).
+fn what_was_read(a: Args, tool: str, work: Work, mut plans: Vec<Plan>, used: Vec<u64>) -> Set<str> needs { Runner, std.sys.Fs } fails { PlanError, std.sys.IoError } {
+    let read = files_read(std.sys.decode_utf8_lossy(std.sys.Fs.read(a.deps)?))
+    let compiles: Vec<(str, str, Vec<str>)> = []
+    let of: Vec<(u64, str)> = []
+    for i in used {
+        let g = plans[i].group.clone()
+        for s in plans[i].sources {
+            for o in plans[i].objects_of(s.name) {
+                let files = read.lookup_str("${g.dir}\n$o") ?? fail PlanError.Record { why: "--deps doesn't say what ${g.dir}: $o reads" }
+                compiles.push((g.dir.clone(), std.path.join(a.dir, "${g.key}.pch.d"), files))
+                of.push((i, work.hide(from_dir(g.dir, s.name))))
+            }
+        }
+    }
+    let lines = Set.new<str>()
+    if compiles.is_empty() { return lines }
+    let r = Runner.run(Req { argv: [tool.clone(), "--reads", work.given.clone(), work.real.clone(), a.built.clone()], cwd: "/", stdin: lists(compiles) })?
+    if !r.ok() { fail PlanError.Record { why: text_of(r.err).trim().clone() } }
+    let sums: Map<str, str> = Map.new()
+    let n: u64 = 0
+    for l in text_of(r.out).lines() {
+        if l.contains(" ") {
+            let _ = lines.insert(l.clone())
+            continue
+        }
+        if n == of.len() { fail PlanError.Record { why: "hemod-key gave another number of answers" } }
+        let source = "${of[n].0} ${of[n].1}"
+        if (sums.lookup_str(source) ?? l.clone()) != l { fail PlanError.Record { why: "two compiles of ${of[n].1} with the same flags read other files" } }
+        sums.insert(source, l.clone())
+        n += 1
+    }
+    if n != of.len() { fail PlanError.Record { why: "hemod-key gave another number of answers" } }
+    for i in used { plans[i].lock.reads = [sums.lookup_str("$i $s") ?? "" for s in plans[i].lock.sources] }
+    lines
+}
+
+/// Puts what the compiles read into the record. What is there already, with the same
+/// contents as after the build, can be checked before each build. The rest is made by
+/// the build, whether Ninja knows about it or not.
+fn sort_files(work: Work, made: Set<str>, lines: Set<str>, mut now: Lock) needs { std.sys.Fs } fails { PlanError, std.sys.IoError } {
+    let known = Set.new<str>()
+    for p in now.pchs { for f in p.files { let _ = known.insert(path_of(f)) } }
+    for l in lines.items_view() {
+        if l.starts_with("- ") {
+            let path = l[2..l.len()].clone()
+            if !known.contains(path) { now.read.push(work.sum(path) ?? fail PlanError.Record { why: "a compile read $path, which is gone" }) }
+            continue
+        }
+        let path = work.show(path_of(l))
+        let there = if made.contains(path) || !std.sys.Fs.exists(path)? { "" } else { work.sum(path) ?? fail PlanError.Record { why: "$path can't be read" } }
+        if there != l { now.made.push(l.clone()) } else if !known.contains(path_of(l)) { now.read.push(l.clone()) }
+    }
+    now.read.sort_by { x, y => path_of(x).cmp(path_of(y)) }
+    now.made.sort_by { x, y => path_of(x).cmp(path_of(y)) }
+}
+
+/// Compiles an almost empty source with and without each PCH, and compares the
+/// objects. Whatever differs would be in every object that uses the PCH. `.None` if
+/// that didn't work.
+fn test_pchs(a: Args, plans: Vec<Plan>) -> Vec<Option<bool>> needs { Runner, std.sys.Fs } fails { std.sys.IoError } {
+    let reqs: Vec<Req> = []
+    for p in plans {
+        let name = std.path.join(a.headers, "${p.group.key}.empty")
+        std.sys.Fs.write_atomic("$name.cpp", std.bytes.of_str(p.empty).view_of())?
+        reqs.push(clang(p, p.flags, ["-w", "-c", "$name.cpp", "-o", "$name.o"]))
+        reqs.push(clang(p, p.flags, ["-w", "-include-pch", std.path.join(a.dir, "${p.group.key}.pch"), "-c", "$name.cpp", "-o", "$name.pch.o"]))
+    }
+    let results = Runner.run_all(reqs, a.jobs)?
+    let clean: Vec<Option<bool>> = []
+    for i in 0..plans.len() {
+        let name = std.path.join(a.headers, "${plans[i].group.key}.empty")
+        let same: Option<bool> = try {
+            if results[i * 2].ok() && results[i * 2 + 1].ok() { .Some(std.sys.Fs.read("$name.o")? == std.sys.Fs.read("$name.pch.o")?) } else { .None }
+        } catch { std.sys.IoError { .. } => .None }
+        for f in ["$name.cpp", "$name.o", "$name.pch.o"] { remove_quiet(f) }
+        clean.push(same)
+    }
+    clean
+}
+
+pub fn Report.show(r: Report, ms: u64) -> str {
+    let s = if r.stale.is_empty() { "${r.planned} of ${r.compiles} C++ compiles can use a PCH (PCHs: ${r.pchs}, ${r.bytes / 1_000_000} MB, $ms ms)\n" } else { "0 of ${r.compiles} C++ compiles can use a PCH, because the package's record is stale ($ms ms)\n" }
+    for i in 0..std.num.min(r.stale.len(), 6) { s.push("  stale: ${r.stale[i]}\n") }
+    if r.stale.len() > 6 { s.push("  stale: and ${r.stale.len() - 6} more differences\n") }
+    let reasons: Vec<str> = [k.clone() for k in r.why.keys_view()]
+    reasons.sort()
+    for k in reasons { s.push("  not: ${r.why.lookup_str(k) ?? 0}, $k\n") }
+    for g in r.groups { s.push("  $g\n") }
+    s
+}
+
+fn fatal(text: str) -> u8 needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("hemod-plan: $text")
+    1u8
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, Runner.Host } {
+        try {
+            let a = cli.parse<Args>(std.os.args())?
+            let start = std.perf.now_ns()
+            try {
+                let r = plan(a)?
+                std.sys.Stdio.write_out(r.show((std.perf.now_ns() - start) / 1_000_000))?
+                0u8
+            } catch {
+                PlanError.Relative { path } => fatal("$path is not an absolute path"),
+                PlanError.Key { why } => fatal("hemod-key failed: ${why.trim()}"),
+                PlanError.Io { err } => fatal("${err.path}: ${err.kind}"),
+                PlanError.NoRecord => fatal("needs one of --record, --write-record with --deps and --built, and --no-record"),
+                PlanError.Record { why } => fatal("no record: $why"),
+                std.sys.IoError { kind, path } => fatal("$path: $kind"),
+            }
+        } catch {
+            u => cli.report(u),
+        }
+    }
+}

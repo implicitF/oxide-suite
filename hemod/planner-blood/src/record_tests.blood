@@ -1,0 +1,81 @@
+namespace hemod_plan
+
+fn pch(args: str, headers: Vec<str>, sources: Vec<str>) -> Pch { Pch { args: args.clone(), headers: headers.clone(), sources: sources.clone() } }
+
+test "paths of the work directory" {
+    let w = Work { given: "/v/work", real: "/real/v/work" }
+    assert w.hide("-I/v/work/src") == "-IWORK/src" && w.hide("-DX=\"/real/v/work/src\"") == "-DX=\"WORK/src\"" && w.hide("/v/other") == "/v/other"
+    assert w.show("WORK/a b.h") == "/v/work/a b.h" && w.show("/usr/WORK/x.h") == "/usr/WORK/x.h"
+    assert text_of(replace_bytes("/v/work/v/work-/v/wor", "/v/work", "WORK")) == "WORKWORK-/v/wor"
+    provide { std.sim.SimDisk, std.sys.SimFs } {
+        for d in ["/v/work", "/other/work", "/usr"] { std.sys.Fs.make_dir_all(d)? }
+        std.sys.Fs.write("/v/work/a.h", std.bytes.of_str("\"/v/work/x\" \"/real/v/work/y\"\n"))?
+        std.sys.Fs.write("/other/work/a.h", std.bytes.of_str("\"/other/work/x\" \"/other/work/y\"\n"))?
+        std.sys.Fs.write("/usr/a.h", std.bytes.of_str("\"/v/work/x\"\n"))?
+        std.sys.Fs.write("/usr/b.h", std.bytes.of_str("\"WORK/x\"\n"))?
+        let there = Work { given: "/other/work", real: "/other/work" }
+        assert (w.sum("/v/work/a.h") ?? "a") == (there.sum("/other/work/a.h") ?? "b") // configured in two places
+        std.sys.Fs.write("/v/work/b.h", std.bytes.of_str("\"WORK/x\" \"WORK/y\"\n"))?
+        assert (w.sum("/v/work/a.h") ?? "a")[0..64] != (w.sum("/v/work/b.h") ?? "b")[0..64] // the word itself isn't the directory
+        assert (w.sum("/usr/a.h") ?? "a")[0..64] != (w.sum("/usr/b.h") ?? "b")[0..64] // only the package's own files
+        assert w.sum("/usr/none.h") is .None
+    }
+}
+
+test "Clang's own arguments" {
+    let w = Work { given: "/w", real: "/w" }
+    let out = "clang version 1\n \"/c\" \"-cc1\" \"-main-file-name\" \"K.h\" \"-D\" \"A=\\\"b c\\\"\" \"-fcolor-diagnostics\" \"-ferror-limit\" \"19\" \"-I\" \"/w/i\" \"-fmessage-length=80\" \"-o\" \"K.pch\" \"-x\" \"c++-header\" \"/t/K.h\"\n"
+    assert one_line(w.args_of(out) ?? []) == "-cc1 -D A=\"b\\ c\" -I WORK/i -x c++-header"
+    assert w.args_of("clang version 1\nclang++: error: no\n") is .None
+    assert one_line(["a b", "a\\", "b\nc"]) == "a\\ b a\\\\ b\\nc"
+    assert compiler_of(out) is .Some(c) && c.0 == "clang version 1" && c.1 == "/c"
+    assert compiler_of("gcc\n") is .None
+    assert libraries("\tlibLLVM.so.23 => /l/../l/libLLVM.so.23 (0x1)\n\tlibz.so => /l/libz.so (0x2)\n\tlibclang-cpp.so => not found\n") == ["/l/libLLVM.so.23"]
+}
+
+test "lists of files" {
+    assert dependencies("/x/a.pch: b.h /i/c\\ d.h \\\n  ../e\\#.h $$$$f.h b.h\n", "/w/b") == ["/i/c d.h", "/w/b/$$f.h", "/w/b/b.h", "/w/e#.h"]
+    assert dependencies("", "/").is_empty()
+    let ok = ", deps mtime 5 (VALID)\n"
+    let text = "build-dir /w/x\nx_autogen/deps: #deps 2$ok    ../a.cpp\n    /bin/cmake\n\na.o: #deps 2$ok    ../a.cpp\n    /i/1.h\n\nz.o: #deps 2$ok    ../a.cpp\n    /i/2.h\n\nother/a.o: #deps 2$ok    ../a.cpp\n    /i/4.h\nold.o: #deps 1, deps mtime 5 (STALE)\n    ../old.cpp\nbuild-dir /w/y\na.o: #deps 2$ok    ../a.cpp\n    /i/3.h"
+    let found = files_read(text)
+    // Two objects of one source, and one of the same name in another directory.
+    assert (found.lookup_str("/w/x\na.o") ?? []) == ["/w/a.cpp", "/i/1.h"] && (found.lookup_str("/w/x\nother/a.o") ?? []) == ["/w/a.cpp", "/i/4.h"]
+    assert (found.lookup_str("/w/y\na.o") ?? []) == ["/w/a.cpp", "/i/3.h"] // the last entry has no empty line after it
+    assert found.lookup_str("/w/x\nold.o") is .None && found.lookup_str("/w/y\nnone.o") is .None
+}
+
+test "a record comes back as it was" {
+    let sum = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    let a = pch("-cc1 -O2", ["x", "y"], ["WORK/a.cpp"])
+    a.files = ["$sum /usr/a b.h"]
+    a.reads = [sum.clone()]
+    let b = pch("-cc1 -O2 -m32", ["x"], ["WORK/b.cpp"])
+    b.unused = "no good"
+    b.sources.push("WORK/${sum[0..58]} b.cpp") // looks like a checksum and a path
+    let l = Lock { compiler: "c", programs: ["$sum /c"], pchs: [a.clone(), b.clone()], read: ["$sum WORK/z.h"], made: ["$sum WORK/b/ui_z.h"] }
+    let other = Lock { compiler: "c", programs: ["$sum /c"], pchs: [b, a], read: ["$sum WORK/z.h"], made: ["$sum WORK/b/ui_z.h"] }
+    assert l.render() == other.render() // the order of the PCHs doesn't matter
+    assert Lock.parse("package x\n${l.render()}")?.render() == l.render()
+    assert l.pchs[0].reads_of("WORK/a.cpp") == sum && l.pchs[0].reads_of("WORK/b.cpp") == "-"
+    let text = l.render()
+    for n in 1..text.len() { assert (try Lock.parse(text[0..n])) is .Err(_) || n == text.len() - 1 } // cut off anywhere
+}
+
+test "finding the PCHs of a plan in the record" {
+    let a = pch("-O2", ["x"], ["a.cpp"])
+    let b = pch("-O2 -m32", ["x"], ["a.cpp"])
+    let c = pch("-O2 -fPIC", ["x", "y"], ["c.cpp"])
+    let l = Lock { compiler: "", pchs: [a.clone(), b.clone(), c.clone()] }
+    assert l.match_plan([c.clone(), a.clone(), b.clone()], 0).of == [2, 0, 1]
+    assert l.match_plan([c.clone(), a.clone(), b.clone()], 0).reasons.is_empty()
+    // With little memory or few jobs, the plan has fewer of them.
+    assert l.match_plan([b.clone()], 2).reasons.is_empty()
+    assert l.match_plan([b.clone()], 1).reasons == ["no PCH any more for a.cpp", "no PCH any more for c.cpp"]
+    assert l.match_plan([], 0).reasons.len() == 3
+    // One too many, also if the record has the same one once.
+    assert l.match_plan([a.clone(), b.clone(), c.clone(), a.clone()], 0).reasons == ["a PCH that the record doesn't have, for a.cpp"]
+    // The reason comes from the most similar one.
+    assert l.match_plan([a.clone(), b.clone(), pch("-O2 -fPIC", ["y", "x"], ["c.cpp"])], 0).reasons == ["other headers in a PCH (in another order)"]
+    assert l.match_plan([a, b, pch("-O3 -fPIC", ["x", "y"], ["c.cpp", "d.cpp"])], 0).reasons == ["other flags (new: -O3; gone: -O2)", "other sources that use a PCH (new: d.cpp)"]
+}

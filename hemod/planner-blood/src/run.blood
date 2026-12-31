@@ -1,0 +1,82 @@
+namespace hemod_plan
+
+/// One command. The environment is ours, plus `set_env` and without HEMOD_DIR:
+/// hemocc++ would look for the index there, and wait for this planner to end.
+/// CCACHE_NODISABLE is left out too, because it wins over CCACHE_DISABLE.
+pub struct Req {
+    argv: Vec<str>,
+    cwd: str,
+    set_env: Vec<(str, str)> = [],
+    stdin: Vec<u8> = [],
+    limit_ns: u64 = LIMIT_NS,
+}
+
+pub struct Res { exit: std.sys.Exit, out: Vec<u8>, err: Vec<u8> }
+
+pub fn Res.ok(r: Res) -> bool { r.exit is .Code { code } && code == 0 }
+
+/// Running programs. The tests use a fake one.
+pub service Runner default Runner.Host {
+    /// One command, with bytes for its stdin.
+    fn run(req: Req) -> Res fails { std.sys.IoError };
+    /// Many commands without stdin, at most `jobs` at once, results in order.
+    fn run_all(reqs: Vec<Req>, jobs: u64) -> Vec<Res> fails { std.sys.IoError };
+}
+
+pub layer Runner.Host: Runner needs { std.sys.Process, std.sys.Env } {
+    fn run(req: Req) -> Res fails { std.sys.IoError } { run_one(req)? }
+    fn run_all(reqs: Vec<Req>, jobs: u64) -> Vec<Res> fails { std.sys.IoError } { run_many(reqs, jobs)? }
+}
+
+/// The longest a program may run. The build waits for the planner, but not forever.
+const LIMIT_NS: u64 = 60_000_000_000
+
+fn command_of(req: Req) -> std.sys.Command needs { std.sys.Env } {
+    let cmd = std.sys.command(if req.argv.is_empty() { "" } else { req.argv[0] })
+    for i in 1..req.argv.len() { std.sys.arg(mut cmd, req.argv[i].clone()) }
+    std.sys.in_dir(mut cmd, req.cwd.clone())
+    std.sys.timeout(mut cmd, req.limit_ns)
+    // Command.env replaces the whole environment, so start from ours.
+    let env: Vec<str> = []
+    for kv in std.sys.Env.vars() {
+        let replaced = req.set_env.view_of().any { s => s.0 == kv.0 }
+        if !replaced && kv.0 != "HEMOD_DIR" && kv.0 != "CCACHE_NODISABLE" { env.push("${kv.0}=${kv.1}") }
+    }
+    for kv in req.set_env { env.push("${kv.0}=${kv.1}") }
+    cmd.env = .Some(move env)
+    cmd
+}
+
+fn run_one(req: Req) -> Res needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError } {
+    let child = std.sys.spawn_io(command_of(req), std.sys.SpawnOptions.piped())?
+    let out = std.bytes.Bytes.new()
+    let err = std.bytes.Bytes.new()
+    try {
+        std.sys.IoChild.write_all(mut child, req.stdin.view_of())? // also reads, so it can't deadlock
+        std.sys.IoChild.close_stdin(mut child)
+        while std.sys.IoChild.read_stdout_some(mut child, mut out)? > 0 { }
+        while std.sys.IoChild.read_stderr_some(mut child, mut err)? > 0 { }
+    } catch {
+        std.sys.IoError { kind, path } => {
+            std.sys.IoChild.abort(move child)
+            fail std.sys.io(kind, path)
+        },
+    }
+    let exit = std.sys.IoChild.wait(move child)?
+    Res { exit, out: std.bytes.Bytes.into_vec(move out), err: std.bytes.Bytes.into_vec(move err) }
+}
+
+fn run_many(reqs: Vec<Req>, jobs: u64) -> Vec<Res> needs { std.sys.Process, std.sys.Env } fails { std.sys.IoError } {
+    let cmds: Vec<std.sys.Command> = []
+    for r in reqs { cmds.push(command_of(r)) }
+    let all: Vec<Res> = []
+    for o in move std.sys.run_capture_batch(cmds, jobs)? {
+        let std.sys.BytesOutput { status, stdout, stderr, truncated, timed_out: _, elapsed_ms: _, spawn } = move o
+        if spawn is .Some(e) { fail std.sys.io(e.kind, e.path) }
+        if truncated { fail std.sys.io(std.sys.IoKind.Invalid, "a program printed too much") }
+        all.push(Res { exit: status, out: move stdout, err: move stderr })
+    }
+    all
+}
+
+pub fn text_of(b: Vec<u8>) -> str { std.sys.decode_utf8_lossy(b) }

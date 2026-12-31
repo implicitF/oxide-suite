@@ -1,0 +1,44 @@
+namespace hemod_plan
+
+// These run real programs.
+
+fn sh(script: str) -> Req { Req { argv: ["sh", "-c", script.clone()], cwd: "/" } }
+
+test "programs get their input, directory and environment" {
+    provide { Runner.Host, std.sys.Host } {
+        let r = Runner.run(Req { argv: ["sh", "-c", "cat; pwd; echo $$A >&2; exit 3"], cwd: "/usr", set_env: [("A", "x y")], stdin: std.bytes.of_str("in ") })?
+        assert text_of(r.out) == "in /usr\n" && text_of(r.err) == "x y\n"
+        assert !r.ok() && r.exit is .Code { code } && code == 3
+        assert Runner.run(sh("exit 0"))?.ok()
+        assert (try Runner.run(Req { argv: ["/no/such/program"], cwd: "/" })).is_err()
+    }
+}
+
+test "several programs at once" {
+    provide { Runner.Host, std.sys.Host } {
+        let all = Runner.run_all([sh("sleep 0.1; echo 1"), sh("echo 2; exit 1"), sh("kill -9 $$$$")], 3)?
+        assert text_of(all[0].out) == "1\n" && all[0].ok()
+        assert text_of(all[1].out) == "2\n" && !all[1].ok()
+        assert !all[2].ok()
+        assert (try Runner.run_all([sh("exit 0"), Req { argv: ["/no/such/program"], cwd: "/" }], 2)).is_err()
+    }
+}
+
+test "a program that never ends is stopped" {
+    provide { Runner.Host, std.sys.Host } {
+        let start = std.perf.now_ns()
+        let slow = Req { argv: ["sleep", "20"], cwd: "/", limit_ns: 200_000_000 }
+        let one = try Runner.run(slow)
+        if one is .Ok(r) { assert !r.ok() }
+        let many = try Runner.run_all([slow], 1)
+        if many is .Ok(r) { assert !r[0].ok() }
+        assert std.perf.now_ns() - start < 10_000_000_000
+    }
+}
+
+test "a large output is read whole" {
+    provide { Runner.Host, std.sys.Host } {
+        let r = Runner.run(sh("head -c 3000000 /dev/zero; head -c 3000000 /dev/zero >&2"))?
+        assert r.out.len() == 3_000_000 && r.err.len() == 3_000_000
+    }
+}

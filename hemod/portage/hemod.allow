@@ -1,0 +1,11 @@
+# Packages that may use precompiled headers, one exact category/package-version
+# per line. Copy the lines you want to /etc/portage/hemod.allow (HEMOD_ALLOWLIST).
+# hemod.conf also has to be set for the package in package.env.
+#
+# These were built with and without hemod: same files, same calls, and faster.
+# verified/ has the record for each, with everything the result holds for. Copy it to
+# /etc/portage/hemod.verified/CATEGORY/ (HEMOD_VERIFIED). If anything is different on
+# your system, the package builds without precompiled headers, and Portage says so.
+# Then make your own record with tests/compare-package.sh --record.
+kde-frameworks/kwidgetsaddons-6.32.0
+kde-frameworks/solid-6.32.0

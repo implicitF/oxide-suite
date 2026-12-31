@@ -1,0 +1,16 @@
+{"package": "kde-frameworks/kwidgetsaddons-6.32.0", "compiles": 92, "with_pch": 89, "umbrella_headers": 51}
+{"variant": "base", "pch_s": 0.0, "ninja_s": 10.94, "total_s": 10.94, "cpu_s": 283.3, "peak_ram_mb": 3391, "pch_mb": 0, "identical": "93/93"}
+{"variant": "pch-first", "pch_s": 1.8, "ninja_s": 4.64, "total_s": 6.44, "cpu_s": 86.4, "peak_ram_mb": 1473, "pch_mb": 43.8, "identical": "93/93"}
+{"variant": "pch-graph", "pch_s": 0.0, "ninja_s": 5.15, "total_s": 5.15, "cpu_s": 88.3, "peak_ram_mb": 2239, "pch_mb": 43.8, "identical": "93/93"}
+{"variant": "ebuild-base", "total_s": 11.49, "identical": "93/93"}
+{"variant": "ebuild-pch-graph", "total_s": 5.56, "identical": "93/93"}
+{"variant": "ebuild-pch-graph", "total_s": 5.26, "identical": "93/93"}
+{"variant": "ebuild-base", "total_s": 11.4, "identical": "93/93"}
+{"variant": "pch-graph", "pch_s": 0.0, "ninja_s": 5.38, "total_s": 5.38, "cpu_s": 88.6, "peak_ram_mb": 2157, "pch_mb": 43.8, "identical": "93/93"}
+{"variant": "pch-first", "pch_s": 1.75, "ninja_s": 4.67, "total_s": 6.42, "cpu_s": 87.1, "peak_ram_mb": 1765, "pch_mb": 43.8, "identical": "93/93"}
+{"variant": "base", "pch_s": 0.0, "ninja_s": 11.28, "total_s": 11.28, "cpu_s": 285.3, "peak_ram_mb": 3924, "pch_mb": 0, "identical": "93/93"}
+{"variant": "base", "pch_s": 0.0, "ninja_s": 11.05, "total_s": 11.05, "cpu_s": 283.7, "peak_ram_mb": 3109, "pch_mb": 0, "identical": "93/93"}
+{"variant": "pch-first", "pch_s": 1.78, "ninja_s": 4.63, "total_s": 6.41, "cpu_s": 86.6, "peak_ram_mb": 1337, "pch_mb": 43.8, "identical": "93/93"}
+{"variant": "pch-graph", "pch_s": 0.0, "ninja_s": 5.25, "total_s": 5.25, "cpu_s": 86.9, "peak_ram_mb": 2133, "pch_mb": 43.8, "identical": "93/93"}
+{"variant": "ebuild-base", "total_s": 11.3, "identical": "93/93"}
+{"variant": "ebuild-pch-graph", "total_s": 5.66, "identical": "93/93"}

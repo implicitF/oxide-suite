@@ -1,0 +1,25 @@
+package	planner	wall ms	cpu ms with Clang	own cpu ms	own KB
+kde-frameworks/kwidgetsaddons-6.32.0	blood	1688	1823	50	8168
+kde-frameworks/kwidgetsaddons-6.32.0	blood	1685	1822	40	8532
+kde-frameworks/kwidgetsaddons-6.32.0	blood	1713	1860	40	8496
+kde-frameworks/kwidgetsaddons-6.32.0	rust	1686	1904	130	13740
+kde-frameworks/kwidgetsaddons-6.32.0	rust	1756	1971	130	13660
+kde-frameworks/kwidgetsaddons-6.32.0	rust	1755	1963	130	13700
+kde-frameworks/baloo-6.32.0	blood	2776	13294	240	13476
+kde-frameworks/baloo-6.32.0	blood	2768	13386	240	13292
+kde-frameworks/baloo-6.32.0	blood	2736	13053	240	13452
+kde-frameworks/baloo-6.32.0	rust	2715	13280	260	15392
+kde-frameworks/baloo-6.32.0	rust	2641	12689	270	15688
+kde-frameworks/baloo-6.32.0	rust	2708	13147	270	15936
+kde-plasma/plasma-workspace-6.7.6-r1	blood	4007	24672	500	139488
+kde-plasma/plasma-workspace-6.7.6-r1	blood	4037	24381	510	139684
+kde-plasma/plasma-workspace-6.7.6-r1	blood	3987	24319	500	139680
+kde-plasma/plasma-workspace-6.7.6-r1	rust	3958	24543	480	39336
+kde-plasma/plasma-workspace-6.7.6-r1	rust	3910	23990	500	39096
+kde-plasma/plasma-workspace-6.7.6-r1	rust	3935	24701	490	39404
+media-gfx/digikam-9.1.0	blood	7320	26581	2600	419500
+media-gfx/digikam-9.1.0	blood	7153	26721	2590	419848
+media-gfx/digikam-9.1.0	blood	7322	26528	2610	419468
+media-gfx/digikam-9.1.0	rust	6122	26143	1880	205724
+media-gfx/digikam-9.1.0	rust	6345	25576	1860	205508
+media-gfx/digikam-9.1.0	rust	6284	25980	1890	205908

@@ -1,0 +1,388 @@
+namespace hemod_plan
+
+@derive(Copy, Eq, Show)
+pub enum Kind {
+    /// `#include <NAME>`
+    Angled,
+    /// `#include "NAME"`
+    Quoted,
+    /// `#define NAME` or `#undef NAME`
+    Macro,
+    /// The `#define` of an include guard around the whole file.
+    Guard,
+    /// A name in an `#if`, `#ifdef` or similar.
+    Test,
+    /// A pragma that can change the code after it, such as `#pragma pack`.
+    Pragma,
+    /// Something the planner can't follow, such as `#include MACRO`.
+    Odd,
+}
+
+/// One directive that matters to a PCH, in file order.
+pub struct Item {
+    pub kind: Kind,
+    pub name: str,
+    /// Not inside an `#if`, apart from the include guard.
+    pub plain: bool,
+    /// Inside `{ }`, such as `namespace x {` or `extern "C" {`.
+    pub braced: bool,
+}
+
+/// First byte at or after `i` that can start something of interest, else `b.len()`.
+fn next_special(b: [u8], i: u64) -> u64 {
+    let hash = std.simd.u8x32.splat('#')
+    let slash = std.simd.u8x32.splat('/')
+    let double = std.simd.u8x32.splat('"')
+    let single = std.simd.u8x32.splat('\'')
+    let open = std.simd.u8x32.splat('{')
+    let close = std.simd.u8x32.splat('}')
+    let percent = std.simd.u8x32.splat('%')
+    let at = i
+    while at + 32 <= b.len() {
+        let v = std.simd.u8x32.load_slice(b, at)
+        let m = (v == hash).bitmask() | (v == slash).bitmask() | (v == double).bitmask()
+            | (v == single).bitmask() | (v == open).bitmask() | (v == close).bitmask() | (v == percent).bitmask()
+        if m != 0 { return at + m.trailing_zeros().to_u64() }
+        at += 32
+    }
+    while at < b.len() {
+        match b[at] {
+            '#' | '/' | '"' | '\'' | '{' | '}' | '%' => return at,
+            _ => { at += 1 },
+        }
+    }
+    b.len()
+}
+
+fn is_blank(c: u8) -> bool { c == ' ' || c == '\t' || c == '\r' || c == 11u8 || c == 12u8 }
+
+pub fn is_word(c: u8) -> bool {
+    (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c >= 128
+}
+
+/// Length of a backslash and line break at `i`, or 0.
+fn splice_len(b: [u8], i: u64) -> u64 {
+    if i + 1 < b.len() && b[i] == '\\' {
+        if b[i + 1] == '\n' { return 2 }
+        if i + 2 < b.len() && b[i + 1] == '\r' && b[i + 2] == '\n' { return 3 }
+    }
+    0
+}
+
+/// Does a backslash join the line that ends at `nl` to the next one?
+fn joined(b: [u8], nl: u64) -> bool {
+    let q = nl
+    if q > 0 && b[q - 1] == '\r' { q -= 1 }
+    q > 0 && b[q - 1] == '\\'
+}
+
+/// The line break that ends the line at `i`, after joining lines, or the end.
+fn line_end(b: [u8], i: u64) -> u64 {
+    let at = i
+    while true {
+        let nl = std.bytes.find_byte(b, at, b.len(), '\n')
+        if nl == b.len() || !joined(b, nl) { return nl }
+        at = nl + 1
+    }
+    b.len()
+}
+
+/// Just past the block comment that starts at `i`.
+fn comment_end(b: [u8], i: u64) -> u64 {
+    let e = std.bytes.find(b, i + 2, b.len(), b"*/")
+    if e == b.len() { e } else { e + 2 }
+}
+
+/// Just past the string or character that starts at `i`. A bare line break ends it.
+fn skip_quoted(b: [u8], i: u64) -> u64 {
+    let at = i + 1
+    while at < b.len() {
+        let c = b[at]
+        if c == b[i] { return at + 1 }
+        if c == '\n' { return at }
+        let s = splice_len(b, at)
+        at += if s > 0 { s } else if c == '\\' { 2 } else { 1 }
+    }
+    b.len()
+}
+
+/// Just past the raw string whose quote is at `i`.
+fn skip_raw(b: [u8], i: u64) -> u64 {
+    let open = std.bytes.find_byte(b, i + 1, b.len(), '(')
+    if open == b.len() { return b.len() }
+    let close = std.bytes.Bytes.new()
+    close.push_byte(')')
+    close.push_bytes(b[i + 1..open])
+    close.push_byte('"')
+    let e = std.bytes.find(b, open + 1, b.len(), close.view_of())
+    if e == b.len() { e } else { e + close.len() }
+}
+
+/// Start of the word that ends at `i`.
+fn word_start(b: [u8], i: u64) -> u64 {
+    let p = i
+    while p > 0 && is_word(b[p - 1]) { p -= 1 }
+    p
+}
+
+/// Skips blanks, joined lines and block comments.
+fn skip_gap(b: [u8], i: u64) -> u64 {
+    let at = i
+    while at < b.len() {
+        let s = splice_len(b, at)
+        if s > 0 {
+            at += s
+        } else if is_blank(b[at]) {
+            at += 1
+        } else if b[at] == '/' && at + 1 < b.len() && b[at + 1] == '*' {
+            at = comment_end(b, at)
+        } else {
+            break
+        }
+    }
+    at
+}
+
+/// End of a directive that starts at `i`: the line break, or the end.
+fn directive_end(b: [u8], i: u64) -> u64 {
+    let at = i
+    while at < b.len() {
+        let c = b[at]
+        let next = if at + 1 < b.len() { b[at + 1] } else { 0u8 }
+        let s = splice_len(b, at)
+        if s > 0 {
+            at += s
+        } else if c == '\n' {
+            return at
+        } else if c == '/' && next == '/' {
+            return line_end(b, at)
+        } else if c == '/' && next == '*' {
+            at = comment_end(b, at)
+        } else if c == '"' || c == '\'' {
+            at = skip_quoted(b, at)
+        } else {
+            at += 1
+        }
+    }
+    b.len()
+}
+
+/// End of the word at `i`.
+fn word_end(b: [u8], i: u64) -> u64 {
+    let at = i
+    while at < b.len() && is_word(b[at]) { at += 1 }
+    at
+}
+
+/// Reads one `#include` argument.
+priv fn include_item(src: str, at: u64, plain: bool, braced: bool) -> Item {
+    let b: [u8] = src
+    let c = if at < b.len() { b[at] } else { 0u8 }
+    if c == '<' || c == '"' {
+        let nl = std.bytes.find_byte(b, at, b.len(), '\n')
+        let end = std.bytes.find_byte(b, at + 1, nl, if c == '<' { '>' } else { '"' })
+        // Names with these would need escapes in the planner's own files.
+        let odd = std.bytes.find_byte(b, at + 1, end, '\\') < end || std.bytes.find_byte(b, at + 1, end, '"') < end
+        if end < nl && !odd {
+            let kind = if c == '<' { Kind.Angled } else { Kind.Quoted }
+            return Item { kind, name: src[at + 1..end].clone(), plain, braced }
+        }
+    }
+    Item { kind: .Odd, name: "", plain, braced }
+}
+
+/// Pragmas that only affect messages, or only the statement after them.
+fn is_harmless(pragma: str) -> bool {
+    for p in ["once", "GCC diagnostic", "clang diagnostic", "GCC system_header", "clang system_header", "GCC warning", "GCC error",
+        "message", "mark", "region", "endregion", "omp", "GCC unroll", "GCC ivdep", "clang loop", "unroll", "nounroll"] {
+        if pragma.starts_with(p) { return true }
+    }
+    false
+}
+
+/// Does `_Pragma(` stand just before the quote at `i`?
+fn is_pragma_operator(b: [u8], i: u64) -> bool {
+    let p = i
+    while p > 0 && (is_blank(b[p - 1]) || b[p - 1] == '\n' || b[p - 1] == '(' || is_word(b[p - 1])) { p -= 1 }
+    std.bytes.find(b, p, i, b"_Pragma") < i
+}
+
+/// Does Clang split this file into lines in a way that the scanner doesn't? It
+/// ends a line at a lone CR, skips NUL bytes, and joins lines when blanks follow
+/// the backslash.
+fn has_odd_lines(b: [u8]) -> bool {
+    if std.bytes.find_byte(b, 0, b.len(), 0u8) < b.len() { return true }
+    let at: u64 = 0
+    while true {
+        at = std.bytes.find_byte(b, at, b.len(), '\r')
+        if at == b.len() { break }
+        at += 1
+        if at == b.len() || b[at] != '\n' { return true }
+    }
+    at = 0
+    while true {
+        at = std.bytes.find_byte(b, at, b.len(), '\\')
+        if at == b.len() { break }
+        let first = at + 1
+        at = first
+        while at < b.len() && (b[at] == ' ' || b[at] == '\t' || b[at] == 11u8 || b[at] == 12u8) { at += 1 }
+        if at > first && at < b.len() && (b[at] == '\n' || b[at] == '\r') { return true }
+    }
+    false
+}
+
+/// Every directive in a file that matters to a PCH.
+pub fn scan(src: str) -> Vec<Item> {
+    let b: [u8] = src
+    let items: Vec<Item> = []
+    let depths: Vec<i64> = [] // of `#if`, for each item
+    let depth: i64 = 0
+    let braces: i64 = 0
+    let fresh = true // nothing but blanks and comments on this line so far
+    let count: u64 = 0 // directives so far
+    let guard = "" // from an `#ifndef NAME` that comes first
+    let guard_item: u64 = std.u64.MAX
+    let guard_open = false
+    let guarded = false // the guard's `#endif` was the last thing in the file
+    let i: u64 = if b.len() >= 3 && b[0] == 0xEFu8 && b[1] == 0xBBu8 && b[2] == 0xBFu8 { 3 } else { 0 } // a byte order mark
+    let past = i // everything before this was looked at
+    // Trigraphs for # and \. Old, and off in most modes, but they could hide a directive.
+    if std.bytes.find(b, 0, b.len(), b"??=") < b.len() || std.bytes.find(b, 0, b.len(), b"??/") < b.len() || has_odd_lines(b) {
+        items.push(Item { kind: .Odd, name: "", plain: true, braced: false })
+        depths.push(0)
+    }
+    while true {
+        i = next_special(b, i)
+        // Anything else since the last stop: does it start a new line, or have text?
+        while past < i {
+            let c = b[past]
+            if c == '\n' {
+                if !joined(b, past) { fresh = true }
+            } else if !is_blank(c) && !(c == '\\' && splice_len(b, past) > 0) {
+                fresh = false
+                guarded = false
+            }
+            past += 1
+        }
+        if i >= b.len() { break }
+        let c = b[i]
+        let next = if i + 1 < b.len() { b[i + 1] } else { 0u8 }
+        if c == '/' && next == '/' {
+            i = line_end(b, i)
+            past = i
+            continue
+        }
+        if c == '/' && next == '*' {
+            i = comment_end(b, i)
+            past = i
+            continue
+        }
+        if c == '%' {
+            if next == ':' && fresh { // another way to write #
+                items.push(Item { kind: .Odd, name: "", plain: true, braced: false })
+                depths.push(0)
+            }
+            fresh = false
+            guarded = false
+            i += 1
+            past = i
+            continue
+        }
+        if c == '#' && fresh {
+            let n0 = skip_gap(b, i + 1)
+            let n1 = word_end(b, n0)
+            let word: view str = src[n0..n1]
+            let a0 = skip_gap(b, n1)
+            let arg: view str = src[a0..word_end(b, a0)]
+            let plain = depth == 0
+            count += 1
+            guarded = false
+            let end = directive_end(b, a0)
+            if word.starts_with("if") || word.starts_with("elif") {
+                let at = a0
+                while at < end {
+                    let stop = word_end(b, at)
+                    if stop > at && !(b[at] >= '0' && b[at] <= '9') {
+                        items.push(Item { kind: .Test, name: src[at..stop].clone(), plain, braced: braces > 0 })
+                        depths.push(depth)
+                    }
+                    at = std.num.max(stop, at + 1)
+                }
+            }
+            if word == "pragma" && !is_harmless(src[a0..end]) {
+                items.push(Item { kind: .Pragma, name: "", plain, braced: braces > 0 })
+                depths.push(depth)
+            }
+            if word == "if" || word == "ifdef" || word == "ifndef" {
+                depth += 1
+                if count == 1 && word == "ifndef" {
+                    guard = arg.to_owned()
+                    guard_open = true
+                }
+            } else if word == "endif" {
+                depth -= 1
+                if depth == 0 && guard_open {
+                    guard_open = false
+                    guarded = guard_item != std.u64.MAX
+                }
+            } else if word == "else" || word.starts_with("elif") {
+                if depth == 1 && guard_open {
+                    guard_open = false // `#ifndef A ... #else` isn't a guard
+                }
+            } else if word == "define" || word == "undef" {
+                if count == 2 && guard_open && word == "define" && arg == guard { guard_item = items.len() }
+                items.push(Item { kind: .Macro, name: arg.to_owned(), plain, braced: braces > 0 })
+                depths.push(depth)
+            } else if word == "include" {
+                items.push(include_item(src, a0, plain, braces > 0))
+                depths.push(depth)
+            } else if word == "include_next" || word == "import" {
+                items.push(Item { kind: .Odd, name: "", plain, braced: braces > 0 })
+                depths.push(depth)
+            }
+            i = end
+            past = i
+            continue
+        }
+        fresh = false
+        guarded = false
+        if c == '"' {
+            let w = word_start(b, i)
+            if is_pragma_operator(b, i) {
+                items.push(Item { kind: .Pragma, name: "", plain: depth == 0, braced: braces > 0 })
+                depths.push(depth)
+            }
+            i = if i > w && b[i - 1] == 'R' && i - w <= 3 { skip_raw(b, i) } else { skip_quoted(b, i) }
+        } else if c == '\'' {
+            let w = word_start(b, i)
+            // In 1'000 the quote is part of the number.
+            i = if w < i && b[w] >= '0' && b[w] <= '9' { i + 1 } else { skip_quoted(b, i) }
+        } else {
+            if c == '{' { braces += 1 }
+            if c == '}' { braces -= 1 }
+            i += 1
+        }
+        past = i
+    }
+    if guarded {
+        for n in 0..items.len() { items[n].plain = depths[n] <= 1 }
+        items[guard_item].kind = .Guard
+    }
+    items
+}
+
+/// The words of `src` that are in `wanted`, added to `found`. Comments and
+/// strings count too, which can only leave out more than needed.
+pub fn words_in(src: str, wanted: Set<str>, mut found: Set<str>) {
+    let b: [u8] = src
+    let i: u64 = 0
+    while i < b.len() {
+        if is_word(b[i]) {
+            let end = word_end(b, i)
+            if wanted.contains(src[i..end]) { let _ = found.insert_str_view(src[i..end]) }
+            i = end
+        } else {
+            i += 1
+        }
+    }
+}

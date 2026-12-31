@@ -1,0 +1,528 @@
+namespace hemod_plan
+
+/// What a fake program does when its command line contains `has`.
+struct Rule {
+    has: str,
+    code: u8 = 0,
+    out: str = "",
+    err: str = "",
+    /// Bytes to write to the file named by the last argument, as Clang does.
+    writes: u64 = 0,
+    /// What to write to the file after `-MF`.
+    lists: str = "",
+}
+
+service Log { fn calls() -> Vec<str>; }
+
+layer Runner.Fake(move rules: Vec<Rule>): Runner, Log needs { std.sys.Fs } {
+    let log: std.sync.Shared<std.sync.Mutex<Vec<str>>> = std.sync.Shared.new_mutex<Vec<str>>(Vec.new())
+
+    fn run(req: Req) -> Res fails { std.sys.IoError } { answer_one(rules, log, req)? }
+    fn run_all(reqs: Vec<Req>, jobs: u64) -> Vec<Res> fails { std.sys.IoError } {
+        let all: Vec<Res> = []
+        for r in reqs { all.push(answer_one(rules, log, r)?) }
+        all
+    }
+    fn calls() -> Vec<str> { std.sync.Shared.with_mutex(log) { v => v.clone() } }
+}
+
+fn answer_one(rules: Vec<Rule>, log: std.sync.Shared<std.sync.Mutex<Vec<str>>>, req: Req) -> Res needs { std.sys.Fs } fails { std.sys.IoError } {
+    let line = std.text.join(req.argv, " ")
+    std.sync.Shared.with_mutex(log) { mut v => v.push("${req.cwd}: $line") }
+    for r in rules {
+        if !line.contains(r.has) { continue }
+        let code = r.code
+        if r.writes > 0 {
+            // A full or broken disk makes Clang fail, and may leave part of the file.
+            try { std.sys.Fs.write(req.argv[req.argv.len() - 1], Vec.filled<u8>(r.writes, 7u8))? } catch {
+                std.sys.IoError { .. } => { code = 1u8 },
+            }
+        }
+        for i in 1..req.argv.len() {
+            if req.argv[i - 1] != "-MF" { continue }
+            try { std.sys.Fs.write(req.argv[i], std.bytes.of_str(r.lists))? } catch { std.sys.IoError { .. } => { code = 1u8 } }
+        }
+        return Res { exit: .Code { code }, out: std.bytes.of_str(r.out), err: std.bytes.of_str(r.err) }
+    }
+    fail std.sys.io(std.sys.IoKind.NotFound, req.argv[0])
+}
+
+const PCH_SIZE: u64 = 3000
+
+fn command(name: str) -> str { "{\"directory\": \"/w/b\", \"command\": \"/bin/hemocc++ -O2 -I/w/src -o $name.o -c /w/src/$name.cpp\", \"output\": \"$name.o\"}" }
+
+const CC1: str = "clang version 23.1.6\nTarget: x86_64-pc-linux-gnu\n \"/llvm/clang-23\" \"-cc1\" \"-O2\" \"-source-date-epoch\" \"5\" \"-I\" \"/w/src\" \"-o\" \"/dev/null\" \"-x\" \"c++\" \"/dev/null\"\n"
+/// The record of that plan, with checksums from another program.
+const RECORD: str = "lock       2\ncompiler   clang version 23.1.6\nprogram    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa /llvm/clang-23\nprogram    bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb /llvm/lib/libclang-cpp.so.23.1\npch        6 sources, 2 headers, 4 files\nargs       -cc1 -O2 -I WORK/src -x c++\nheader     QList\nheader     QString\nsource     1111111111111111111111111111111111111111111111111111111111111111 WORK/src/a.cpp\nsource     2222222222222222222222222222222222222222222222222222222222222222 WORK/src/b.cpp\nsource     3333333333333333333333333333333333333333333333333333333333333333 WORK/src/c.cpp\nsource     4444444444444444444444444444444444444444444444444444444444444444 WORK/src/d.cpp\nsource     5555555555555555555555555555555555555555555555555555555555555555 WORK/src/e.cpp\nsource     6666666666666666666666666666666666666666666666666666666666666666 WORK/src/f.cpp\nfile       e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /etc/forced.h\nfile       2f3884745b2f399d2a9824808c733f0cde408b6c8fa8d2090d67c44f1e132b73 /i/QList\nfile       2f3884745b2f399d2a9824808c733f0cde408b6c8fa8d2090d67c44f1e132b73 /i/QString\nfile       d1a9c85e96e72e5a8fbb10342f7cb9b0314667412b8231b0f0139467da5d0618 /i/q.h\nread       e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /i/more.h\nread       b88e48bf4435f92091b384b3137e6ba0489c3521a639ede3c8f621e26787795b WORK/b/config-x.h\nread       bccb4caecb63dc7ab666d6166a8cc0dd0e6a8fcd7aa9fd06381226aa13174578 WORK/src/a.cpp\nread       bccb4caecb63dc7ab666d6166a8cc0dd0e6a8fcd7aa9fd06381226aa13174578 WORK/src/b.cpp\nread       bccb4caecb63dc7ab666d6166a8cc0dd0e6a8fcd7aa9fd06381226aa13174578 WORK/src/c.cpp\nread       bccb4caecb63dc7ab666d6166a8cc0dd0e6a8fcd7aa9fd06381226aa13174578 WORK/src/d.cpp\nread       bccb4caecb63dc7ab666d6166a8cc0dd0e6a8fcd7aa9fd06381226aa13174578 WORK/src/e.cpp\nread       bccb4caecb63dc7ab666d6166a8cc0dd0e6a8fcd7aa9fd06381226aa13174578 WORK/src/f.cpp\nmade       eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee WORK/b/not-there.h\nmade       dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd WORK/b/x_autogen/ui_x.h\nend        27\n"
+const LIST: str = "/shm/hemod-1/K1.pch: /t/headers/K1.h /i/QList /i/q.h \\\n  /i/QString /etc/forced.h\n"
+
+/// What `hemod-key --reads` says about these sources: two files that are there before the
+/// build, two that it makes, and one from outside.
+fn reads_text() -> str {
+    let s = ""
+    for n in ["a", "b", "c", "d", "e", "f"] {
+        s.push("${sum_of(n.byte(0) - 'a' + '1')}\n- /i/more.h\n${sum_of('d')} WORK/b/x_autogen/ui_x.h\n${sum_of('e')} WORK/b/not-there.h\n")
+        s.push("b88e48bf4435f92091b384b3137e6ba0489c3521a639ede3c8f621e26787795b WORK/b/config-x.h\nbccb4caecb63dc7ab666d6166a8cc0dd0e6a8fcd7aa9fd06381226aa13174578 WORK/src/$n.cpp\n")
+    }
+    s
+}
+
+fn sum_of(c: u8) -> str {
+    let s = ""
+    for _ in 0..64 { s.push_byte(c) }
+    s
+}
+
+/// Six sources with one key, and one that has its own.
+fn rules() -> Vec<Rule> {
+    let names: [str; 7] = ["a", "b", "c", "d", "e", "f", "alone"]
+    let db: Vec<str> = [command(n) for n in names]
+    let keys: Vec<str> = ["${if n == "alone" { "K2" } else { "K1" }}\t/w/src/$n.cpp" for n in names]
+    [
+        Rule { has: "ninja -t compdb", out: "[${std.text.join(db, ",")}]" },
+        Rule { has: "ninja -t targets all", out: "a.o: CXX\n" },
+        Rule { has: "/bin/hemod-key --batch", out: "${std.text.join(keys, "\n")}\n" },
+        Rule { has: "/bin/hemod-key --flags", out: "-O2\0-I/w/src\0" },
+        Rule { has: "/bin/hemod-key --reads /w /w /built", out: reads_text() },
+        Rule { has: "-###", err: CC1 },
+        Rule { has: "ldd /llvm/clang-23", out: "\tlibclang-cpp.so.23.1 => /llvm/bin/../lib/libclang-cpp.so.23.1 (0x1)\n\tlibc.so.6 => /lib/libc.so.6 (0x2)\n" },
+        Rule { has: "sha256sum -- /llvm/clang-23 /llvm/lib/libclang-cpp.so.23.1", out: "${sum_of('a')}  /llvm/clang-23\n${sum_of('b')}  /llvm/lib/libclang-cpp.so.23.1\n" },
+        Rule { has: "-fshow-skipped-includes", err: ". /i/QList\n.. /i/q.h\n. /i/QString\n.. /i/q.h\n" },
+        Rule { has: "-E -P", out: "\n" },
+        Rule { has: "touch -d @1 -- /t/headers/K1.h" },
+        Rule { has: "-fno-pch-timestamp", writes: PCH_SIZE, lists: LIST },
+        Rule { has: "-include-pch /shm/hemod-1/K1.pch -c /t/headers/K1.empty.cpp", writes: 90 },
+        Rule { has: "-c /t/headers/K1.empty.cpp", writes: 90 },
+    ]
+}
+
+fn args() -> Args { Args { dir: "/shm/hemod-1", headers: "/t/headers", work: "/w", build_dir: ["/w/b"], jobs: 4, pchs: 0, record: "", write_record: "", no_record: true, deps: "", built: "" } }
+fn writing() -> Args {
+    let a = args()
+    a.no_record = false
+    a.write_record = "/t/record"
+    a.deps = "/t/deps"
+    a.built = "/built"
+    a
+}
+fn checking() -> Args {
+    let a = args()
+    a.no_record = false
+    a.record = "/t/record"
+    a
+}
+
+fn put(path: str, text: str) needs { std.sys.Fs } fails { std.sys.IoError } { std.sys.Fs.write(path, std.bytes.of_str(text))? }
+
+/// The files the planner expects. 64 GB of memory.
+fn world() needs { std.sys.Fs } fails { std.sys.IoError } {
+    for d in ["/shm/hemod-1", "/t/headers", "/w/b", "/w/src", "/i", "/proc", "/etc"] { std.sys.Fs.make_dir_all(d)? }
+    put("/proc/meminfo", "MemTotal:       64000000 kB\nMemFree: 1 kB\n")?
+    put("/i/QList", "#include \"q.h\"\n")?
+    put("/i/QString", "#include \"q.h\"\n")?
+    put("/i/q.h", "#ifdef MARK\n#endif\n")?
+    for n in ["a", "b", "c", "d", "e", "f", "alone"] { put("/w/src/$n.cpp", "#include <QList>\n#include <QString>\n")? }
+    put("/w/src/clash.h", "#define MARK\n")?
+    put("/etc/forced.h", "")?
+    put("/i/more.h", "")?
+    put("/etc/cmake", "")?
+    put("/w/b/config-x.h", "char dir[] = \"/w/src\";\n")?
+    // CMake's own step reads all sources, too, and "a.cpp" is also compiled for a target without a PCH.
+    let deps = "build-dir /w/b\nx_autogen/timestamp: #deps 9, deps mtime 1 (VALID)\n    /w/src/a.cpp\n    /w/src/b.cpp\n    /etc/cmake\n\nother/a.o: #deps 2, deps mtime 1 (VALID)\n    /w/src/a.cpp\n    /etc/cmake\n\n"
+    for n in ["a", "b", "c", "d", "e", "f", "alone"] { deps.push("$n.o: #deps 9, deps mtime 1 (VALID)\n    /w/src/$n.cpp\n    /i/QList\n    /i/more.h\n    config-x.h\n    x_autogen/ui_x.h\n    /w/b/not-there.h\n\n") }
+    put("/t/deps", deps)?
+}
+
+/// The files in the PCH directory, with their sizes.
+fn listed() -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let all: Vec<str> = []
+    for f in std.sys.Fs.list("/shm/hemod-1")? { all.push("${f.name}:${std.sys.Fs.stat("/shm/hemod-1/${f.name}")?.len}") }
+    std.text.join(all, " ")
+}
+
+test "a whole plan" {
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+        world()?
+        put("/w/src/f.cpp", "#include \"clash.h\"\n#include <QList>\n")?
+        let r = plan(args())?
+        assert r.compiles == 7 && r.planned == 5 && r.pchs == 1 && r.bytes == PCH_SIZE
+        assert why_text(r.why) == "1 a project header sets a macro that the PCH's headers use, 1 too few similar compiles"
+        assert std.sys.Fs.read_text("/shm/hemod-1/index")? == "hemod-index-2\nwork\t/w\t/w\nK1\t/w/src/a.cpp\t-\nK1\t/w/src/b.cpp\t-\nK1\t/w/src/c.cpp\t-\nK1\t/w/src/d.cpp\t-\nK1\t/w/src/e.cpp\t-\n"
+        assert listed()? == "K1.pch:$PCH_SIZE index:115"
+        // The umbrella header has to outlive the PCH directory. The probes are gone.
+        assert std.sys.Fs.read_text("/t/headers/K1.h")? == "#include <QList>\n#include <QString>\n"
+        assert std.sys.Fs.list("/t/headers")?.len() == 1
+        let calls = Log.calls()
+        assert calls[0] == "/w/b: ninja -t compdb"
+        assert calls[calls.len() - 3] == "/w/b: /bin/hemocc++ -O2 -I/w/src -Xclang -fno-pch-timestamp -c -x c++-header /t/headers/K1.h -o /shm/hemod-1/K1.pch"
+        assert calls.view_of().any { c => c.starts_with("/w/b: /bin/hemocc++ -O2 -w -E -P") } // without the project's directory
+    }
+}
+
+test "a source that two targets compile with the same flags counts twice" {
+    let twice = with_rule("--batch", Rule { has: "/bin/hemod-key --batch", out: "K1\t/w/src/a.cpp\nK1\t/w/src/b.cpp\nK1\t/w/src/c.cpp\nK1\t/w/src/d.cpp\nK1\t/w/src/d.cpp\nK2\t/w/src/f.cpp\nK2\t/w/src/alone.cpp\n" })
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(twice) } {
+        world()?
+        let r = plan(args())?
+        assert r.compiles == 7 && r.planned == 5
+        assert std.sys.Fs.read_text("/shm/hemod-1/index")? == "hemod-index-2\nwork\t/w\t/w\nK1\t/w/src/a.cpp\t-\nK1\t/w/src/b.cpp\t-\nK1\t/w/src/c.cpp\t-\nK1\t/w/src/d.cpp\t-\n"
+    }
+}
+
+/// The rules with one of them replaced.
+fn with_rule(has: str, new: Rule) -> Vec<Rule> {
+    let all: Vec<Rule> = [new.clone()]
+    for r in rules() { if r.has != has { all.push(r.clone()) } }
+    all
+}
+
+/// Runs a plan, and shows its result and files.
+fn outcome() -> str needs { Runner, std.sys.Fs } fails { std.sys.IoError } {
+    let planned = try { "${plan(args())?.planned}" } catch { PlanError.Io { .. } => "io", PlanError.Key { .. } => "key", PlanError.Relative { path } => "relative $path", PlanError.NoRecord => "no record", PlanError.Record { why } => why }
+    "$planned ${listed()?}"
+}
+
+test "every program can fail" {
+    let cases: Vec<(str, Rule, str)> = [
+        ("", Rule { has: "nothing" }, "6 K1.pch:3000 index:133"),
+        ("ninja -t compdb", Rule { has: "compdb", code: 1 }, "0 "),
+        ("ninja -t compdb", Rule { has: "compdb", out: "not json" }, "0 "),
+        ("ninja -t compdb", Rule { has: "compdb", out: "[]" }, "0 "),
+        ("ninja -t targets all", Rule { has: "targets", code: 1 }, "0 "),
+        ("/bin/hemod-key --batch", Rule { has: "--batch", code: 1 }, "key "),
+        ("/bin/hemod-key --batch", Rule { has: "--batch", out: "K1\t/w/src/a.cpp\n" }, "key "),
+        ("/bin/hemod-key --batch", Rule { has: "no such program" }, "io "),
+        ("/bin/hemod-key --flags", Rule { has: "--flags", code: 2 }, "key "),
+        ("/bin/hemod-key --flags", Rule { has: "--flags", out: "-O2\0-ggdb3\0" }, "0 "), // debug info
+        ("/bin/hemod-key --flags", Rule { has: "--flags", out: "-O2\0-g0\0" }, "6 K1.pch:3000 index:133"),
+        ("-fshow-skipped-includes", Rule { has: "-H", code: 1, err: "x: error: no\n" }, "0 "),
+        ("-E -P", Rule { has: "-E -P", code: 1 }, "0 "),
+        ("-E -P", Rule { has: "-E -P", out: "int x;\nhemod_assertions\n" }, "0 "),
+        ("nothing", Rule { has: "K1.rare.h", code: 1, err: "x: error: no\n" }, "6 K1.pch:3000 index:133"),
+        ("touch -d @1 -- /t/headers/K1.h", Rule { has: "touch", code: 1 }, "io "),
+        ("-fno-pch-timestamp", Rule { has: "-fno-pch-timestamp", code: 1, writes: 10 }, "0 "), // half a PCH is removed
+        ("-fno-pch-timestamp", Rule { has: "-fno-pch-timestamp" }, "0 "), // says it worked, but wrote nothing
+        ("-include-pch /shm/hemod-1/K1.pch -c /t/headers/K1.empty.cpp", Rule { has: "-include-pch", writes: 91 }, "0 "), // the PCH adds code
+        ("-include-pch /shm/hemod-1/K1.pch -c /t/headers/K1.empty.cpp", Rule { has: "-include-pch", code: 1, writes: 90 }, "0 "),
+        ("-c /t/headers/K1.empty.cpp", Rule { has: "-O2 -I/w/src -w -c", code: 1 }, "0 "),
+        ("ninja -t targets all", Rule { has: "targets", out: "../src/a.cpp: X\n" }, "5 K1.pch:3000 index:115"), // the build makes a.cpp
+        ("-E -P", Rule { has: "-E -P", out: "hemod_missing \"QList\"\n" }, "0 "), // every source needs it
+    ]
+    for c in cases {
+        provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(with_rule(c.0, c.1)) } {
+            world()?
+            assert outcome()? == c.2
+        }
+    }
+}
+
+test "one file can change the plan" {
+    let few = "1 too few similar compiles"
+    let cases: Vec<(str, str, str)> = [
+        ("/w/src/f.cpp", "#include <QList>\n#ifdef MAX\n#endif\n", "6 $few"), // no one sets it
+        ("/w/src/f.cpp", "#ifdef A\n#include \"clash.h\"\n#endif\n#include <QList>\n", "5 1 a project header sets a macro that the PCH's headers use, $few"),
+        ("/w/src/f.cpp", "#include <QString>\n#ifndef LIST_MAX\n#endif\n", "5 1 tests a macro that only the PCH's headers set, $few"),
+        ("/w/src/f.cpp", "#include <QList>\n#ifndef LIST_MAX\n#endif\n", "6 $few"), // it includes the header that sets it
+        ("/w/src/f.cpp", "#include <QList>\n#ifndef SHARED\n#endif\n", "6 $few"),
+        ("/w/src/f.cpp", "#include <other>\n", "5 1 shares no header with the PCH, $few"),
+        ("/i/q.h", "#define SHARED\nchar t[] = __TIME__;\n", "0 $few, 6 a project header sets a macro that the PCH's headers use"),
+    ]
+    for c in cases {
+        provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+            world()?
+            put("/i/QList", "#include \"q.h\"\n#define LIST_MAX 3\n")?
+            put("/i/q.h", "#define SHARED\n#ifdef MARK\n#endif\n")?
+            put(c.0, c.1)?
+            let r = plan(args())?
+            assert "${r.planned} ${why_text(r.why)}" == c.2
+        }
+    }
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+        world()?
+        std.sys.Fs.remove("/i/q.h")? // a header that can't be read could contain anything
+        assert plan(args())?.planned == 0
+    }
+}
+
+test "relative paths are refused" {
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+        world()?
+        let a = args()
+        a.build_dir = ["/w/b", "b"]
+        assert (try plan(a)) is .Err(PlanError.Relative { path }) && path == "b"
+        assert Log.calls().is_empty()
+    }
+}
+
+test "memory is limited, and other builds count" {
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+        world()?
+        put("/proc/meminfo", "MemTotal: 200000 kB\n")? // a quarter of this isn't enough for one PCH
+        assert plan(args())?.planned == 0 && listed()? == ""
+        assert allowance("/shm/hemod-1") == 51_200_000
+        std.sys.Fs.make_dir_all("/shm/hemod-2")?
+        std.sys.Fs.make_dir_all("/shm/other")?
+        for f in ["/shm/hemod-1/x", "/shm/hemod-2/x", "/shm/other/x"] { std.sys.Fs.write(f, Vec.filled<u8>(1000, 0u8))? }
+        assert allowance("/shm/hemod-1") == 51_199_000
+        put("/proc/meminfo", "nonsense\n")?
+        assert allowance("/shm/hemod-1") == 0
+    }
+    assert most_groups(16_000_000_000, 4) == 4 && most_groups(130_000_000, 32) == 2 && most_groups(16_000_000_000, 500) == 32
+}
+
+test "a PCH that is larger than expected" {
+    // Room for one typical PCH, but this one takes more than all of it.
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(with_rule("-fno-pch-timestamp", Rule { has: "-fno-pch-timestamp", writes: 66_000_000 })) } {
+        world()?
+        put("/proc/meminfo", "MemTotal: 257000 kB\n")?
+        assert allowance("/shm/hemod-1") < 66_000_000
+        assert outcome()? == "0 "
+    }
+}
+
+/// Runs a plan with a fault. Whatever happens, an index must be complete and
+/// must only name PCHs that are complete too.
+fn survives(a: Args, f: std.sim.SimFsFaults) -> bool needs { Runner, std.sys.Fs, std.sim.Disk } fails { std.sys.IoError } {
+    world()?
+    if !a.record.is_empty() { put(a.record, RECORD)? }
+    std.sim.Disk.faults(f)
+    let planned = try { plan(a)?.planned } catch { PlanError.Io { .. } | PlanError.Key { .. } | PlanError.Relative { .. } | PlanError.NoRecord | PlanError.Record { .. } => 0 }
+    std.sim.Disk.faults(std.sim.SimFsFaults { eio_at: 0, space: 0 })
+    if std.sys.Fs.exists("/shm/hemod-1/index")? {
+        let index = text_of(std.sys.Fs.read("/shm/hemod-1/index")?)
+        assert index.starts_with("hemod-index-2\nwork\t/w\t/w\nK1\t") && index.ends_with(if a.no_record { ".cpp\t-\n" } else { "${sum_of('6')}\n" })
+        assert index.lines().len() == planned + 2
+        if !a.no_record { assert text_of(std.sys.Fs.read("/shm/hemod-1/K1.pch.d")?) == LIST }
+        assert std.sys.Fs.stat("/shm/hemod-1/K1.pch")?.len == PCH_SIZE
+    } else {
+        assert planned == 0
+    }
+    // The same for a record.
+    if !a.write_record.is_empty() && std.sys.Fs.exists(a.write_record)? {
+        let text = text_of(std.sys.Fs.read(a.write_record)?)
+        assert (try Lock.parse(text)) is .Ok(l) && l.pchs.view_of().all { p => p.unused.is_empty() }
+        assert planned != 6 || text == RECORD
+    }
+    if planned > 0 && !a.write_record.is_empty() { assert std.sys.Fs.exists(a.write_record)? }
+    planned == 6
+}
+
+test "a disk error at any point" {
+    // The counts go on from the files world() made, so start low and run past the end.
+    let kinds: [str; 4] = ["writes", "names", "reads", "short writes"]
+    for mode in [args(), writing(), checking()] { for kind in kinds {
+        let failed: u64 = 0
+        for k in 1..180 {
+            let f = match kind {
+                "writes" => std.sim.SimFsFaults { eio_at: k, space: 0 },
+                "names" => std.sim.SimFsFaults { eio_at: 0, space: 0, meta_eio_at: k },
+                "reads" => std.sim.SimFsFaults { eio_at: 0, space: 0, read_eio_at: k },
+                _ => std.sim.SimFsFaults { eio_at: 0, space: 0, short_write_at: k },
+            }
+            provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } { if !survives(mode, f)? { failed += 1 } }
+        }
+        let _ = dbg("$kind: $failed of 179 stopped the plan")
+        assert failed > 0 && failed < 179
+    } }
+}
+
+test "a full disk at any size" {
+    for mode in [args(), writing(), checking()] {
+    let worked: u64 = 0
+    let full: u64 = 0
+    for space in 1..300 {
+        provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+            if survives(mode, std.sim.SimFsFaults { eio_at: 0, space: space * 32 })? { worked += 1 } else { full += 1 }
+        }
+    }
+    let _ = dbg("full disk: $full failed, $worked worked")
+    assert worked > 0 && full > 0
+    }
+}
+
+test "the summary" {
+    let r = Report { compiles: 3, planned: 2, pchs: 1, bytes: 36_000_000 }
+    note(mut r.why, "generated file", 1)
+    assert r.show(12).starts_with("2 of 3 C++ compiles can use a PCH (PCHs: 1, 36 MB, 12 ms)\n  not: 1, generated file\n")
+}
+
+/// Runs a plan with the usual files and this record.
+fn checked() -> Report needs { Runner, std.sys.Fs } fails { std.sys.IoError, PlanError } {
+    put("/t/record", RECORD)?
+    plan(checking())?
+}
+
+test "writing a record, and planning with it" {
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+        world()?
+        assert plan(writing())?.planned == 6
+        assert std.sys.Fs.read_text("/t/record")? == RECORD
+        assert listed()? == "K1.pch:$PCH_SIZE K1.pch.d:${LIST.len()} index:511"
+    }
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+        world()?
+        let r = checked()?
+        assert r.planned == 6 && r.stale.is_empty()
+        assert listed()? == "K1.pch:$PCH_SIZE K1.pch.d:${LIST.len()} index:511"
+    }
+}
+
+test "a record needs the list of what was read" {
+    let cases: Vec<(str, str)> = [
+        ("build-dir /w/b\n", "--deps doesn't say what "),
+        ("build-dir /other\na.o: #deps 1, deps mtime 1 (VALID)\n    /w/src/a.cpp\n", "--deps doesn't say what "),
+        ("", "--deps doesn't say what "),
+    ]
+    for c in cases {
+        provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+            world()?
+            put("/t/deps", c.0)?
+            assert (try plan(writing())) is .Err(PlanError.Record { why }) && why.starts_with(c.1)
+            assert !std.sys.Fs.exists("/t/record")? && !std.sys.Fs.exists("/shm/hemod-1/index")?
+        }
+    }
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+        world()?
+        put("/proc/meminfo", "MemTotal: 200000 kB\n")? // a record with fewer PCHs would be wrong for a larger machine
+        assert (try plan(writing())) is .Err(PlanError.Record { why }) && why == "not enough memory for all PCHs"
+    }
+}
+
+test "exactly one way to handle records" {
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+        world()?
+        let none = args()
+        none.no_record = false
+        let both = checking()
+        both.no_record = true
+        let undocumented = writing()
+        undocumented.deps = ""
+        let nowhere = writing()
+        nowhere.built = ""
+        for a in [none, both, undocumented, nowhere] { assert (try plan(a)) is .Err(PlanError.NoRecord) }
+        assert Log.calls().is_empty()
+    }
+}
+
+test "anything that isn't as in the record" {
+    // A program that says something else, a file with other contents, and the reason.
+    let same = Rule { has: "no program" }
+    let cases: Vec<(str, Rule, str, str, str)> = [
+        ("-###", Rule { has: "-###", err: CC1.replace("23.1.6", "23.1.7") }, "", "", "Clang is now \"clang version 23.1.7\", and was \"clang version 23.1.6\""),
+        ("sha256sum -- /llvm/clang-23 /llvm/lib/libclang-cpp.so.23.1", Rule { has: "sha256sum", out: "${sum_of('a')}  /llvm/clang-23\n${sum_of('c')}  /llvm/lib/libclang-cpp.so.23.1\n" }, "", "", "another build of Clang with the same version (/llvm/lib/libclang-cpp.so.23.1)"),
+        ("sha256sum -- /llvm/clang-23 /llvm/lib/libclang-cpp.so.23.1", Rule { has: "sha256sum", code: 1 }, "", "", "Clang's own files can't be read"),
+        ("-###", Rule { has: "-###", err: CC1.replace("-O2", "-O3") }, "", "", "other flags (new: -O3; gone: -O2)"),
+        ("-###", Rule { has: "-###", err: CC1.replace("\"-I\"", "\"-fPIC\" \"-I\"") }, "", "", "other flags (new: -fPIC)"),
+        ("nothing", same.clone(), "/i/q.h", "#ifdef OTHER\n#endif\n", "/i/q.h changed"),
+        ("nothing", same.clone(), "/etc/forced.h", "#define A\n", "/etc/forced.h changed"),
+        ("nothing", same.clone(), "/i/more.h", "int more();\n", "/i/more.h changed"),
+        ("nothing", same.clone(), "/w/b/config-x.h", "char dir[] = \"/w/other\";\n", "WORK/b/config-x.h changed"),
+        ("nothing", same.clone(), "/w/src/a.cpp", "#include <QList>\n#include <QString>\nint more;\n", "WORK/src/a.cpp changed"),
+        ("nothing", same.clone(), "/w/src/a.cpp", "#include <other>\n", "other sources that use a PCH (gone: WORK/src/a.cpp)|WORK/src/a.cpp changed"),
+        ("-fno-pch-timestamp", Rule { has: "c++-header /t/headers/K1.h", writes: PCH_SIZE, lists: "x: /i/QList /i/q.h /i/QString /etc/forced.h /i/more.h\n" }, "", "", "/i/more.h is new in a PCH"),
+        ("-fno-pch-timestamp", Rule { has: "c++-header /t/headers/K1.h", writes: PCH_SIZE, lists: "x: /i/QList /i/QString /etc/forced.h\n" }, "", "", "/i/q.h is no longer in a PCH"),
+        ("-fshow-skipped-includes", Rule { has: "-fshow-skipped-includes", err: ". /i/QList\n.. /i/q.h\n" }, "", "", "other headers in a PCH (gone: QString)"),
+        ("-fshow-skipped-includes", Rule { has: "-H", code: 1, err: "x: error: no\n" }, "", "", "no PCH any more for WORK/src/a.cpp, WORK/src/b.cpp, WORK/src/c.cpp, and 3 more"),
+        ("nothing", same.clone(), "/t/record", "", "the record has no lock"),
+        ("nothing", same.clone(), "/t/record", RECORD.replace("lock       2", "lock       1"), "the record was made by another version of hemod"),
+        ("nothing", same.clone(), "/t/record", RECORD.replace("end        27\n", ""), "the record isn't complete"),
+        ("nothing", same.clone(), "/t/record", RECORD.replace("header     QString\n", ""), "the record isn't complete"),
+        ("nothing", same.clone(), "/t/record", "$RECORD$RECORD", "the record isn't complete"),
+        ("nothing", same.clone(), "/t/record", RECORD.replace("pch     ", "junk    "), "line 5 of the record is damaged"),
+        ("nothing", same.clone(), "/t/record", RECORD.replace("args       ", ""), "line 6 of the record is damaged"),
+        ("nothing", same.clone(), "/t/record", RECORD.replace("args       ", "args\u{20AC}\u{20AC}\u{20AC} "), "line 6 of the record is damaged"),
+        ("nothing", same.clone(), "/t/record", RECORD.replace("read       ", "read       x"), "line 19 of the record is damaged"),
+        ("nothing", same.clone(), "/t/record", RECORD.replace("source     ${sum_of('1')}", "source     -"), "line 9 of the record is damaged"),
+        ("nothing", same.clone(), "/t/record", RECORD.replace("source     ${sum_of('1')} ", "source     "), "line 9 of the record is damaged"),
+    ]
+    for c in cases {
+        provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(with_rule(c.0, c.1)) } {
+            world()?
+            put("/t/record", RECORD)?
+            if !c.2.is_empty() { put(c.2, c.3)? }
+            let r = plan(checking())?
+            assert std.text.join(r.stale, "|") == c.4
+            assert r.planned == 0 && r.pchs == 0 && listed()? == "" // no index, no PCH, no list
+            assert !std.sys.Fs.exists("/t/headers/K1.h")?
+            assert r.show(1).starts_with("0 of 7 C++ compiles can use a PCH, because the package's record is stale (1 ms)\n  stale: ")
+        }
+    }
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(rules()) } {
+        world()?
+        assert plan(checking())?.stale[0] == "the record can't be read"
+        put("/t/record", RECORD)?
+        std.sys.Fs.remove("/i/more.h")?
+        assert plan(checking())?.stale[0] == "/i/more.h is gone"
+    }
+}
+
+test "what isn't a difference" {
+    let cases: Vec<(str, Rule, str, str)> = [
+        ("-###", Rule { has: "-###", err: CC1.replace("\"-source-date-epoch\" \"5\"", "\"-ferror-limit\" \"9\" \"-fmessage-length=80\" \"-fno-color-diagnostics\"") }, "", ""),
+        ("nothing", Rule { has: "no program" }, "/w/src/alone.cpp", "int other;\n"), // gets no PCH
+        ("nothing", Rule { has: "no program" }, "/w/b/x_autogen/ui_x.h", "int made;\n"),
+        ("nothing", Rule { has: "no program" }, "/w/b/not-there.h", "int made;\n"),
+        ("nothing", Rule { has: "no program" }, "/etc/cmake", "another version\n"), // no compile reads it
+        ("nothing", Rule { has: "no program" }, "/t/record", "package    x\nresult     pass\n$RECORD"),
+    ]
+    for c in cases {
+        provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(with_rule(c.0, c.1)) } {
+            world()?
+            std.sys.Fs.make_dir_all("/w/b/x_autogen")?
+            put("/t/record", RECORD)?
+            if !c.2.is_empty() { put(c.2, c.3)? }
+            let r = plan(checking())?
+            assert r.stale.is_empty() && r.planned == 6
+        }
+    }
+}
+
+test "a record isn't made from an accident" {
+    let cases: Vec<(str, Rule, str)> = [
+        ("-fno-pch-timestamp", Rule { has: "c++-header /t/headers/K1.h", code: 1 }, "a PCH couldn't be built: no error message"),
+        ("-fno-pch-timestamp", Rule { has: "c++-header /t/headers/K1.h", code: 1, err: "fatal error: No space left on device\n" }, "a PCH couldn't be built: fatal error: No space left on device"),
+        ("-c /t/headers/K1.empty.cpp", Rule { has: "-O2 -I/w/src -w -c", code: 1 }, "a PCH couldn't be tested"),
+        ("sha256sum -- /llvm/clang-23 /llvm/lib/libclang-cpp.so.23.1", Rule { has: "sha256sum", code: 1 }, "Clang's own files can't be read"),
+        ("-###", Rule { has: "-###", err: "gcc version 16\n" }, "can't tell which Clang this is"),
+        ("/bin/hemod-key --reads /w /w /built", Rule { has: "--reads", code: 2, err: "hemod-key: can't read /w/x\n" }, "hemod-key: can't read /w/x"),
+        ("/bin/hemod-key --reads /w /w /built", Rule { has: "--reads", out: "${sum_of('1')}\n" }, "hemod-key gave another number of answers"),
+        ("/bin/hemod-key --reads /w /w /built", Rule { has: "--reads", out: "${reads_text()}${sum_of('1')}\n" }, "hemod-key gave another number of answers"),
+        ("/bin/hemod-key --reads /w /w /built", Rule { has: "--reads", out: reads_text().replace("- /i/more.h", "- /i/gone.h") }, "a compile read /i/gone.h, which is gone"),
+        ("/bin/hemod-key --batch", Rule { has: "--batch", out: "K1\t/w/src/a.cpp\nK1\t/w/src/b.cpp\nK1\t/w/src/c.cpp\nK1\t/w/src/d.cpp\nK1\t/w/src/d.cpp\nK1\t/w/src/f.cpp\nK2\t/w/src/alone.cpp\n" }, "two compiles of WORK/src/d.cpp with the same flags read other files"),
+    ]
+    for c in cases {
+        provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(with_rule(c.0, c.1)) } {
+            world()?
+            assert (try plan(writing())) is .Err(PlanError.Record { why }) && why == c.2
+            assert !std.sys.Fs.exists("/t/record")? && !std.sys.Fs.exists("/shm/hemod-1/index")?
+        }
+    }
+    // This one goes wrong every time.
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(with_rule("-fno-pch-timestamp", Rule { has: "c++-header /t/headers/K1.h", code: 1, err: "/i/q.h:1:1: error: unknown type\n" })) } {
+        world()?
+        assert plan(writing())?.planned == 0 && std.sys.Fs.read_text("/t/record")?.contains("\npch        unused: its PCH couldn't be built\n")
+    }
+}
+
+test "a PCH that can't be tested isn't used, and that isn't a difference" {
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(with_rule("-c /t/headers/K1.empty.cpp", Rule { has: "-O2 -I/w/src -w -c", code: 1 })) } {
+        world()?
+        let r = checked()?
+        assert r.stale.is_empty() && r.planned == 0 && why_text(r.why).contains("6 its PCH couldn't be tested")
+        assert listed()? == ""
+    }
+}
+
+test "a PCH that was no good when the record was made" {
+    // It adds code to every object. That is recorded, so a later plan doesn't build it.
+    let bad = with_rule("-include-pch /shm/hemod-1/K1.pch -c /t/headers/K1.empty.cpp", Rule { has: "-include-pch", writes: 91 })
+    provide { std.sim.SimDisk, std.sys.SimFs, Runner.Fake(bad.clone()) } {
+        world()?
+        assert plan(writing())?.planned == 0
+        assert std.sys.Fs.read_text("/t/record")?.contains("\npch        unused: its PCH would add something to every object\nargs ")
+        let before = Log.calls().len()
+        let r = plan(checking())?
+        assert r.stale.is_empty() && r.planned == 0 && why_text(r.why).contains("6 its PCH would add something to every object")
+        assert !(Log.calls()[before..Log.calls().len()].any { c => c.contains("-fno-pch-timestamp") && !c.contains("-###") })
+    }
+}

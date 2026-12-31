@@ -1,0 +1,140 @@
+namespace hemod_plan
+
+/// Files under /w, and the answer for /w/a.cpp: a reason, or its system headers.
+fn answer(files: Vec<(str, str)>, flags: Vec<str>, made: Vec<str>) -> str fails { std.sys.IoError } {
+    provide { std.sim.SimDisk, std.sys.SimFs } {
+        for f in files {
+            let path = "/w/${f.0}"
+            std.sys.Fs.make_dir_all(std.path.parent(path) ?? "/")?
+            std.sys.Fs.write(path, std.bytes.of_str(f.1))?
+        }
+        let p = Project { work: "/w", real_work: "/w" }
+        for m in made { let _ = p.made.insert(m.clone()) }
+        p.add_dirs("/w/build", flags)
+        let cache = Cache { }
+        p.read(["/w/a.cpp"], mut cache)
+        if p.refuses(0) is .Some(r) { return r.clone() }
+        let names: Vec<str> = [h.clone() for h in p.system_headers(0).items_view()]
+        names.sort()
+        std.text.join(names, " ")
+    }
+}
+
+fn plain(files: Vec<(str, str)>) -> str fails { std.sys.IoError } { answer(files, ["-I/w/inc"], [])? }
+
+test "system headers, directly and through the project" {
+    assert plain([("a.cpp", "#include <x>\n#include \"b.h\"\n#include <c.h>\n"), ("b.h", "#pragma once\n#include <y>\n"), ("inc/c.h", "#include <z>\n")])? == "x y z"
+    // Only what is always included counts.
+    assert plain([("a.cpp", "#include <x>\n#ifdef A\n#include <y>\n#include \"b.h\"\n#endif\n"), ("b.h", "#include <z>\n")])? == "x"
+    // Quoted names that lead nowhere are not known to be system headers.
+    assert plain([("a.cpp", "#include <x>\n#include \"y.h\"\n")])? == "x"
+    // Headers that include each other.
+    assert plain([("a.cpp", "#include \"b.h\"\n"), ("b.h", "#pragma once\n#include \"c.h\"\n"), ("c.h", "#pragma once\n#include \"b.h\"\n#include <x>\n")])? == "x"
+}
+
+test "include directories" {
+    let files: Vec<(str, str)> = [("a.cpp", "#include <b.h>\n#include \"c.h\"\n"), ("one/b.h", "#include <x>\n"), ("two/c.h", "#include <y>\n")]
+    assert answer(files, ["-O2", "-I", "../one", "-iquote", "/w/two"], [])? == "x y"
+    assert answer(files, ["-isystem/w/one", "-idirafter", "/usr/two", "-iquote", "../two"], [])? == "x y"
+    assert answer(files, ["-iquote/w/one", "-I/w/two"], [])? == "b.h y" // -iquote isn't for <b.h>
+    let p = Project { work: "/w", real_work: "/real" }
+    p.add_dirs("/w/build", ["-O2", "-I/usr/include/q", "-Iinc", "-isystem", "/real/x", "-isystem", "/usr/y", "-I/work/z", "-DX"])
+    assert std.text.join(p.angle_dirs, " ") == "/usr/include/q /w/build/inc /work/z /real/x /usr/y"
+    assert std.text.join(p.system_flags, " ") == "-O2 -I/usr/include/q -isystem /usr/y -I/work/z -DX"
+}
+
+test "directories are searched in Clang's order" {
+    let bad = "#include \"opts.h\"\n#include <x>\n"
+    let files: Vec<(str, str)> = [("a.cpp", bad.clone()), ("inc/opts.h", "#include <right>\n"), ("third/opts.h", "#include <wrong>\n")]
+    assert answer(files, ["-isystem", "../third", "-I../inc"], [])? == "right x"
+    assert answer(files, ["-I../third", "-I../inc"], [])? == "wrong x"
+    assert answer(files, ["-I../third", "-I../inc", "-isystem../third"], [])? == "right x" // the first -I doesn't count
+    assert answer(files, ["-idirafter../third", "-I../inc"], [])? == "right x"
+    assert answer(files, ["-I../third", "-iquote../inc"], [])? == "right x"
+    // Whether the system has one too isn't known here.
+    assert answer(files, ["-idirafter../third"], [])? == "has an include the planner can't follow"
+    // Outside the project, and found first.
+    let out: Vec<(str, str)> = [("a.cpp", bad.clone()), ("../o/opts.h", ""), ("inc/opts.h", "#include <wrong>\n")]
+    assert answer(out, ["-I/o", "-I../inc"], [])? == "opts.h x"
+    assert answer(out, ["-I../inc", "-I/o"], [])? == "wrong x"
+}
+
+test "macros before a system include" {
+    let no = "sets a macro or pragma before its last system include"
+    assert plain([("a.cpp", "#define A\n#include <x>\n")])? == no
+    assert plain([("a.cpp", "#include <x>\n#undef A\n#include \"b.h\"\n"), ("b.h", "#include <y>\n")])? == no
+    assert plain([("a.cpp", "#define A\n#include \"y.h\"\n")])? == no
+    assert plain([("a.cpp", "#define A\n#include \"b.h\"\n"), ("b.h", "#include \"c.h\"\n"), ("c.h", "#include \"d.h\"\n"), ("d.h", "#include <y>\n")])? == no
+    assert plain([("a.cpp", "#include <y>\n#pragma pack(1)\n#include <x>\n")])? == no
+    assert plain([("a.cpp", "#include <x>\n#pragma pack(1)\n")])? == "x"
+    // These can't change a system header.
+    assert plain([("a.cpp", "#include <x>\n#define A\n")])? == "x"
+    assert plain([("a.cpp", "#include <x>\n#define A\n#include \"b.h\"\n"), ("b.h", "int b;\n")])? == "x"
+    assert plain([("a.cpp", "#include <x>\n#define A\n#include \"moc_a.cpp\"\n#include \"a.moc\"\n")])? == "x"
+}
+
+test "other reasons to refuse" {
+    assert plain([("a.cpp", "#include \"config-a.h\"\n#include <x>\n"), ("config-a.h", "")])? == "includes a config header"
+    assert plain([("a.cpp", "#include <config.h>\n#include <x>\n")])? == "includes a config header"
+    assert plain([("a.cpp", "#include <x>\n#include \"b.h\"\n"), ("b.h", "#include B\n")])? == "has an include the planner can't follow"
+    assert plain([("a.cpp", "extern \"C\" {\n#include <x>\n}\n")])? == "has a system include inside braces"
+    assert plain([("a.cpp", "#include <y>\nnamespace n {\n#include \"b.h\"\n}\n"), ("b.h", "#include <x>\n")])? == "has a system include inside braces"
+    assert plain([("a.cpp", "#include <y>\nnamespace n {\n#include \"b.h\"\n}\n"), ("b.h", "int b;\n")])? == "y"
+}
+
+test "the same in headers behind an #if, or behind other headers" {
+    let via: Vec<(str, str)> = [("#include B\n", "has an include the planner can't follow"), ("#include \"gen.h\"\n", "includes a file the build makes"),
+        ("namespace n {\n#include <y>\n}\n", "has a system include inside braces"), ("#pragma pack(1)\n", "a project header has a pragma that can change code"),
+        ("const char *t = __TIME__;\n", "uses the time of the build")]
+    for v in via {
+        let b = ("b.h", v.0.clone())
+        assert answer([("a.cpp", "#include <x>\n#ifdef A\n#include \"b.h\"\n#endif\n"), (b.0.clone(), b.1.clone())], [], ["gen.h"])? == v.1
+        assert answer([("a.cpp", "#include <x>\n#include \"c.h\"\n"), ("c.h", "#if 0\n#else\n#include \"b.h\"\n#endif\n"), (b.0.clone(), b.1.clone())], [], ["gen.h"])? == v.1
+    }
+    assert plain([("a.cpp", "#include <x>\nconst char *f() { return __DATE__; }\n")])? == "uses the time of the build"
+}
+
+test "a project file that can't be read" {
+    provide { std.sim.SimDisk, std.sys.SimFs } {
+        std.sys.Fs.make_dir_all("/w")?
+        std.sys.Fs.write("/w/a.cpp", std.bytes.of_str("#include <x>\n#include \"b.h\"\n"))?
+        std.sys.Fs.symlink("/w/nowhere", "/w/b.h")?
+        let p = Project { work: "/w", real_work: "/w" }
+        let cache = Cache { }
+        p.read(["/w/a.cpp"], mut cache)
+        assert (p.refuses(0) ?? "") == "has an include the planner can't follow"
+    }
+}
+
+test "files the build makes count the same before and after they exist" {
+    let no = "includes a file the build makes"
+    let a = ("a.cpp", "#include <x>\n#include \"gen.h\"\n")
+    let made: Vec<str> = ["gen.h", "ui_a.h"]
+    assert answer([(a.0.clone(), a.1.clone())], [], made)? == no
+    assert answer([(a.0.clone(), a.1.clone()), ("gen.h", "")], [], made)? == no
+    assert answer([("a.cpp", "#include <x>\n#include \"b.h\"\n"), ("b.h", "#ifdef A\n#include <d/gen.h>\n#endif\n")], [], made)? == no
+    // Made from .ui files: safe, and not looked into.
+    let u = ("a.cpp", "#include <x>\n#include \"ui_a.h\"\n")
+    assert answer([(u.0.clone(), u.1.clone())], [], made)? == "x"
+    assert answer([(u.0.clone(), u.1.clone()), ("ui_a.h", "#include <y>\n")], [], made)? == "x"
+    assert answer([(u.0.clone(), u.1.clone())], [], [])? == "x"
+    assert answer([(u.0.clone(), u.1.clone()), ("b_autogen/include/ui_a.h", "#include <y>\n")], ["-I/w/b_autogen/include"], [])? == "x"
+    // Written by hand.
+    assert answer([(u.0.clone(), u.1.clone()), ("ui_a.h", "#include <y>\n")], [], [])? == "x y"
+}
+
+test "headers that don't exist" {
+    provide { std.sim.SimDisk, std.sys.SimFs } {
+        std.sys.Fs.make_dir_all("/w")?
+        std.sys.Fs.write("/w/a.cpp", std.bytes.of_str("#include <x>\n#include \"has.h\"\n#include \"ui_a.h\"\n#ifdef W\n#include <windows.h>\n#endif\n"))?
+        std.sys.Fs.write("/w/has.h", std.bytes.of_str("#include \"gone.h\"\n"))?
+        std.sys.Fs.write("/w/b.cpp", std.bytes.of_str("#include <x>\n"))?
+        let p = Project { work: "/w", real_work: "/w" }
+        let cache = Cache { }
+        p.read(["/w/a.cpp", "/w/b.cpp"], mut cache)
+        assert std.text.join(p.needed(), " ") == "gone.h x"
+        let gone = missing("\nhemod_missing \"gone.h\"\n# 1 \"x\"\n")
+        assert gone.len() == 1
+        assert p.needs_any(0, gone) && !p.needs_any(1, gone)
+    }
+}

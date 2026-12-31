@@ -1,0 +1,116 @@
+namespace hemod_plan
+
+/// One word per item: a letter for the kind, "?" inside an `#if`, "{" inside braces, and the name.
+fn shown(src: str) -> str {
+    let out: Vec<str> = []
+    for x in scan(src) {
+        if x.kind == Kind.Test { continue }
+        let k = match x.kind { .Angled => "A", .Quoted => "Q", .Macro => "M", .Guard => "G", .Odd => "O", .Pragma => "P", .Test => "T" }
+        out.push("$k${if x.plain { "" } else { "?" }}${if x.braced { "{" } else { "" }}:${x.name}")
+    }
+    std.text.join(out, " ")
+}
+
+test "includes and macros in order" {
+    assert shown("#include <a.h>\n#define X 1\n  #  include \"b.h\"\n#undef Y\n") == "A:a.h M:X Q:b.h M:Y"
+    assert shown("#define F(x) x\n#include <a>") == "M:F A:a"
+}
+
+test "line ends and joined lines" {
+    assert shown("#include <a>\r\n#define X\r\n") == "A:a M:X"
+    assert shown("#inc\\\nlude <a>\n") == ""
+    assert shown("# \\\n include <a>\n#define \\\r\n X 1\n") == "A:a M:X"
+    assert shown("#define X \\\n#include <no>\n#include <a>\n") == "M:X A:a"
+    assert shown("// comment \\\n#include <no>\n#include <a>\n") == "A:a"
+}
+
+test "comments" {
+    assert shown("/* x */ #include <a>\n/*\n#include <no>\n*/\n#include /* y */ <b>\n") == "A:a A:b"
+    assert shown("int x; #include <no>\n") == ""
+    assert shown("#define X /* a\n b */ 1\n#include <a>\n") == "M:X A:a"
+    assert shown("int a; /* \n */ #include <no>\n#include <a>") == "A:a"
+}
+
+test "strings and numbers" {
+    assert shown("auto s = \"/*\"; // \"\n#include <a>\n") == "A:a"
+    assert shown("auto s = R\"x(\n#include <no>\n)\" \n)x\";\n#include <a>\n") == "A:a"
+    assert shown("int n = 1'000'000; char c = '\"';\n#include <a>\n") == "A:a"
+    assert shown("char q = '\\''; char h = '{';\n#include <a>\n") == "A:a"
+}
+
+test "conditions" {
+    assert shown("#ifdef X\n#include <a>\n#else\n#define Y\n#endif\n#include <b>\n") == "A?:a M?:Y A:b"
+    assert shown("#if 1\n#if 2\n#include <a>\n#endif\n#include <b>\n#endif\n#include <c>") == "A?:a A?:b A:c"
+}
+
+test "include guards" {
+    assert shown("// top\n#ifndef G_H\n#define G_H\n#include <a>\n#ifdef Z\n#include <b>\n#endif\n#endif // G_H\n") == "G:G_H A:a A?:b"
+    // Looks like a guard, but sets a macro that later headers see.
+    assert shown("#ifndef NDEBUG\n#define NDEBUG\n#endif\n#include <cassert>\n") == "M?:NDEBUG A:cassert"
+    assert shown("#ifndef NDEBUG\n#define NDEBUG\n#endif\nint x;\n") == "M?:NDEBUG"
+    assert shown("#ifndef A\n#define A\n#include <a>\n#else\n#include <b>\n#endif\n") == "M?:A A?:a A?:b"
+    assert shown("#ifndef A\n#include <a>\n#define A\n#endif\n") == "A?:a M?:A"
+    assert shown("#pragma once\n#include <a>\n") == "A:a"
+}
+
+test "braces" {
+    assert shown("extern \"C\" {\n#include <a>\n}\n#include <b>\n") == "A{:a A:b"
+    assert shown("namespace x { // }\n#include \"t.inc\"\n}\n") == "Q{:t.inc"
+}
+
+test "what it can't follow" {
+    assert shown("#include HEADER\n#include_next <a>\n#include <a\n") == "O: O: O:"
+}
+
+fn tested(src: str) -> str {
+    let out: Vec<str> = []
+    for x in scan(src) { if x.kind == Kind.Test { out.push(x.name.clone()) } }
+    std.text.join(out, " ")
+}
+
+test "names in conditions" {
+    assert tested("#ifdef A\n#elif B(1) > 2L && !defined(C_1) // D\n#else E\n#endif F\n#ifndef G\n#endif\n") == "A B defined C_1 D G"
+    assert tested("#if A \\\n  || B\n#endif\n#define X A\nif (Y) {}\n") == "A B"
+}
+
+test "pragmas" {
+    assert shown("#pragma pack(1)\n#include <a>\n") == "P: A:a"
+    assert shown("#pragma once\n#pragma GCC diagnostic push\n# pragma  omp parallel\n#include <a>\n") == "A:a"
+    assert shown("#pragma clang optimize off\n#pragma GCC visibility push(hidden)\n") == "P: P:"
+    assert shown("_Pragma(\"pack(1)\")\n#include <a>\n") == "P: A:a"
+    assert shown("_Pragma (\n\"pack(1)\")\nf(\"x\");\n") == "P:"
+}
+
+test "other ways to write #" {
+    assert shown("%:define A\n#include <a>\n") == "O: A:a"
+    assert shown("  /* */ %: include <a>\n") == "O:"
+    assert shown("int a = b %c; f(\"%:\"); x %:y\n#include <a>\n") == "A:a"
+    assert shown("??=define A\n#include <a>\n") == "O: A:a"
+}
+
+test "a byte order mark" {
+    assert shown("\u{feff}#define A\n#include <a>\n") == "M:A A:a"
+    assert shown("\u{feff}#ifndef G\n#define G\n#include <a>\n#endif\n") == "G:G A:a"
+}
+
+test "line ends that the scanner doesn't follow" {
+    assert shown("int a;\r#define A\n") == "O:"
+    assert shown("int a;\r\n#include <a>\r\n") == "A:a"
+    assert shown("#include <a>\r") == "O: A:a"
+    assert shown("\0#define A\n") == "O:"
+    assert shown("// x \\ \n#include <a>\n") == "O: A:a"
+    assert shown("// x \\\n#include <b>\n#include <a>\n") == "A:a"
+    assert shown("char *s = \"\\\\ \\t \";\n#include <a>\n") == "A:a"
+}
+
+test "names that need escapes" {
+    assert shown("#include <a\\b>\n#include <a\"b>\n#include <ab>\n") == "O: O: A:ab"
+}
+
+test "looking for words" {
+    let want = Set.new<str>()
+    for w in ["interface", "NDEBUG", "a"] { let _ = want.insert(w.clone()) }
+    let got = Set.new<str>()
+    words_in("struct interface_x; int interface; // xNDEBUG a1 2a", want, mut got)
+    assert got.len() == 1 && got.contains("interface")
+}

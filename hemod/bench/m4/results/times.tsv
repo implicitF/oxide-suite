@@ -1,0 +1,126 @@
+kde-frameworks/kwidgetsaddons-6.32.0	32	clang	11989	-	11932 12031 11928 12136 11989
+kde-frameworks/kwidgetsaddons-6.32.0	32	hemod	7395	85 of 92, 0 repeated	7492 7387 7395 7372 7593
+kde-frameworks/kwidgetsaddons-6.32.0	32	gcc	13428	-	13428 13533 13231 13514 13232
+kde-frameworks/solid-6.32.0	32	clang	13961	-	13953 14163 14372 13961 13674
+kde-frameworks/solid-6.32.0	32	hemod	9843	84 of 104, 0 repeated	9929 10247 9843 9640 9722
+kde-frameworks/solid-6.32.0	32	gcc	16293	-	16477 16369 16293 15968 15976
+kde-frameworks/kwidgetsaddons-6.32.0	8	clang	21808	-	21715 21808 21813
+kde-frameworks/kwidgetsaddons-6.32.0	8	hemod	11186	85 of 92, 0 repeated	11291 11186 11090
+kde-frameworks/solid-6.32.0	8	clang	23450	-	23445 23450 23450
+kde-frameworks/solid-6.32.0	8	hemod	13710	84 of 104, 0 repeated	14015 13611 13710
+app-text/qpdf-12.4.2-r1	32	clang	13339	-	13339 13347 13265
+app-text/qpdf-12.4.2-r1	32	hemod	11531	225 of 269, 0 repeated	11531 11523 11824
+app-text/qpdf-12.4.2-r1	32	gcc	16990	-	17181 16870 16990
+kde-frameworks/kio-6.32.0-r1	32	clang	36214	-	36394 36003 36214
+kde-frameworks/kio-6.32.0-r1	32	hemod	33180	121 of 272, 0 repeated	33379 32979 33180
+kde-frameworks/kio-6.32.0-r1	32	gcc	45739	-	45739 45671 46445
+kde-frameworks/kcoreaddons-6.32.0-r1	32	clang	7751	-	7751 7668 7761
+kde-frameworks/kcoreaddons-6.32.0-r1	32	hemod	7962	40 of 60, 0 repeated	7967 7962 7955
+kde-frameworks/kcoreaddons-6.32.0-r1	32	gcc	9577	-	9563 9877 9577
+kde-frameworks/kcoreaddons-6.32.0-r1	32	own	6759	-	6762 6759 6743
+kde-frameworks/ktexteditor-6.32.0-r1	32	clang	21772	-	21776 21689 21772
+kde-frameworks/ktexteditor-6.32.0-r1	32	hemod	14812	142 of 164, 0 repeated	14921 14526 14812
+kde-frameworks/ktexteditor-6.32.0-r1	32	gcc	27202	-	27277 27202 27108
+kde-frameworks/ktexteditor-6.32.0-r1	32	own	12797	-	12797 12914 12484
+media-libs/kimageannotator-0.7.2	32	clang	13505	-	13494 13597 13505
+media-libs/kimageannotator-0.7.2	32	hemod	8152	150 of 175, 0 repeated	8129 8255 8152
+sys-libs/kpmcore-26.08.3	32	clang	9998	-	10098 9998 9980
+sys-libs/kpmcore-26.08.3	32	hemod	7051	131 of 141, 0 repeated	7066 6953 7051
+media-libs/mlt-7.42.0	32	clang	27291	-	27291 26762 27373
+media-libs/mlt-7.42.0	32	hemod	25166	104 of 227, 0 repeated	25553 25166 24651
+kde-apps/okular-26.08.3	32	clang	25663	-	25673 25663 25563
+kde-apps/okular-26.08.3	32	hemod	23657	91 of 201, 0 repeated	23547 23855 23657
+kde-frameworks/modemmanager-qt-6.32.0	32	clang	15976	-	15976 15948 16273
+kde-frameworks/modemmanager-qt-6.32.0	32	hemod	12340	84 of 86, 0 repeated	12547 12246 12340
+dev-qt/qttools-6.12.1	32	clang	21723	-	21612 21723 21924
+dev-qt/qttools-6.12.1	32	hemod	22116	75 of 109, 0 repeated	22116 22128 21900
+kde-frameworks/baloo-6.32.0	32	clang	13955	-	13657 13955 13967
+kde-frameworks/baloo-6.32.0	32	hemod	12841	74 of 146, 0 repeated	12731 12944 12841
+kde-apps/dolphin-26.08.3	32	clang	27730	-	27730 27732 27630
+kde-apps/dolphin-26.08.3	32	hemod	25431	73 of 197, 0 repeated	25329 25805 25431
+kde-frameworks/attica-6.32.0	32	clang	7967	-	7967 8159 7865
+kde-frameworks/attica-6.32.0	32	hemod	6749	67 of 73, 0 repeated	6838 6725 6749
+media-libs/zxing-cpp-2.3.0-r1	32	clang	3119	-	3119 3127 3118
+media-libs/zxing-cpp-2.3.0-r1	32	hemod	3316	57 of 107, 0 repeated	3320 3316 3308
+kde-plasma/drkonqi-6.7.6	32	clang	12639	-	12639 12614 12726
+kde-plasma/drkonqi-6.7.6	32	hemod	12318	53 of 108, 0 repeated	12415 12308 12318
+kde-plasma/discover-6.7.6	32	clang	14123	-	14125 14034 14123
+kde-plasma/discover-6.7.6	32	hemod	13912	48 of 95, 0 repeated	13534 13912 14009
+kde-frameworks/bluez-qt-6.32.0	32	clang	14296	-	14296 14398 14198
+kde-frameworks/bluez-qt-6.32.0	32	hemod	13572	47 of 114, 0 repeated	13375 13583 13572
+games-engines/box2d-2.4.2-r1	32	clang	596	-	596 599 578
+games-engines/box2d-2.4.2-r1	32	hemod	679	43 of 45, 0 repeated	679 679 677
+kde-frameworks/kcontacts-6.32.0	32	clang	8755	-	8545 8755 8846
+kde-frameworks/kcontacts-6.32.0	32	hemod	8445	39 of 47, 0 repeated	8445 8544 8439
+kde-frameworks/knewstuff-6.32.0	32	clang	12937	-	12937 13139 12854
+kde-frameworks/knewstuff-6.32.0	32	hemod	12148	38 of 93, 0 repeated	12147 12240 12148
+media-libs/opentimelineio-0.18.1	32	clang	2213	-	2207 2216 2213
+media-libs/opentimelineio-0.18.1	32	hemod	2491	31 of 36, 0 repeated	2491 2510 2490
+kde-frameworks/kunitconversion-6.32.0	32	clang	3119	-	3133 3014 3119
+kde-frameworks/kunitconversion-6.32.0	32	hemod	3222	30 of 32, 0 repeated	3222 3122 3224
+kde-plasma/breeze-6.7.6	32	clang	9992	-	9992 9995 9875
+kde-plasma/breeze-6.7.6	32	hemod	9982	30 of 71, 0 repeated	9982 9769 9985
+kde-plasma/libksysguard-6.7.6	32	clang	15780	-	15489 15780 15793
+kde-plasma/libksysguard-6.7.6	32	hemod	17182	30 of 95, 0 repeated	16988 17184 17182
+kde-frameworks/kxmlgui-6.32.0	32	clang	5849	-	5849 5856 5655
+kde-frameworks/kxmlgui-6.32.0	32	hemod	5435	29 of 39, 0 repeated	5435 5354 5448
+kde-frameworks/kquickcharts-6.32.0	32	clang	7314	-	7308 7406 7314
+kde-frameworks/kquickcharts-6.32.0	32	hemod	7914	27 of 50, 0 repeated	7823 7914 7927
+kde-frameworks/kpeople-6.32.0	32	clang	7001	-	7001 7108 6988
+kde-frameworks/kpeople-6.32.0	32	hemod	6602	27 of 40, 0 repeated	6608 6602 6599
+kde-plasma/bluedevil-6.7.6	32	clang	8493	-	8193 8979 8493
+kde-plasma/bluedevil-6.7.6	32	hemod	9500	27 of 79, 0 repeated	9782 9500 8691
+gui-apps/sddm-0.21.0_p20260819-r1	32	clang	7545	-	7655 7545 7446
+gui-apps/sddm-0.21.0_p20260819-r1	32	hemod	8048	25 of 78, 0 repeated	8054 8048 7953
+kde-frameworks/kconfig-6.32.0	32	clang	9760	-	9760 9856 9657
+kde-frameworks/kconfig-6.32.0	32	hemod	10352	25 of 49, 0 repeated	10441 10251 10352
+kde-plasma/plasma-pa-6.7.6	32	clang	8614	-	8511 8719 8614
+kde-plasma/plasma-pa-6.7.6	32	hemod	9418	24 of 70, 0 repeated	9501 9418 9415
+kde-plasma/plasma-vault-6.7.6	32	clang	5730	-	5933 5626 5730
+kde-plasma/plasma-vault-6.7.6	32	hemod	6515	24 of 33, 0 repeated	6515 6614 6511
+kde-plasma/kwayland-6.7.6	32	clang	5731	-	5731 5814 5625
+kde-plasma/kwayland-6.7.6	32	hemod	5732	23 of 51, 0 repeated	5830 5622 5732
+kde-frameworks/kguiaddons-6.32.0	32	clang	6596	-	6484 6596 6596
+kde-frameworks/kguiaddons-6.32.0	32	hemod	6683	22 of 47, 0 repeated	6682 6683 6780
+kde-frameworks/syntax-highlighting-6.32.0-r1	32	clang	13144	-	12953 13144 13250
+kde-frameworks/syntax-highlighting-6.32.0-r1	32	hemod	13743	20 of 37, 0 repeated	13737 13853 13743
+kde-frameworks/kservice-6.32.0	32	clang	4944	-	4837 4944 5244
+kde-frameworks/kservice-6.32.0	32	hemod	5728	19 of 27, 0 repeated	5645 5927 5728
+kde-apps/kwalletmanager-26.08.3	32	clang	4545	-	4552 4448 4545
+kde-apps/kwalletmanager-26.08.3	32	hemod	5643	18 of 29, 0 repeated	5542 5645 5643
+kde-frameworks/threadweaver-6.32.0-r1	32	clang	2908	-	2908 2999 2815
+kde-frameworks/threadweaver-6.32.0-r1	32	hemod	3508	18 of 33, 0 repeated	3508 3611 3494
+kde-frameworks/kconfigwidgets-6.32.0	32	clang	3047	-	3047 3445 3045
+kde-frameworks/kconfigwidgets-6.32.0	32	hemod	3639	15 of 18, 0 repeated	3649 3639 3532
+kde-frameworks/kparts-6.32.0	32	clang	3158	-	3166 3158 3154
+kde-frameworks/kparts-6.32.0	32	hemod	3950	15 of 18, 0 repeated	3958 3950 3940
+kde-frameworks/kcodecs-6.32.0	32	clang	2426	-	2411 2426 2426
+kde-frameworks/kcodecs-6.32.0	32	hemod	3722	11 of 35, 0 repeated	3726 3722 3721
+kde-frameworks/karchive-6.32.0	32	clang	3270	-	3270 3072 3469
+kde-frameworks/karchive-6.32.0	32	hemod	4559	7 of 18, 0 repeated	4571 4559 4476
+kde-frameworks/kbookmarks-6.32.0	32	clang	4407	-	4404 4407 4418
+kde-frameworks/kbookmarks-6.32.0	32	hemod	5126	11 of 17, 0 repeated	5126 5129 5112
+kde-frameworks/krunner-6.32.0	32	clang	3357	-	3357 3366 3258
+kde-frameworks/krunner-6.32.0	32	hemod	3772	9 of 11, 0 repeated	3772 3769 3778
+dev-libs/double-conversion-3.4.0	32	clang	635	-	630 635 638
+dev-libs/double-conversion-3.4.0	32	hemod	957	8 of 8, 0 repeated	961 940 957
+app-text/doxygen-1.16.1	32	clang	25924	-	26324 25610 25924
+app-text/doxygen-1.16.1	32	hemod	26244	9 of 139, 0 repeated	26244 25728 26337
+kde-plasma/kdeplasma-addons-6.7.6	32	clang	29900.5	-	29993 29808
+kde-plasma/kdeplasma-addons-6.7.6	32	hemod	29667.5	40 of 360, 0 repeated	29615 29720
+kde-apps/konsole-26.08.3	32	clang	21990	-	22132 21848
+kde-apps/konsole-26.08.3	32	hemod	22144.5	37 of 165, 0 repeated	22154 22135
+kde-plasma/powerdevil-6.7.6	32	clang	15473.5	-	15579 15368
+kde-plasma/powerdevil-6.7.6	32	hemod	16975	24 of 153, 0 repeated	16968 16982
+kde-frameworks/kcoreaddons-6.32.0-r1	8	clang	12671	-	12773 12569
+kde-frameworks/kcoreaddons-6.32.0-r1	8	hemod	10271.5	40 of 60, 0 repeated	10275 10268
+kde-frameworks/kconfig-6.32.0	8	clang	12606	-	12563 12649
+kde-frameworks/kconfig-6.32.0	8	hemod	11557	25 of 49, 0 repeated	11556 11558
+kde-frameworks/karchive-6.32.0	8	clang	4318.5	-	4371 4266
+kde-frameworks/karchive-6.32.0	8	hemod	4967.5	7 of 18, 0 repeated	4977 4958
+kde-frameworks/kpeople-6.32.0	8	clang	9708	-	9712 9704
+kde-frameworks/kpeople-6.32.0	8	hemod	7253.5	27 of 40, 0 repeated	7201 7306
+kde-frameworks/kcodecs-6.32.0	8	clang	4328.5	-	4327 4330
+kde-frameworks/kcodecs-6.32.0	8	hemod	4571.5	11 of 35, 0 repeated	4619 4524
+kde-plasma/plasma-workspace-6.7.6-r1	32	clang	129177	-	128152 130202
+kde-plasma/plasma-workspace-6.7.6-r1	32	hemod	124080	186 of 1190, 0 repeated	123669 124491

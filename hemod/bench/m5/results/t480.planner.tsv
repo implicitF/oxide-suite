@@ -1,0 +1,8 @@
+package	jobs	PCHs	wall	before	pch	after	own cpu	clang cpu	headers cpu	pch cpu	test cpu	other cpu	own MB	clang MB	memory
+kde-frameworks/kwidgetsaddons-6.32.0	8	1	4920	821	3670	426	220	4816	702	3648	464	672	8	312	-
+kde-frameworks/solid-6.32.0	8	1	4690	830	3430	430	230	4646	745	3424	473	680	8	303	-
+kde-frameworks/kcoreaddons-6.32.0-r1	8	2	5685	1114	4041	530	370	10626	1827	7755	1044	882	9	292	-
+kde-frameworks/kconfig-6.32.0	8	3	6704	1264	4766	675	550	18971	3385	13644	1953	928	9	300	-
+kde-frameworks/kcodecs-6.32.0	8	1	4379	776	3206	391	180	4242	597	3200	423	654	6	285	-
+kde-frameworks/karchive-6.32.0	8	1	4642	782	3439	423	180	4519	638	3422	462	655	6	301	-
+kde-frameworks/baloo-6.32.0	8	6	10452	2206	7152	1098	1030	48528	7690	35408	5301	938	14	306	-

@@ -1,0 +1,273 @@
+package	result	compiles	planned	PCHs	Blood ms	Rust ms	Blood ms with a record	Rust ms with a record
+app-arch/snappy-1.2.2-r1	same	4	0	0	21	18		
+app-arch/zstd-1.6.0	same	5	0	0	33	20		
+app-crypt/qca-2.3.12	same	52	0	0	22	17		
+app-emulation/spice-0.16.0-r1	same	33	0	0	22	16		
+app-i18n/uchardet-0.0.8	same	51	6	1	177	172	166	163
+app-text/doxygen-1.16.1	same	139	9	2	976	1107	1244	1288
+app-text/poppler-26.09.0	same	334	0	0	36	28		
+app-text/qpdf-12.4.2-r1	same	269	225	3	968	1009	967	982
+dev-build/cmake-4.3.6	no Ninja
+dev-cpp/abseil-cpp-20250814.1	same	154	0	0	64	56		
+dev-cpp/ada-4.0.0	same	0	0	0	2	2		
+dev-cpp/atkmm-2.28.4	same	23	0	0	217	246		
+dev-cpp/cairomm-1.14.5	same	36	0	0	192	312		
+dev-cpp/clucene-2.3.3.4-r11	same	240	0	0	69	58		
+dev-cpp/glibmm-2.66.8-r1	same	235	0	0	37	30		
+dev-cpp/gpgmepp-2.2.0	same	33	0	0	16	12		
+dev-cpp/gtkmm-3.24.11	same	326	0	0	238	187		
+dev-cpp/highway-1.4.0	same	43	0	0	15	15		
+dev-cpp/pangomm-2.46.5	same	28	0	0	132	127		
+dev-cpp/simdutf-9.3.3	same	6	0	0	17	15		
+dev-cpp/tbb-2022.1.0	same	41	0	0	33	28		
+dev-libs/appstream-1.0.6	same	50	0	0	19	16		
+dev-libs/double-conversion-3.4.0	same	8	8	1	267	272	264	259
+dev-libs/flatbuffers-25.12.19	same	43	0	0	36	22		
+dev-libs/imath-3.1.12-r1	same	40	0	0	35	33		
+dev-libs/inih-62	same	3	0	0	18	16		
+dev-libs/jsoncpp-1.9.8	same	3	0	0	17	14		
+dev-libs/kirigami-addons-1.16.1	same	296	10	1	1916	2120	2080	2103
+dev-libs/libfmt-12.1.0	same	4	0	0	21	22		
+dev-libs/libical-3.0.20-r2	same	5	0	0	23	21		
+dev-libs/libportal-0.9.1	same	1	0	0	21	19		
+dev-libs/libsigc++-2.12.1	same	72	0	0	15	15		
+dev-libs/protobuf-31.1	same	376	14	2	489	415	433	420
+dev-libs/qcoro-0.13.0	same	18	0	0	18	19		
+dev-libs/qr-code-generator-1.8.0-r1	same	1	0	0	23	13		
+dev-libs/qtkeychain-0.18.0	same	9	0	0	15	15		
+dev-libs/simdjson-5.4.1	same	1	0	0	17	12		
+dev-libs/spdlog-1.17.0	same	12	0	0	20	13		
+dev-libs/tinyxml2-11.0.0	same	1	0	0	24	15		
+dev-libs/xerces-c-3.3.0-r1	same	347	0	0	270	220		
+dev-python/numpy-2.5.5	no Ninja
+dev-qt/qt5compat-6.12.1	same	10	0	0	28	26		
+dev-qt/qtbase-6.12.1-r3	same	548	0	0	741	577		
+dev-qt/qtconnectivity-6.12.1	same	9	0	0	46	38		
+dev-qt/qtdeclarative-6.12.1	same	388	0	0	870	781		
+dev-qt/qtgraphs-6.12.1	same	10	0	0	43	41		
+dev-qt/qtimageformats-6.12.1	same	11	0	0	16	14		
+dev-qt/qtlocation-6.12.1	same	11	0	0	27	23		
+dev-qt/qtmultimedia-6.12.1	same	105	25	1	903	800	780	941
+dev-qt/qtnetworkauth-6.12.1	same	2	0	0	21	15		
+dev-qt/qtpositioning-6.12.1	same	13	4	1	330	330	334	304
+dev-qt/qtquick3d-6.12.1	same	166	10	1	558	527	532	540
+dev-qt/qtquicktimeline-6.12.1	same	7	0	0	25	20		
+dev-qt/qtscxml-6.12.1	same	12	0	0	25	18		
+dev-qt/qtshadertools-6.12.1	same	55	0	0	50	61		
+dev-qt/qtspeech-6.12.1	same	6	0	0	21	21		
+dev-qt/qtsvg-6.12.1	same	5	0	0	24	21		
+dev-qt/qttools-6.12.1	same	109	75	4	2450	2235	2524	2588
+dev-qt/qtwebchannel-6.12.1	same	6	0	0	20	14		
+dev-qt/qtwebengine-6.140.1	same	23	0	0	26	21		
+dev-util/glslang-1.4.363.0	same	55	0	0	29	22		
+dev-util/rocm-smi-7.2.0	same	29	0	0	17	17		
+dev-util/spirv-tools-1.4.363.0	same	716	0	0	704	650		
+dev-util/vulkan-tools-1.4.363.0	same	2	0	0	14	13		
+games-engines/box2d-2.4.2-r1	same	45	43	1	261	269	274	272
+gui-apps/sddm-0.21.0_p20260819-r1	same	78	25	3	2275	1887	2165	1813
+gui-apps/xwaylandvideobridge-0.5.3	same	7	0	0	155	148		
+gui-libs/kddockwidgets-2.5.1	same	170	0	0	384	383		
+gui-wm/gamescope-3.17.4	same	72	0	0	21	20		
+kde-apps/ark-26.08.3	same	83	20	3	3303	3329	3095	3685
+kde-apps/baloo-widgets-26.08.3	same	21	10	1	1957	1978	2690	3804
+kde-apps/dolphin-26.08.3	same	197	73	2	3546	3665	3426	2875
+kde-apps/ffmpegthumbs-26.08.3	same	8	0	0	18	13		
+kde-apps/filelight-26.08.3	same	24	6	1	5831	2427	1987	3458
+kde-apps/gwenview-26.08.3	same	183	109	4	2897	3181	2897	2923
+kde-apps/kate-26.08.3	same	60	46	1	2421	2181	2424	3010
+kde-apps/kate-addons-26.08.3	same	287	167	14	5569	6916	8698	8182
+kde-apps/kate-lib-26.08.3	same	56	46	1	2396	2240	2606	2704
+kde-apps/kcalc-26.08.3	same	42	9	1	822	826	812	957
+kde-apps/kdenlive-26.12.0-r1	same	387	153	1	3935	2875	2821	2644
+kde-apps/kdialog-26.08.3	same	10	0	0	19	15		
+kde-apps/kio-extras-26.08.3	same	108	12	3	2858	2566	2318	2532
+kde-apps/konsole-26.08.3	same	165	37	3	2420	2374	2406	2576
+kde-apps/kwalletmanager-26.08.3	same	29	18	1	4742	4270	2108	1951
+kde-apps/libkdcraw-26.08.3	same	6	4	1	804	815	783	827
+kde-apps/libkexiv2-26.08.3	same	13	0	0	62	69		
+kde-apps/okular-26.08.3	same	201	91	4	2961	4242	3753	3786
+kde-frameworks/attica-6.32.0	same	73	67	1	2340	2675	2252	2498
+kde-frameworks/baloo-6.32.0	same	146	74	6	4052	3855	3951	3871
+kde-frameworks/bluez-qt-6.32.0	same	114	47	3	3523	3537	3334	2698
+kde-frameworks/frameworkintegration-6.32.0	same	8	0	0	21	16		
+kde-frameworks/karchive-6.32.0	same	18	7	1	2625	4903	3363	2546
+kde-frameworks/kauth-6.32.0	same	23	9	1	4147	2904	4502	2176
+kde-frameworks/kbookmarks-6.32.0	same	17	11	2	3264	4354	2206	3892
+kde-frameworks/kcmutils-6.32.0	same	53	9	2	2188	2201	2190	1959
+kde-frameworks/kcodecs-6.32.0	same	35	11	1	1705	1708	1748	1726
+kde-frameworks/kcolorscheme-6.32.0	same	7	4	1	1871	1873	1909	2300
+kde-frameworks/kcompletion-6.32.0	same	12	8	1	1848	1769	1714	1726
+kde-frameworks/kconfig-6.32.0	same	49	25	3	2640	1983	1999	2053
+kde-frameworks/kconfigwidgets-6.32.0	same	18	15	1	4229	4046	2803	2566
+kde-frameworks/kcontacts-6.32.0	same	47	39	1	1973	2341	2632	2383
+kde-frameworks/kcoreaddons-6.32.0-r1	same	60	40	2	1903	1905	2625	2223
+kde-frameworks/kcrash-6.32.0	same	6	0	0	17	13		
+kde-frameworks/kdbusaddons-6.32.0	same	12	0	0	147	144		
+kde-frameworks/kdeclarative-6.32.0	same	45	5	1	1728	1910	1762	1751
+kde-frameworks/kded-6.32.0	same	4	0	0	17	23		
+kde-frameworks/kdesu-6.32.0	same	16	0	0	281	252		
+kde-frameworks/kdnssd-6.32.0	same	17	8	1	4130	2586	4106	2676
+kde-frameworks/kdoctools-6.32.0	same	16	0	0	20	16		
+kde-frameworks/kfilemetadata-6.32.0	same	61	14	1	3171	3481	2720	2287
+kde-frameworks/kglobalaccel-6.32.0	same	8	0	0	18	15		
+kde-frameworks/kguiaddons-6.32.0	same	47	22	1	2076	2711	2127	1976
+kde-frameworks/kholidays-6.32.0	same	23	10	1	3513	4769	3546	4332
+kde-frameworks/ki18n-6.32.0-r1	same	41	0	0	233	222		
+kde-frameworks/kiconthemes-6.32.0	same	22	5	1	3305	2699	3074	4952
+kde-frameworks/kidletime-6.32.0	same	14	0	0	25	23		
+kde-frameworks/kimageformats-6.32.0	same	60	4	1	2286	3483	3181	2676
+kde-frameworks/kio-6.32.0-r1	same	272	121	5	4561	4690	5040	4434
+kde-frameworks/kirigami-6.32.0-r1	same	269	30	3	2812	3967	4274	3754
+kde-frameworks/kitemmodels-6.32.0	same	20	10	1	3057	3060	3267	4041
+kde-frameworks/kitemviews-6.32.0	same	12	9	1	1947	1915	1894	1903
+kde-frameworks/kjobwidgets-6.32.0	same	19	6	1	2694	4227	3602	2602
+kde-frameworks/knewstuff-6.32.0	same	93	38	3	2313	2489	4055	3009
+kde-frameworks/knotifications-6.32.0	same	18	6	1	3016	3600	4944	3416
+kde-frameworks/knotifyconfig-6.32.0	same	6	4	1	1028	1067	1074	1092
+kde-frameworks/kpackage-6.32.0	same	12	0	0	17	17		
+kde-frameworks/kparts-6.32.0	same	18	15	1	4389	3684	2982	4157
+kde-frameworks/kpeople-6.32.0	same	40	27	4	2986	3167	3104	2880
+kde-frameworks/kpty-6.32.0	same	5	0	0	15	15		
+kde-frameworks/kquickcharts-6.32.0	same	50	27	2	2214	2336	2661	2344
+kde-frameworks/krunner-6.32.0	same	11	9	1	1863	1857	1895	1894
+kde-frameworks/kservice-6.32.0	same	27	19	1	2923	5559	2280	1992
+kde-frameworks/kstatusnotifieritem-6.32.0	same	15	4	1	4506	2381	2171	2283
+kde-frameworks/ksvg-6.32.0	same	15	8	2	4716	2681	2844	7111
+kde-frameworks/ktexteditor-6.32.0-r1	same	164	142	1	2998	2835	2498	2505
+kde-frameworks/ktextwidgets-6.32.0	same	11	8	1	1799	1814	1800	1830
+kde-frameworks/kunitconversion-6.32.0	same	32	30	1	2039	2235	2065	1981
+kde-frameworks/kwallet-6.32.0	same	5	0	0	36	19		
+kde-frameworks/kwallet-runtime-6.32.0	same	61	0	0	205	187		
+kde-frameworks/kwidgetsaddons-6.32.0	same	92	85	1	2561	3216	3593	2530
+kde-frameworks/kwindowsystem-6.32.0	same	55	12	2	2378	2288	2034	1907
+kde-frameworks/kxmlgui-6.32.0	same	39	29	1	2068	2146	2067	2914
+kde-frameworks/modemmanager-qt-6.32.0	same	86	84	2	3274	3255	3068	2964
+kde-frameworks/networkmanager-qt-6.32.0	same	256	0	0	2529	2317	403	428
+kde-frameworks/prison-6.32.0	same	34	11	1	1723	2849	2936	2003
+kde-frameworks/purpose-6.32.0	same	73	9	2	2630	2314	2550	2508
+kde-frameworks/qqc2-desktop-style-6.32.0	same	88	0	0	294	299		
+kde-frameworks/solid-6.32.0	same	104	84	1	2093	2148	3803	2778
+kde-frameworks/sonnet-6.32.0	same	38	14	2	1771	1777	1770	1740
+kde-frameworks/syntax-highlighting-6.32.0-r1	same	37	20	1	3244	4164	3917	2858
+kde-frameworks/threadweaver-6.32.0-r1	same	33	18	1	1670	2550	1819	2288
+kde-misc/kdeconnect-26.08.3-r1	same	279	31	3	2255	2320	3990	3796
+kde-misc/kio-fuse-5.1.1	same	5	0	0	200	223		
+kde-plasma/aurorae-6.7.6	same	31	9	2	3978	3729	4533	4700
+kde-plasma/bluedevil-6.7.6	same	79	27	4	3491	2656	2786	2710
+kde-plasma/breeze-6.7.6	same	71	30	1	3071	3743	2912	2621
+kde-plasma/discover-6.7.6	same	95	48	3	3574	3265	2510	2528
+kde-plasma/drkonqi-6.7.6	same	108	53	4	3689	3809	2816	2748
+kde-plasma/flatpak-kcm-6.7.6	same	13	0	0	644	323		
+kde-plasma/kactivitymanagerd-6.7.6	same	44	5	1	4553	3301	3806	3177
+kde-plasma/kde-cli-tools-6.7.6	same	20	0	0	23	23		
+kde-plasma/kdecoration-6.7.6	same	12	7	1	1905	1905	1897	1878
+kde-plasma/kde-gtk-config-6.7.6	same	35	12	2	2876	3335	2489	2138
+kde-plasma/kdeplasma-addons-6.7.6	same	360	40	6	2761	2739	2961	2551
+kde-plasma/kdesu-gui-6.7.6	same	3	0	0	18	24		
+kde-plasma/keditfiletype-6.7.6	same	17	10	1	1910	2004	1898	1851
+kde-plasma/kglobalacceld-6.7.6	same	15	5	1	1814	1769	1792	1746
+kde-plasma/kinfocenter-6.7.6	same	102	12	1	2242	2210	2500	2105
+kde-plasma/kmenuedit-6.7.6	same	14	6	1	2470	4733	5277	1987
+kde-plasma/knighttime-6.7.6	same	14	0	0	274	237		
+kde-plasma/kpipewire-6.7.6	same	43	0	0	244	266		
+kde-plasma/krdp-6.7.6	same	32	8	1	2035	2345	2009	1962
+kde-plasma/kscreen-6.7.6	same	58	0	0	214	193		
+kde-plasma/kscreenlocker-6.7.6	same	36	6	1	2716	2610	2192	2252
+kde-plasma/ksshaskpass-6.7.6	same	2	0	0	15	19		
+kde-plasma/ksystemstats-6.7.6	same	56	11	2	3262	2244	2406	2237
+kde-plasma/kwayland-6.7.6	same	51	23	1	2089	2817	2556	2121
+kde-plasma/kwin-6.7.6-r1	same	993	54	7	7050	6344	5925	4883
+kde-plasma/kwrited-6.7.6	same	2	0	0	17	21		
+kde-plasma/layer-shell-qt-6.7.6	same	16	0	0	31	26		
+kde-plasma/libkscreen-6.7.6	same	61	14	2	2357	2351	3149	2772
+kde-plasma/libksysguard-6.7.6	same	95	30	4	2566	2928	3071	2951
+kde-plasma/libplasma-6.7.6	same	181	6	1	3074	3135	2230	2160
+kde-plasma/milou-6.7.6	same	19	0	0	28	33		
+kde-plasma/plasma5support-6.7.6	same	96	19	3	3592	2892	2303	2259
+kde-plasma/plasma-activities-6.7.6	same	27	0	0	21	17		
+kde-plasma/plasma-activities-stats-6.7.6-r1	same	14	7	1	5910	3257	1793	1801
+kde-plasma/plasma-browser-integration-6.7.6	same	23	10	1	2964	4797	2543	4308
+kde-plasma/plasma-desktop-6.7.6	same	520	60	9	7218	6071	5676	4540
+kde-plasma/plasma-disks-6.7.6	same	24	9	1	4383	2697	2548	2373
+kde-plasma/plasma-firewall-6.7.6	same	24	9	1	3231	4300	2529	4296
+kde-plasma/plasma-integration-6.7.6	same	56	14	2	2010	2054	2474	2483
+kde-plasma/plasma-nm-6.7.6	same	178	36	6	3849	2762	2498	2555
+kde-plasma/plasma-pa-6.7.6	same	70	24	2	3129	2693	3078	2692
+kde-plasma/plasma-systemmonitor-6.7.6	same	68	10	2	2470	3068	2715	2214
+kde-plasma/plasma-thunderbolt-6.7.6	same	17	0	0	40	54		
+kde-plasma/plasma-vault-6.7.6	same	33	24	1	2334	2345	2179	1971
+kde-plasma/plasma-welcome-6.7.6	same	75	0	0	292	266		
+kde-plasma/plasma-workspace-6.7.6-r1	same	1190	186	21	26919	17222	18026	23042
+kde-plasma/plymouth-kcm-6.7.6	same	7	0	0	22	21		
+kde-plasma/polkit-kde-agent-6.7.6	same	7	0	0	17	16		
+kde-plasma/powerdevil-6.7.6	same	153	24	4	3569	3495	3726	2425
+kde-plasma/print-manager-6.7.6	same	61	17	2	2040	1972	2574	2731
+kde-plasma/qqc2-breeze-style-6.7.6	same	103	0	0	164	160		
+kde-plasma/sddm-kcm-6.7.6	same	14	0	0	21	15		
+kde-plasma/spectacle-6.7.6	same	115	14	1	2009	1997	2092	3612
+kde-plasma/systemsettings-6.7.6	same	25	6	1	1835	3799	1672	2805
+kde-plasma/xdg-desktop-portal-kde-6.7.6	same	127	34	2	4426	3046	2706	2756
+llvm-core/clang-22.1.8	same	2730	0	0	7996	7982	7311	2408
+llvm-core/clang-23.1.6-r1	configure failed
+llvm-core/lld-23.1.6	same	119	0	0	2253	2759	492	494
+llvm-core/llvm-22.1.8	same	8089	0	0	14988	2743		
+llvm-core/llvm-23.1.6	same	8357	0	0	16052	4140		
+llvm-runtimes/compiler-rt-sanitizers-22.1.8	same	0	0	0	30	29		
+llvm-runtimes/compiler-rt-sanitizers-23.1.6	same	0	0	0	28	21		
+media-gfx/digikam-9.1.0	same	2361	1046	30	40116	40037	26046	16558
+media-gfx/enblend-4.2.0_p20240424-r1	same	36	0	0	176	170		
+media-gfx/exiv2-0.28.9	same	86	0	0	58	44		
+media-gfx/gimp-3.2.8	same	10	0	0	56	46		
+media-gfx/graphite2-1.3.14_p20210810-r5	same	62	0	0	22	14		
+media-gfx/hugin-2026.0.0	same	224	5	1	586	536	498	486
+media-gfx/inkscape-1.4.4-r1	same	1061	5	1	8628	5813	3902	3067
+media-gfx/kio-ps-thumbnailer-26.08.3	same	4	0	0	19	23		
+media-gfx/kio-raw-thumbnailer-26.08.3	same	2	0	0	17	20		
+media-gfx/skanpage-26.08.3	same	20	10	1	2005	2205	2039	4176
+media-libs/assimp-6.0.2	same	229	0	0	78	57		
+media-libs/gexiv2-0.14.7-r2	same	11	0	0	128	125		
+media-libs/glu-9.0.3	same	146	10	2	218	208	201	195
+media-libs/gst-plugins-bad-1.26.11	same	16	0	0	79	70		
+media-libs/kcolorpicker-0.3.1-r1	same	11	6	1	1338	1347	1322	1313
+media-libs/kimageannotator-0.7.2	same	175	150	1	1967	2023	1815	2043
+media-libs/kquickimageeditor-0.7.0.1	same	42	12	1	2325	2413	2466	3270
+media-libs/ksanecore-26.08.3	same	23	0	0	32	42		
+media-libs/lensfun-0.3.4-r1	same	15	0	0	17	16		
+media-libs/libaom-3.14.1	same	32	0	0	36	25		
+media-libs/libde265-1.1.3	same	41	0	0	28	29		
+media-libs/libheif-1.23.7	same	132	0	0	52	42		
+media-libs/libjxl-0.13.0	same	232	0	0	29	26		
+media-libs/libplacebo-7.387.0	same	1	0	0	17	12		
+media-libs/libv4l-1.32.0-r1	same	84	0	0	20	16		
+media-libs/mesa-26.2.7	same	300	0	0	549	378		
+media-libs/mlt-7.42.0	same	227	104	3	2807	2952	2952	2199
+media-libs/opencv-4.12.0-r1	same	1012	0	0	774	431		
+media-libs/openexr-3.3.3	same	121	0	0	200	186		
+media-libs/opentimelineio-0.18.1	same	36	31	1	528	532	522	523
+media-libs/portsmf-239-r1	same	8	0	0	14	15		
+media-libs/pulseaudio-qt-1.9.0	same	24	0	0	2178	1911	187	193
+media-libs/rubberband-4.0.0-r1	same	35	0	0	19	14		
+media-libs/shaderc-2026.4	same	18	7	1	1144	1223	1052	1308
+media-libs/suil-0.10.22-r2	same	1	0	0	14	10		
+media-libs/taglib-2.3.2-r1	same	148	26	1	544	474	484	474
+media-libs/vigra-1.12.2	same	36	0	0	51	36		
+media-libs/webrtc-audio-processing-2.1	same	212	0	0	215	220		
+media-libs/x265-4.3	same	190	0	0	240	192		
+media-libs/zxing-cpp-2.3.0-r1	same	107	57	2	1114	1067	822	732
+media-plugins/calf-0.90.8	same	25	0	0	15	13		
+media-plugins/frei0r-plugins-2.4.1-r1	same	63	0	0	24	21		
+media-plugins/mda-lv2-1.2.10-r1	same	72	0	0	12	11		
+media-sound/audacity-3.7.7	same	871	0	0	96	95		
+media-sound/easyeffects-8.3.0	same	224	23	1	3337	3373	2240	1976
+media-sound/fluidsynth-2.6.4	same	37	0	0	52	45		
+media-video/obs-studio-33.0.2	same	269	24	2	2608	2696	2736	2835
+net-misc/freerdp-3.32.1	same	49	4	1	406	386	405	381
+sci-libs/flann-1.9.2_p20221027-r2	same	8	0	0	14	13		
+sci-libs/hdf5-2.2.0	same	32	31	1	324	355	579	483
+sys-auth/polkit-qt-0.201.1	same	16	0	0	2047	2048	360	298
+sys-block/partitionmanager-26.08.3	same	45	12	1	1621	1681	1703	1414
+sys-libs/kpmcore-26.08.3	same	141	131	3	2293	2599	2220	2503
+sys-process/btop-1.4.7	same	12	0	0	21	21		
+x11-libs/vte-0.84.1	same	101	0	0	58	50		
+x11-misc/shared-mime-info-2.5.1	same	1	0	0	18	15		
+x11-misc/xsettingsd-1.0.4	same	8	5	1	302	314	309	293

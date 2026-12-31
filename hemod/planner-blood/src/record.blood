@@ -1,0 +1,396 @@
+namespace hemod_plan
+
+/// The lock in a package's record: everything the comparison of that package
+/// holds for. Paths in the work directory start with `WORK`, because a package is
+/// compared in another directory than it is installed from.
+pub struct Lock {
+    /// The first line of `clang++ --version`.
+    pub compiler: str,
+    /// `SUM PATH` of Clang and its libraries. A new revision of the package has the same version.
+    pub programs: Vec<str> = [],
+    pub pchs: Vec<Pch> = [],
+    /// `SUM PATH` of everything else that the compiles with a PCH read, and that is
+    /// there before the build.
+    pub read: Vec<str> = [],
+    /// The same for what the build makes. The planner can't check these. hemocc++ does,
+    /// with the checksums in `Pch.reads`. The list is for the hook, to say what changed.
+    pub made: Vec<str> = [],
+}
+
+pub struct Pch {
+    /// Why this PCH isn't used after all, or empty.
+    pub unused: str = "",
+    /// Clang's own arguments, with those from its configuration files.
+    pub args: str,
+    /// The headers it is made of, in order.
+    pub headers: Vec<str>,
+    pub sources: Vec<str>,
+    /// For each source, the checksum of all that its compile read, from `hemod-key
+    /// --reads`. Empty if this PCH isn't used.
+    pub reads: Vec<str> = [],
+    /// `SUM PATH` of every file in it.
+    pub files: Vec<str> = [],
+}
+
+@derive(std.Show)
+pub enum RecordError { Bad { why: str } }
+
+/// Records in another format are never accepted. Also raise this if a PCH is made or used
+/// in another way, because what was compared doesn't hold for that.
+const FORMAT: str = "2"
+const SUM: u64 = 64
+/// The work directory in a file's contents. No source has this by itself.
+const MARK: str = "\u{0}WORK\u{0}"
+
+pub fn path_of(line: str) -> str { line[SUM + 1..line.len()].clone() }
+
+/// The work directory, as given and with links resolved.
+pub struct Work { pub given: str, pub real: str }
+
+/// `text` with every form of the work directory replaced.
+pub fn Work.hide(w: Work, text: str) -> str {
+    // One can be the end of the other, so the longer one goes first.
+    let (a, b) = if w.given.len() > w.real.len() { (w.given.clone(), w.real.clone()) } else { (w.real.clone(), w.given.clone()) }
+    text.replace(a, "WORK").replace(b, "WORK")
+}
+
+/// Where a path from a record is now.
+pub fn Work.show(w: Work, path: str) -> str { if path.starts_with("WORK/") { "${w.given}${path[4..path.len()]}" } else { path.clone() } }
+
+pub fn Work.has(w: Work, path: str) -> bool { is_inside(path, w.given) || is_inside(path, w.real) }
+
+fn replace_bytes(data: [u8], old: [u8], new: [u8]) -> Vec<u8> {
+    let out = std.bytes.Bytes.new()
+    let at: u64 = 0
+    while at < data.len() {
+        let next = std.bytes.find(data, at, data.len(), old)
+        out.push_bytes(data[at..next])
+        if next < data.len() { out.push_bytes(new) }
+        at = std.num.min(next + old.len(), data.len())
+    }
+    std.bytes.Bytes.into_vec(move out)
+}
+
+/// `SUM PATH` for each file, from the output of `sha256sum`.
+pub fn sums_of(output: str) -> Vec<str> { [l.replace("  ", " ") for l in output.lines() if l.len() > SUM + 2] }
+
+/// `SUM PATH` for a file, or `.None` if it can't be read. Files that `configure`
+/// wrote may contain the work directory, which isn't a difference.
+pub fn Work.sum(w: Work, path: str) -> Option<str> needs { std.sys.Fs } {
+    if path.contains("\n") { return .None }
+    let data = try { std.sys.Fs.read(path)? } catch { std.sys.IoError { .. } => { return .None } }
+    if w.has(path) {
+        let (a, b) = if w.given.len() > w.real.len() { (w.given.clone(), w.real.clone()) } else { (w.real.clone(), w.given.clone()) }
+        data = replace_bytes(data.view_of(), a, MARK)
+        data = replace_bytes(data.view_of(), b, MARK)
+    }
+    let line = ""
+    let digest = std.crypto.sha256(data.view_of())
+    std.enc.push_hex(mut line, digest, 32)
+    line.push(" ${if w.has(path) { w.hide(path) } else { path.clone() }}")
+    .Some(line)
+}
+
+/// The arguments of Clang's own `-cc1` command, from the output of `-###`. This is
+/// the only place that shows what `/etc/clang` adds and what `-march=native` means.
+/// Left out is what differs in every build and doesn't change the result: names of
+/// the source and the object, colours, and the date for `__DATE__`, which no compile
+/// with a PCH uses.
+pub fn Work.args_of(w: Work, output: str) -> Option<Vec<str>> {
+    let line = cc1_line(output) ?? return .None
+    let words = try { split(line.trim())? } catch { SplitError.Shell { .. } | SplitError.Unterminated { .. } => { return .None } }
+    let kept: Vec<str> = []
+    let i: u64 = 1
+    while i + 1 < words.len() { // the last one is the source
+        match words[i] {
+            "-o" | "-main-file-name" | "-source-date-epoch" | "-ferror-limit" => { i += 1 },
+            "-fcolor-diagnostics" | "-fno-color-diagnostics" => {},
+            _ => if !words[i].starts_with("-fmessage-length=") { kept.push(w.hide(words[i])) },
+        }
+        i += 1
+    }
+    .Some(kept)
+}
+
+/// One line, from which the words can be told apart again.
+pub fn one_line(words: Vec<str>) -> str {
+    let safe: Vec<str> = [x.replace("\\", "\\\\").replace("\n", "\\n").replace(" ", "\\ ") for x in words]
+    std.text.join(safe, " ")
+}
+
+fn cc1_line(output: str) -> Option<str> {
+    for l in output.lines() { if l.contains(" \"-cc1\" ") { return .Some(l.clone()) } }
+    .None
+}
+
+/// Clang's version and its program, from the output of `-###`.
+pub fn compiler_of(output: str) -> Option<(str, str)> {
+    let line = cc1_line(output) ?? return .None
+    let words = try { split(line.trim())? } catch { SplitError.Shell { .. } | SplitError.Unterminated { .. } => { return .None } }
+    for l in output.lines() { if l.contains("clang version ") { return .Some((l.trim().clone(), words[0].clone())) } }
+    .None
+}
+
+/// Clang's own libraries, from the output of `ldd`. The program itself is tiny.
+pub fn libraries(ldd: str) -> Vec<str> {
+    let found: Vec<str> = []
+    for l in ldd.lines() {
+        let at = l.find(" => /") ?? continue
+        let name = l[0..at].trim().clone()
+        if !name.starts_with("libclang") && !name.starts_with("libLLVM") { continue }
+        let path = l[at + 4..l.len()].clone()
+        found.push(std.path.normalize(path[0..path.rfind(" (") ?? path.len()].clone()))
+    }
+    found.sort()
+    found
+}
+
+/// The files in a dependency list that Clang wrote for make, as in `x.pch: a b\ c`.
+pub fn dependencies(text: str, dir: str) -> Vec<str> {
+    let b: [u8] = text
+    let all = Set.new<str>()
+    let cur = std.bytes.Bytes.new()
+    let after = false // the target comes first
+    let i: u64 = 0
+    while i <= b.len() {
+        let c: u8 = if i < b.len() { b[i] } else { '\n' }
+        let next: u8 = if i + 1 < b.len() { b[i + 1] } else { 0u8 }
+        if c == '\\' && next == '\n' {
+            i += 2
+        } else if (c == '\\' && (next == ' ' || next == '#')) || (c == '$' && next == '$') {
+            cur.push_byte(next)
+            i += 2
+        } else {
+            if c == ' ' || c == '\n' {
+                let word = cur.to_str() ?? "\n" // no such file, so it can't be missed
+                if after && !word.is_empty() { let _ = all.insert(from_dir(dir, word)) }
+                if word.ends_with(":") { after = true }
+                cur.clear()
+            } else {
+                cur.push_byte(c)
+            }
+            i += 1
+        }
+    }
+    let files: Vec<str> = [f.clone() for f in all.items_view()]
+    files.sort()
+    files
+}
+
+/// What the compile of each object read, from `ninja -t deps` of a finished build, by
+/// `DIR<newline>OBJECT`. A line `build-dir DIR` comes before the output for each
+/// directory. Going by the sources wouldn't do: CMake's own steps read them too, and two
+/// targets can compile the same one with other headers.
+pub fn files_read(deps: str) -> Map<str, Vec<str>> {
+    let found: Map<str, Vec<str>> = Map.new()
+    let dir = "/"
+    let of = ""
+    for line in deps.lines() {
+        if line.starts_with("    ") {
+            let file = from_dir(dir, line[4..line.len()].clone())
+            if !of.is_empty() { let _ = found.update_or_insert_str(of, { => [file.clone()] }) { mut v => v.push(file.clone()) } }
+        } else if line.starts_with("build-dir ") {
+            dir = line[10..line.len()].clone()
+            of = ""
+        } else {
+            // Not an entry that Ninja calls stale: the object is newer than the list.
+            let end = line.find(": #deps ") ?? 0
+            of = if line.ends_with("(VALID)") { "$dir\n${line[0..end]}" } else { "" }
+        }
+    }
+    found
+}
+
+fn entry(name: str, value: str) -> str {
+    let line = name.clone()
+    while line.len() < 11 { line.push(" ") }
+    line.push(value)
+    line.push("\n")
+    line
+}
+
+pub fn Lock.render(l: Lock) -> str {
+    let s = entry("compiler", l.compiler)
+    for p in l.programs { s.push(entry("program", p)) }
+    let blocks: Vec<str> = []
+    for p in l.pchs {
+        let b = entry("pch", if p.unused.is_empty() { "${p.sources.len()} sources, ${p.headers.len()} headers, ${p.files.len()} files" } else { "unused: ${p.unused}" })
+        b.push(entry("args", p.args))
+        for h in p.headers { b.push(entry("header", h)) }
+        for i in 0..p.sources.len() { b.push(entry("source", "${if i < p.reads.len() { p.reads[i].clone() } else { "-" }} ${p.sources[i]}")) }
+        for f in p.files { b.push(entry("file", f)) }
+        blocks.push(b)
+    }
+    blocks.sort()
+    for b in blocks { s.push(b) }
+    for f in l.read { s.push(entry("read", f)) }
+    for f in l.made { s.push(entry("made", f)) }
+    "${entry("lock", FORMAT)}$s${entry("end", "${s.lines().len()}")}"
+}
+
+/// Reads the lock from a record. What comes before it is for people.
+pub fn Lock.parse(text: str) -> Lock fails { RecordError } {
+    let lines = text.lines()
+    let from: u64 = 0
+    while from < lines.len() && !lines[from].starts_with("lock ") { from += 1 }
+    if from == lines.len() { fail RecordError.Bad { why: "the record has no lock" } }
+    if lines[from] != "lock       $FORMAT" { fail RecordError.Bad { why: "the record was made by another version of hemod" } }
+    let l = Lock { compiler: "" }
+    for i in from + 1..lines.len() {
+        let line: view str = lines[i]
+        if line.len() < 12 || line.byte(10) != ' ' { fail RecordError.Bad { why: "line ${i + 1} of the record is damaged" } }
+        let value = line[11..line.len()].clone()
+        let name = line[0..11].trim().clone()
+        let is_sum = value.len() > SUM + 1 && value.byte(SUM) == ' '
+        let ok = match name {
+            "compiler" => { l.compiler = value.clone(); true },
+            "program" => { l.programs.push(value.clone()); is_sum },
+            "read" => { l.read.push(value.clone()); is_sum },
+            "made" => { l.made.push(value.clone()); is_sum },
+            "pch" => {
+                l.pchs.push(Pch { unused: if value.starts_with("unused: ") { value[8..value.len()].clone() } else { "" }, args: "", headers: [], sources: [] })
+                true
+            },
+            "end" => {
+                if value != "${i - from - 1}" || i + 1 != lines.len() { fail RecordError.Bad { why: "the record isn't complete" } }
+                return l
+            },
+            _ => {
+                if l.pchs.is_empty() { fail RecordError.Bad { why: "line ${i + 1} of the record is damaged" } }
+                let p = l.pchs.len() - 1
+                match name {
+                    "args" => { l.pchs[p].args = value.clone(); true },
+                    "header" => { l.pchs[p].headers.push(value.clone()); true },
+                    "source" => if is_sum && !value.starts_with("- ") {
+                        l.pchs[p].sources.push(path_of(value))
+                        l.pchs[p].reads.push(value[0..SUM].clone())
+                        l.pchs[p].unused.is_empty()
+                    } else { // no compile uses this PCH
+                        l.pchs[p].sources.push(value[std.num.min(2, value.len())..value.len()].clone())
+                        value.starts_with("- ") && !l.pchs[p].unused.is_empty()
+                    },
+                    "file" => { l.pchs[p].files.push(value.clone()); is_sum },
+                    _ => false,
+                }
+            },
+        }
+        if !ok { fail RecordError.Bad { why: "line ${i + 1} of the record is damaged" } }
+    }
+    fail RecordError.Bad { why: "the record isn't complete" }
+}
+
+fn has(list: Vec<str>, x: str) -> bool { list.view_of().any { y => y == x } }
+
+/// What is new and what is gone, in a few words, or empty if it is the same.
+fn changes(what: str, old: Vec<str>, new: Vec<str>) -> str {
+    let more: Vec<str> = [x.clone() for x in new if !has(old, x)]
+    let less: Vec<str> = [x.clone() for x in old if !has(new, x)]
+    let parts: Vec<str> = []
+    if !more.is_empty() { parts.push("new: ${few(more)}") }
+    if !less.is_empty() { parts.push("gone: ${few(less)}") }
+    if parts.is_empty() && old != new { parts.push("in another order") }
+    if parts.is_empty() { "" } else { "other $what (${std.text.join(parts, "; ")})" }
+}
+
+fn few(list: Vec<str>) -> str {
+    let some: Vec<str> = [list[i].clone() for i in 0..std.num.min(list.len(), 3)]
+    if list.len() > 3 { some.push("and ${list.len() - 3} more") }
+    std.text.join(some, ", ")
+}
+
+fn Pch.changes(old: Pch, new: Pch) -> Vec<str> {
+    let all = [changes("flags", old.args.split(" "), new.args.split(" ")), changes("headers in a PCH", old.headers, new.headers), changes("sources that use a PCH", old.sources, new.sources)]
+    [x.clone() for x in all if !x.is_empty()]
+}
+
+pub struct Match {
+    /// For each PCH of the plan, the one in the record.
+    pub of: Vec<u64> = [],
+    /// What is different.
+    pub reasons: Vec<str> = [],
+}
+
+/// Finds each planned PCH in the record. `limited` is how many the limit for memory
+/// or jobs left out of the plan. Only those may be missing.
+pub fn Lock.match_plan(l: Lock, planned: Vec<Pch>, limited: u64) -> Match {
+    let m = Match { of: Vec.filled<u64>(planned.len(), std.u64.MAX) }
+    let taken: Vec<bool> = Vec.filled<bool>(l.pchs.len(), false)
+    for i in 0..planned.len() {
+        for k in 0..l.pchs.len() {
+            if taken[k] || !l.pchs[k].changes(planned[i]).is_empty() { continue }
+            taken[k] = true
+            m.of[i] = k
+            break
+        }
+    }
+    for i in 0..planned.len() {
+        if m.of[i] != std.u64.MAX { continue }
+        // Compare it with the one that has the least differences.
+        let best = std.u64.MAX
+        let least: u64 = 3
+        for k in 0..l.pchs.len() {
+            let n = l.pchs[k].changes(planned[i]).len()
+            if !taken[k] && n < least {
+                best = k
+                least = n
+            }
+        }
+        if best == std.u64.MAX {
+            m.reasons.push("a PCH that the record doesn't have, for ${few(planned[i].sources)}")
+        } else {
+            taken[best] = true
+            for r in l.pchs[best].changes(planned[i]) { m.reasons.push(r.clone()) }
+        }
+    }
+    let missing: Vec<str> = []
+    for k in 0..l.pchs.len() { if !taken[k] { missing.push(few(l.pchs[k].sources)) } }
+    if missing.len() > limited { for x in missing { m.reasons.push("no PCH any more for $x") } }
+    m
+}
+
+/// The checksum of what the compile of this source read when it was compared.
+pub fn Pch.reads_of(p: Pch, source: str) -> str {
+    for i in 0..std.num.min(p.sources.len(), p.reads.len()) { if p.sources[i] == source { return p.reads[i].clone() } }
+    "-" // only without a record
+}
+
+/// What is different about the files in a PCH, now that Clang has read them.
+pub fn Pch.changed_files(old: Pch, now: Vec<str>) -> Vec<str> {
+    let was = Set.new<str>()
+    for f in old.files { let _ = was.insert(path_of(f)) }
+    let reasons: Vec<str> = []
+    let is = Set.new<str>()
+    for f in now {
+        let path = path_of(f)
+        if !was.contains(path) { reasons.push("$path is new in a PCH") } else if !has(old.files, f) { reasons.push("$path changed") }
+        let _ = is.insert(path)
+    }
+    for f in old.files { if !is.contains(path_of(f)) { reasons.push("${path_of(f)} is no longer in a PCH") } }
+    reasons
+}
+
+/// Which of the recorded files are different now.
+pub fn Lock.changed_files(l: Lock, w: Work) -> Vec<str> needs { std.sys.Fs } {
+    let seen = Set.new<str>()
+    let reasons: Vec<str> = []
+    let lists: Vec<Vec<str>> = [p.files.clone() for p in l.pchs]
+    lists.push(l.read.clone())
+    for list in lists {
+        for f in list {
+            if !seen.insert(f.clone()) { continue }
+            let path = w.show(path_of(f))
+            match w.sum(path) {
+                .Some(now) => if now != f { reasons.push("${path_of(f)} changed") },
+                .None => reasons.push("${path_of(f)} is gone"),
+            }
+        }
+    }
+    reasons
+}
+
+/// Is Clang the same program, down to the byte?
+pub fn Lock.changed_programs(l: Lock, programs: Vec<str>) -> Vec<str> {
+    if programs == l.programs { return [] }
+    if programs.is_empty() { return ["Clang's own files can't be read"] }
+    ["another build of Clang with the same version (${few([path_of(p) for p in programs if !has(l.programs, p)])})"]
+}

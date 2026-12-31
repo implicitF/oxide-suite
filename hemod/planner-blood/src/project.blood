@@ -1,0 +1,324 @@
+namespace hemod_plan
+
+/// An include that leads to another file of the project.
+@derive(Copy)
+pub struct Edge { pub to: u64, pub plain: bool, pub braced: bool, pub at: u64 }
+
+/// An include of anything else. `known` is false for `"NAME"` that isn't in the
+/// project: a system header, or one the build has yet to make.
+pub struct Outside { pub name: str, pub known: bool, pub plain: bool, pub braced: bool, pub at: u64 }
+
+/// One file of the project.
+pub struct Node {
+    pub path: str,
+    pub edges: Vec<Edge> = [],
+    pub outside: Vec<Outside> = [],
+    /// Every macro it sets, its include guard too.
+    pub macros: Vec<str> = [],
+    /// Where the first macro is that isn't an include guard.
+    pub first_macro: u64 = std.u64.MAX,
+    /// Every macro it tests.
+    pub tests: Vec<str> = [],
+    pub odd: bool = false,
+    /// Has a pragma that can change the code after it.
+    pub pragma: bool = false,
+    /// Uses the time of the build. ccache would keep the first one.
+    pub timed: bool = false,
+    /// Includes a `config*.h`.
+    pub config: bool = false,
+    /// Includes a file that the build makes, so its macros aren't known yet.
+    pub later: bool = false,
+    /// Includes something from outside, itself or through other files.
+    pub reaches: bool = false,
+    /// Does that inside `{ }`.
+    pub nested: bool = false,
+}
+
+/// The project's files, as one group of compiles sees them.
+pub struct Project {
+    /// The package's work directory, as given and with links resolved.
+    pub work: str,
+    pub real_work: str,
+    /// The group's include directories in the order Clang searches them: for
+    /// `"NAME"` only, for both, and after the system's own directories.
+    pub quote_dirs: Vec<str> = [],
+    pub angle_dirs: Vec<str> = [],
+    pub after_dirs: Vec<str> = [],
+    /// The group's flags without those directories.
+    pub system_flags: Vec<str> = [],
+    /// Paths and names of everything the build makes.
+    pub made: Set<str> = Set.new(),
+    pub nodes: Vec<Node> = [],
+    pub ids: Map<str, u64> = Map.new(),
+}
+
+/// What was read from disk. Groups share it.
+pub struct Cache {
+    pub files: Map<str, bool> = Map.new(),
+}
+
+pub fn is_inside(p: str, dir: str) -> bool { p == dir || (p.starts_with(dir) && p.len() > dir.len() && p.byte(dir.len()) == '/') }
+
+pub fn Project.owns(p: Project, path: str) -> bool {
+    !path.starts_with("/") || is_inside(path, p.work) || is_inside(path, p.real_work)
+}
+
+/// `path` as seen from `dir`, without `.` and `..`.
+pub fn from_dir(dir: str, path: str) -> str {
+    std.path.normalize(if path.starts_with("/") { path.clone() } else { std.path.join(dir, path) })
+}
+
+/// Takes the include directories from a group's flags. Which options are allowed
+/// is up to `hemod-key`. This only has to find the directories.
+pub fn Project.add_dirs(mut p: Project, dir: str, flags: Vec<str>) {
+    let normal: Vec<str> = []
+    let system: Vec<str> = []
+    let i: u64 = 0
+    while i < flags.len() {
+        let first = i
+        let ours = false
+        for o in ["-iquote", "-isystem", "-idirafter", "-I"] {
+            if !flags[i].starts_with(o) { continue }
+            let value = flags[i][o.len()..flags[i].len()].clone()
+            if value.is_empty() && i + 1 < flags.len() {
+                i += 1
+                value = flags[i].clone()
+            }
+            let path = from_dir(dir, value)
+            ours = p.owns(path)
+            match o {
+                "-iquote" => p.quote_dirs.push(path),
+                "-I" => normal.push(path),
+                "-isystem" => system.push(path),
+                _ => p.after_dirs.push(path),
+            }
+            break
+        }
+        i += 1
+        if !ours { for f in flags[first..i] { p.system_flags.push(f.clone()) } }
+    }
+    // All -I come first, but one that is also given with -isystem doesn't count.
+    for d in normal { if !system.contains(d) { p.angle_dirs.push(d.clone()) } }
+    for d in system { p.angle_dirs.push(d.clone()) }
+}
+
+fn is_file(path: str, mut cache: Cache) -> bool needs { std.sys.Fs } {
+    if cache.files.lookup_str(path) is .Some(known) { return known }
+    let there = try { !(std.sys.Fs.stat(path)?.kind is std.sys.FileKind.Dir) } catch { std.sys.IoError { .. } => false }
+    cache.files.insert(path.clone(), there)
+    there
+}
+
+/// Where an include leads.
+enum Place {
+    /// To this file of the project.
+    Ours { path: str },
+    /// To a file somewhere else.
+    Elsewhere,
+    /// Not to a file in the group's own directories. Usually a system header.
+    Unknown,
+    /// To a file of the project, unless the system has one by that name.
+    Unsure,
+}
+
+fn Project.resolve(p: Project, name: str, quoted: bool, from: str, mut cache: Cache) -> Place needs { std.sys.Fs } {
+    let tries: Vec<str> = []
+    if quoted {
+        tries.push(from_dir(std.path.parent(from) ?? "/", name))
+        for d in p.quote_dirs { tries.push(from_dir(d, name)) }
+    }
+    for d in p.angle_dirs { tries.push(from_dir(d, name)) }
+    for path in tries {
+        if is_file(path, mut cache) { return if p.owns(path) { Place.Ours { path: path.clone() } } else { Place.Elsewhere } }
+    }
+    for d in p.after_dirs {
+        let path = from_dir(d, name)
+        if p.owns(path) && is_file(path, mut cache) { return Place.Unsure }
+    }
+    Place.Unknown
+}
+
+fn Project.intern(mut p: Project, path: str) -> u64 {
+    if p.ids.lookup_str(path) is .Some(n) { return n }
+    p.ids.insert(path.clone(), p.nodes.len())
+    p.nodes.push(Node { path: path.clone() })
+    p.nodes.len() - 1
+}
+
+/// Moc output, included at the end of a source file. It only includes that file's own headers again.
+fn is_moc(name: str) -> bool { name.ends_with(".moc") || (base(name).starts_with("moc_") && name.ends_with(".cpp")) }
+
+/// Probably made from a .ui file. Those only include Qt headers and set an include guard.
+fn is_ui(name: str) -> bool { base(name).starts_with("ui_") && name.ends_with(".h") }
+
+/// Is this `ui_*.h` one of the project's own headers after all?
+fn Project.has_own_ui(p: Project, name: str, quoted: bool, from: str, mut cache: Cache) -> bool needs { std.sys.Fs } {
+    if p.resolve(name, quoted, from, mut cache) is .Ours { path } { !path.contains("_autogen/") } else { false }
+}
+
+fn is_config(name: str) -> bool { base(name).starts_with("config") && name.ends_with(".h") }
+
+pub fn time_words() -> Set<str> {
+    let s = Set.new<str>()
+    for w in ["__DATE__", "__TIME__", "__TIMESTAMP__"] { let _ = s.insert(w.clone()) }
+    s
+}
+
+/// Any bytes as text. Only ASCII matters here.
+pub fn read_source(path: str) -> Option<str> needs { std.sys.Fs } {
+    try { .Some(std.sys.decode_utf8_lossy(std.sys.Fs.read(path)?)) } catch { std.sys.IoError { .. } => .None }
+}
+
+/// Reads the sources and every project file they include.
+pub fn Project.read(mut p: Project, sources: Vec<str>, mut cache: Cache) needs { std.sys.Fs } {
+    for s in sources { let _ = p.intern(s) }
+    let n: u64 = 0
+    while n < p.nodes.len() {
+        let path = p.nodes[n].path.clone()
+        let node = Node { path: path.clone() }
+        if read_source(path) is .Some(src) {
+            let hits = Set.new<str>()
+            words_in(src, time_words(), mut hits)
+            node.timed = !hits.is_empty()
+            let at: u64 = 0
+            for x in scan(src) {
+                match x.kind {
+                    .Odd => { node.odd = true },
+                    .Guard => node.macros.push(x.name.clone()),
+                    .Test => node.tests.push(x.name.clone()),
+                    .Pragma => {
+                        node.pragma = true
+                        node.first_macro = std.num.min(node.first_macro, at)
+                    },
+                    .Macro => {
+                        node.macros.push(x.name.clone())
+                        node.first_macro = std.num.min(node.first_macro, at)
+                    },
+                    .Angled | .Quoted => {
+                        if is_config(x.name) { node.config = true }
+                        if !is_moc(x.name) {
+                            let quoted = x.kind == Kind.Quoted
+                            // Whether such a file is there already depends on timing, so don't look.
+                            let made = p.made.contains(base(x.name))
+                            if made && !is_ui(x.name) { node.later = true }
+                            if made || (is_ui(x.name) && !p.has_own_ui(x.name, quoted, path, mut cache)) {
+                                node.outside.push(Outside { name: x.name.clone(), known: false, plain: x.plain, braced: x.braced, at })
+                            } else {
+                                let place = p.resolve(x.name, quoted, path, mut cache)
+                                if place is .Ours { path: f } {
+                                    node.edges.push(Edge { to: p.intern(f), plain: x.plain, braced: x.braced, at })
+                                } else {
+                                    if place is .Unsure { node.odd = true }
+                                    let known = !quoted || place is .Elsewhere
+                                    node.outside.push(Outside { name: x.name.clone(), known, plain: x.plain, braced: x.braced, at })
+                                }
+                            }
+                        }
+                    },
+                }
+                at += 1
+            }
+        } else {
+            node.odd = true
+        }
+        p.nodes[n] = move node
+        n += 1
+    }
+    p.finish()
+}
+
+/// Works out which files reach something outside the project.
+fn Project.finish(mut p: Project) {
+    for n in 0..p.nodes.len() { p.nodes[n].reaches = !p.nodes[n].outside.is_empty() }
+    let more = true
+    while more {
+        more = false
+        for n in 0..p.nodes.len() {
+            if p.nodes[n].reaches { continue }
+            for e in 0..p.nodes[n].edges.len() {
+                if p.nodes[p.nodes[n].edges[e].to].reaches {
+                    p.nodes[n].reaches = true
+                    more = true
+                    break
+                }
+            }
+        }
+    }
+    for n in 0..p.nodes.len() {
+        let nested = p.nodes[n].outside.view_of().any { o => o.braced }
+        for e in 0..p.nodes[n].edges.len() {
+            let edge = p.nodes[n].edges[e]
+            if edge.braced && p.nodes[edge.to].reaches { nested = true }
+        }
+        p.nodes[n].nested = nested
+    }
+}
+
+/// `n` and every file it includes. With `plain`, only includes outside `#if` count.
+pub fn Project.reach(p: Project, n: u64, plain: bool) -> Vec<u64> {
+    let seen: Vec<bool> = Vec.filled<bool>(p.nodes.len(), false)
+    let found: Vec<u64> = [n]
+    seen[n] = true
+    let i: u64 = 0
+    while i < found.len() {
+        for e in p.nodes[found[i]].edges {
+            if (e.plain || !plain) && !seen[e.to] {
+                seen[e.to] = true
+                found.push(e.to)
+            }
+        }
+        i += 1
+    }
+    found
+}
+
+/// Why this source can't use any PCH (safety rule 2), or `.None` if it can.
+pub fn Project.refuses(p: Project, n: u64) -> Option<str> {
+    let node = p.nodes[n]
+    if node.config { return .Some("includes a config header") }
+    let last: u64 = 0
+    for o in node.outside { last = std.num.max(last, o.at) }
+    for e in node.edges { if p.nodes[e.to].reaches { last = std.num.max(last, e.at) } }
+    if node.first_macro < last { return .Some("sets a macro or pragma before its last system include") }
+    for m in p.reach(n, false) {
+        if p.nodes[m].odd { return .Some("has an include the planner can't follow") }
+        if p.nodes[m].pragma && m != n { return .Some("a project header has a pragma that can change code") }
+        if p.nodes[m].timed { return .Some("uses the time of the build") }
+        if p.nodes[m].later { return .Some("includes a file the build makes") }
+        if p.nodes[m].nested { return .Some("has a system include inside braces") }
+    }
+    .None
+}
+
+/// The system headers this source always includes, itself or through project headers.
+pub fn Project.system_headers(p: Project, n: u64) -> Set<str> {
+    let found = Set.new<str>()
+    for m in p.reach(n, true) {
+        for o in p.nodes[m].outside { if o.known && o.plain { let _ = found.insert_str_view(o.name) } }
+    }
+    found
+}
+
+/// Every header this source may include from outside, whatever the macros are.
+pub fn Project.all_headers(p: Project, n: u64) -> Set<str> {
+    let found = Set.new<str>()
+    for m in p.reach(n, false) { for o in p.nodes[m].outside { if !is_ui(o.name) { let _ = found.insert_str_view(o.name) } } }
+    found
+}
+
+/// Every header the group always needs from outside, for `missing_probe`.
+pub fn Project.needed(p: Project) -> Vec<str> {
+    let found = Set.new<str>()
+    for n in p.nodes { for o in n.outside { if o.plain && !is_ui(o.name) { let _ = found.insert_str_view(o.name) } } }
+    let names: Vec<str> = [x.clone() for x in found.items_view()]
+    names.sort()
+    names
+}
+
+/// Does this source always include one of these?
+pub fn Project.needs_any(p: Project, n: u64, names: Set<str>) -> bool {
+    for m in p.reach(n, true) {
+        for o in p.nodes[m].outside { if o.plain && names.contains(o.name) { return true } }
+    }
+    false
+}

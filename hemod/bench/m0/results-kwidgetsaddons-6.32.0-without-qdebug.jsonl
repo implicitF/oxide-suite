@@ -1,0 +1,6 @@
+{"package": "kde-frameworks/kwidgetsaddons-6.32.0", "compiles": 92, "with_pch": 89, "umbrella_headers": 20}
+{"variant": "base", "pch_s": 0.0, "ninja_s": 11.13, "total_s": 11.13, "cpu_s": 281.5, "peak_ram_mb": 3385, "pch_mb": 0, "identical": "93/93"}
+{"variant": "pch-first", "pch_s": 1.45, "ninja_s": 5.5, "total_s": 6.95, "cpu_s": 111.6, "peak_ram_mb": 2015, "pch_mb": 35.9, "identical": "93/93"}
+{"variant": "pch-graph", "pch_s": 0.0, "ninja_s": 5.48, "total_s": 5.48, "cpu_s": 114.3, "peak_ram_mb": 1651, "pch_mb": 35.9, "identical": "93/93"}
+{"variant": "ebuild-base", "total_s": 11.6, "identical": "93/93"}
+{"variant": "ebuild-pch-graph", "total_s": 5.87, "identical": "93/93"}

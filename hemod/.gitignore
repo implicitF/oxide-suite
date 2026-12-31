@@ -1,0 +1,5 @@
+/shim-c/build/
+/planner-blood/build/
+/rust/build/
+/rust/target/
+__pycache__/

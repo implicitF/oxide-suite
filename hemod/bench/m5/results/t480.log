@@ -1,0 +1,51 @@
+# What bench.sh said on a ThinkPad T480 with 8 jobs, and how long compare-package.sh took for kwidgetsaddons.
+kde-frameworks/kwidgetsaddons-6.32.0 at -j8, 2 rounds, load before the last build: 7.86
+  clang   138962 ms  1.00x  (138940 138984)
+  hemod    61227 ms  2.27x  (61145 61309)
+         85 of 92 C++ compiles can use a PCH (PCHs: 1, 36 MB, 12068 ms)
+  planner alone, median of 3: 4920 ms = 821 before the PCHs + 3670 building 1 + 426 testing them
+    processor time: itself 220 ms, Clang 4816 (finding headers 702, PCHs 3648, tests 464), Ninja, hemod-key, checksums and others 672
+    memory: itself 8 MB, largest Clang 312 MB
+kde-frameworks/solid-6.32.0 at -j8, 2 rounds, load before the last build: 7.70
+  clang   145908 ms  1.00x  (145522 146295)
+  hemod    73275 ms  1.99x  (73244 73306)
+         84 of 104 C++ compiles can use a PCH (PCHs: 1, 34 MB, 8567 ms)
+  planner alone, median of 3: 4690 ms = 830 before the PCHs + 3430 building 1 + 430 testing them
+    processor time: itself 230 ms, Clang 4646 (finding headers 745, PCHs 3424, tests 473), Ninja, hemod-key, checksums and others 680
+    memory: itself 8 MB, largest Clang 303 MB
+kde-frameworks/kcoreaddons-6.32.0-r1 at -j8, 2 rounds, load before the last build: 7.94
+  clang  78666.5 ms  1.00x  (78497 78836)
+  hemod  52636.5 ms  1.49x  (52526 52747)
+         40 of 60 C++ compiles can use a PCH (PCHs: 2, 65 MB, 10166 ms)
+  planner alone, median of 3: 5685 ms = 1114 before the PCHs + 4041 building 2 + 530 testing them
+    processor time: itself 370 ms, Clang 10626 (finding headers 1827, PCHs 7755, tests 1044), Ninja, hemod-key, checksums and others 882
+    memory: itself 9 MB, largest Clang 292 MB
+kde-frameworks/kconfig-6.32.0 at -j8, 2 rounds, load before the last build: 6.52
+  clang    63493 ms  1.00x  (63450 63536)
+  hemod  49643.5 ms  1.28x  (49443 49844)
+         25 of 49 C++ compiles can use a PCH (PCHs: 3, 101 MB, 7484 ms)
+  planner alone, median of 3: 6704 ms = 1264 before the PCHs + 4766 building 3 + 675 testing them
+    processor time: itself 550 ms, Clang 18971 (finding headers 3385, PCHs 13644, tests 1953), Ninja, hemod-key, checksums and others 928
+    memory: itself 9 MB, largest Clang 300 MB
+kde-frameworks/kcodecs-6.32.0 at -j8, 2 rounds, load before the last build: 7.12
+  clang    25521 ms  1.00x  (25417 25625)
+  hemod  21016.5 ms  1.21x  (20971 21062)
+         11 of 35 C++ compiles can use a PCH (PCHs: 1, 32 MB, 4738 ms)
+  planner alone, median of 3: 4379 ms = 776 before the PCHs + 3206 building 1 + 391 testing them
+    processor time: itself 180 ms, Clang 4242 (finding headers 597, PCHs 3200, tests 423), Ninja, hemod-key, checksums and others 654
+    memory: itself 6 MB, largest Clang 285 MB
+kde-frameworks/karchive-6.32.0 at -j8, 2 rounds, load before the last build: 6.29
+  clang  23278.5 ms  1.00x  (23278 23279)
+  hemod  21746.5 ms  1.07x  (21534 21959)
+         7 of 18 C++ compiles can use a PCH (PCHs: 1, 34 MB, 5122 ms)
+  planner alone, median of 3: 4642 ms = 782 before the PCHs + 3439 building 1 + 423 testing them
+    processor time: itself 180 ms, Clang 4519 (finding headers 638, PCHs 3422, tests 462), Ninja, hemod-key, checksums and others 655
+    memory: itself 6 MB, largest Clang 301 MB
+kde-frameworks/baloo-6.32.0 at -j8, 2 rounds, load before the last build: 8.40
+  clang   162444 ms  1.00x  (162365 162522)
+  hemod   112066 ms  1.45x  (111888 112243)
+         74 of 146 C++ compiles can use a PCH (PCHs: 6, 190 MB, 12548 ms)
+  planner alone, median of 3: 10452 ms = 2206 before the PCHs + 7152 building 6 + 1098 testing them
+    processor time: itself 1030 ms, Clang 48528 (finding headers 7690, PCHs 35408, tests 5301), Ninja, hemod-key, checksums and others 938
+    memory: itself 14 MB, largest Clang 306 MB
+compare: rc 0, 381 s

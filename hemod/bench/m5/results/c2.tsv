@@ -1,0 +1,28 @@
+kde-frameworks/kwidgetsaddons-6.32.0	4	clang	62584	-	62446 62722	1297 0
+kde-frameworks/kwidgetsaddons-6.32.0	4	hemod	28843	85 of 92, 0 repeated	28898 28788	1335 0
+kde-frameworks/solid-6.32.0	4	clang	64897	-	64836 64958	1354 0
+kde-frameworks/solid-6.32.0	4	hemod	34507.5	84 of 104, 0 repeated	34518 34497	1218 0
+kde-frameworks/kcoreaddons-6.32.0-r1	4	clang	35084	-	35126 35042	1214 0
+kde-frameworks/kcoreaddons-6.32.0-r1	4	hemod	22968	40 of 60, 0 repeated	23055 22881	1252 0
+kde-frameworks/kconfig-6.32.0	4	clang	27360.5	-	27259 27462	802 0
+kde-frameworks/kconfig-6.32.0	4	hemod	21223	25 of 49, 0 repeated	21216 21230	946 0
+kde-frameworks/kcodecs-6.32.0	4	clang	11312.5	-	11370 11255	744 0
+kde-frameworks/kcodecs-6.32.0	4	hemod	8740	11 of 35, 0 repeated	8736 8744	546 0
+kde-frameworks/karchive-6.32.0	4	clang	10233.5	-	10286 10181	728 0
+kde-frameworks/karchive-6.32.0	4	hemod	9183	7 of 18, 0 repeated	9080 9286	716 0
+kde-frameworks/baloo-6.32.0	4	clang	72761	-	72614 72908	1449 0
+kde-frameworks/baloo-6.32.0	4	hemod	52959.5	63 of 146, 0 repeated	53001 52918	1300 0
+kde-frameworks/baloo-6.32.0	4	hemod-p8	50988.5	74 of 146, 0 repeated	50978 50999	1513 0
+kde-apps/kate-addons-26.08.3	4	clang	176999	-	176999	1404 0
+kde-apps/kate-addons-26.08.3	4	hemod	137323	104 of 287, 0 repeated	137323	1620 0
+kde-apps/kate-addons-26.08.3	4	hemod-p8	128097	137 of 287, 0 repeated	128097	1675 0
+kde-apps/kate-addons-26.08.3	4	hemod-p16	121136	167 of 287, 0 repeated	121136	2122 0
+kde-plasma/kdeplasma-addons-6.7.6	4	clang	192201	-	192201	875 0
+kde-plasma/kdeplasma-addons-6.7.6	4	hemod	185053	30 of 360, 0 repeated	185053	1156 0
+kde-plasma/kdeplasma-addons-6.7.6	4	hemod-p16	182550	40 of 360, 0 repeated	182550	1046 0
+kde-plasma/plasma-workspace-6.7.6-r1	4	clang	843213	-	843213	1775 0
+kde-plasma/plasma-workspace-6.7.6-r1	4	hemod	812812	66 of 1190, 0 repeated	812812	1805 0
+kde-plasma/plasma-workspace-6.7.6-r1	4	hemod-p16	823462	157 of 1190, 0 repeated	823462	2173 0
+kde-plasma/plasma-workspace-6.7.6-r1	4	clang	901266	-	901266	2021 0
+kde-plasma/plasma-workspace-6.7.6-r1	4	hemod-p16	792335	157 of 1190, 0 repeated	792335	2161 0
+kde-plasma/plasma-workspace-6.7.6-r1	4	hemod	816051	66 of 1190, 0 repeated	816051	1987 0

@@ -1,0 +1,193 @@
+namespace hemod_plan
+
+/// One entry of `ninja -t compdb`.
+@derive(std.Json)
+pub struct Entry { pub directory: str, pub command: str, pub output: str }
+
+/// One C++ compile. `out` is the object as Ninja names it.
+pub struct Unit { pub dir: str, pub argv: Vec<str>, pub out: str = "" }
+
+/// Compiles with the same key. `argv` is one of them, for its flags.
+/// `objects` has the source and object of each, because two targets can compile the
+/// same source with the same flags.
+pub struct Group { pub key: str, pub dir: str, pub argv: Vec<str>, pub sources: Vec<str>, pub objects: Vec<(str, str)> = [] }
+
+@derive(Copy, Eq, Show)
+pub enum SplitError {
+    /// Something only a shell can work out.
+    Shell { at: u64 },
+    Unterminated { at: u64 },
+}
+
+fn is_shell(c: u8) -> bool {
+    match c {
+        '&' | '|' | ';' | '<' | '>' | '(' | ')' | '$' | '`' | '*' | '?' | '[' | '#' | '~' | '\n' => true,
+        _ => false,
+    }
+}
+
+/// Splits a command into words by the shell's quoting rules.
+pub fn split(line: str) -> Vec<str> fails { SplitError } {
+    let b: [u8] = line
+    let words: Vec<str> = []
+    let cur = std.bytes.Bytes.new()
+    let have = false
+    let i: u64 = 0
+    while i < b.len() {
+        let c = b[i]
+        if c == ' ' || c == '\t' {
+            if have {
+                words.push(cur.to_str() ?? "")
+                cur.clear()
+                have = false
+            }
+            i += 1
+        } else if c == '\'' {
+            let end = std.bytes.find_byte(b, i + 1, b.len(), '\'')
+            if end == b.len() { fail SplitError.Unterminated { at: i } }
+            cur.push_bytes(b[i + 1..end])
+            have = true
+            i = end + 1
+        } else if c == '"' {
+            let open = i
+            i += 1
+            while i < b.len() && b[i] != '"' {
+                let d = b[i]
+                if d == '$' || d == '`' { fail SplitError.Shell { at: i } }
+                if d == '\\' && i + 1 < b.len() {
+                    let e = b[i + 1]
+                    // In double quotes, a backslash only escapes these.
+                    if e == '$' || e == '`' || e == '"' || e == '\\' {
+                        cur.push_byte(e)
+                    } else if e != '\n' {
+                        cur.push_byte(d)
+                        cur.push_byte(e)
+                    }
+                    i += 2
+                } else {
+                    cur.push_byte(d)
+                    i += 1
+                }
+            }
+            if i >= b.len() { fail SplitError.Unterminated { at: open } }
+            have = true
+            i += 1
+        } else if c == '\\' {
+            if i + 1 >= b.len() { fail SplitError.Unterminated { at: i } }
+            if b[i + 1] != '\n' {
+                cur.push_byte(b[i + 1])
+                have = true
+            }
+            i += 2
+        } else if is_shell(c) {
+            fail SplitError.Shell { at: i }
+        } else {
+            cur.push_byte(c)
+            have = true
+            i += 1
+        }
+    }
+    if have { words.push(cur.to_str() ?? "") }
+    words
+}
+
+pub fn base(p: str) -> view str { std.path.file_name_view(p) ?? p[0..0] }
+
+/// Counts why compiles don't get a PCH.
+pub fn note(mut why: Map<str, u64>, reason: str, n: u64) {
+    if n > 0 { let _ = why.update_or_insert_str(reason, { => n }) { mut have => have += n } }
+}
+
+/// The C++ compiles that go through the wrapper. Links and other commands are left out.
+pub fn units(compdb: [u8], mut why: Map<str, u64>) -> Vec<Unit> fails { std.json.Bad } {
+    let found: Vec<Unit> = []
+    for e in std.json.decode_bytes<Vec<Entry>>(compdb)? {
+        let end = e.command.find(" ") ?? e.command.len()
+        if base(e.command[0..end]) != "hemocc++" { continue }
+        try {
+            let argv = split(e.command)?
+            if argv.contains("-c") { found.push(Unit { dir: e.directory.clone(), argv: move argv, out: e.output.clone() }) }
+        } catch {
+            SplitError.Shell { .. } | SplitError.Unterminated { .. } => note(mut why, "needs a shell", 1),
+        }
+    }
+    found
+}
+
+/// Adds what `ninja -t targets all` lists: `PATH: RULE` lines, for everything the build makes.
+pub fn add_made(targets: str, dir: str, mut made: Set<str>) {
+    for line in targets.lines() {
+        let end = std.bytes.rfind_byte(line, ':') ?? continue
+        let path = line[0..end].clone()
+        let _ = made.insert(from_dir(dir, path).clone())
+        let _ = made.insert_str_view(base(line[0..end]))
+    }
+}
+
+/// The input for `hemod-key --batch`.
+pub fn batch(units: Vec<Unit>) -> Vec<u8> {
+    let b = std.bytes.Bytes.new()
+    for u in units {
+        b.push_str(u.dir)
+        b.push_byte(0u8)
+        b.push_u64(u.argv.len())
+        b.push_byte(0u8)
+        for a in u.argv {
+            b.push_str(a)
+            b.push_byte(0u8)
+        }
+    }
+    std.bytes.Bytes.into_vec(move b)
+}
+
+/// The input for `hemod-key --reads`: for each compile its directory, Clang's list for
+/// its PCH, and the files it read.
+pub fn lists(compiles: Vec<(str, str, Vec<str>)>) -> Vec<u8> {
+    let b = std.bytes.Bytes.new()
+    for c in compiles {
+        for s in [c.0.clone(), c.1.clone(), "${c.2.len()}"] {
+            b.push_str(s)
+            b.push_byte(0u8)
+        }
+        for f in c.2 {
+            b.push_str(f)
+            b.push_byte(0u8)
+        }
+    }
+    std.bytes.Bytes.into_vec(move b)
+}
+
+/// Groups the units by the keys `hemod-key` gave them, one line per unit.
+/// `.None` if the lines don't match the units.
+pub fn group(units: Vec<Unit>, keys: str, mut why: Map<str, u64>) -> Option<Vec<Group>> {
+    let lines = keys.lines()
+    if lines.len() != units.len() { return .None }
+    let at: Map<str, u64> = Map.new()
+    let seen = Set.new<str>()
+    let groups: Vec<Group> = []
+    for i in 0..units.len() {
+        let line: view str = lines[i]
+        let tab = line.find("\t") ?? return .None
+        let key: view str = line[0..tab]
+        let rest: view str = line[tab + 1..line.len()]
+        if key == "-" {
+            note(mut why, rest, 1)
+            continue
+        }
+        if at.lookup_str(key) is .Some(g) { groups[g].objects.push((rest.to_owned(), units[i].out.clone())) }
+        if !seen.insert(line.to_owned()) { continue } // listed twice
+        if at.lookup_str(key) is .Some(g) {
+            groups[g].sources.push(rest.to_owned())
+        } else {
+            at.insert(key.to_owned(), groups.len())
+            groups.push(Group {
+                key: key.to_owned(),
+                dir: units[i].dir.clone(),
+                argv: units[i].argv.clone(),
+                sources: [rest.to_owned()],
+                objects: [(rest.to_owned(), units[i].out.clone())],
+            })
+        }
+    }
+    .Some(groups)
+}

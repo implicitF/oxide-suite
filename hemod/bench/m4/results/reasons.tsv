@@ -1,0 +1,14 @@
+dev-qt/qtquick3d-6.12.1	After the build, more sources qualify than before it, so the check of the calls can't be made. Only 10 compiles would gain.
+kde-apps/gwenview-26.08.3	`libgwenviewlib.so` changes. Sources that only declare `class QUrl;` see the whole class through the PCH, and Qt then stores more about it.
+kde-apps/kate-26.08.3	One source gets an extra function that nothing calls. The files are identical.
+kde-apps/kate-addons-26.08.3	The same source as in `kate`. The files are identical.
+kde-apps/kate-lib-26.08.3	The same source as in `kate`. The files are identical.
+kde-apps/kdenlive-26.12.0-r1	Clang writes the names of some template functions differently. The files are identical.
+kde-frameworks/kio-6.32.0-r1	`libKF6KIOCore.so` and `libKF6KIOFileWidgets.so` change, for the same reason as in `gwenview`.
+kde-misc/kdeconnect-26.08.3-r1	Its build doesn't declare all dependencies and compiles files again while installing, with `hemod` a few more than without. The files are identical.
+kde-plasma/plasma-desktop-6.7.6	Four or more sources for X11 don't compile with the PCH and have to be repeated without it.
+kde-plasma/plasma-nm-6.7.6	As in `kdenlive`. The files are identical.
+media-gfx/digikam-9.1.0	`libdigikamcore.so` changes, because of one of its 1,046 compiles with a PCH. The reason is the same as in `gwenview`, with `class QGraphicsSceneContextMenuEvent;`.
+media-gfx/hugin-2026.0.0	Doesn't build with Clang, with or without `hemod`.
+media-libs/taglib-2.3.2-r1	`libtag.so` changes. `stream << ' '` calls the standard library's operator instead of `taglib`'s own.
+sci-libs/hdf5-2.2.0	Writes the compiler's name into an installed file, and `hemocc++` isn't `clang++`. The PCH itself changes nothing.

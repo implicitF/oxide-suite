@@ -1,0 +1,20 @@
+kde-frameworks/kwidgetsaddons-6.32.0	8	clang	34167.5	-	33968 34367	1502 0
+kde-frameworks/kwidgetsaddons-6.32.0	8	hemod	16878.5	85 of 92, 0 repeated	16883 16874	1544 0
+kde-frameworks/solid-6.32.0	8	clang	35777.5	-	35681 35874	1567 0
+kde-frameworks/solid-6.32.0	8	hemod	20245	84 of 104, 0 repeated	20202 20288	1188 0
+kde-frameworks/kcoreaddons-6.32.0-r1	8	clang	19329	-	19331 19327	1496 0
+kde-frameworks/kcoreaddons-6.32.0-r1	8	hemod	14052	40 of 60, 0 repeated	14008 14096	1408 0
+kde-frameworks/kconfig-6.32.0	8	clang	17091	-	17092 17090	1558 0
+kde-frameworks/kconfig-6.32.0	8	hemod	14168.5	25 of 49, 0 repeated	14170 14167	1230 0
+kde-frameworks/kcodecs-6.32.0	8	clang	6278	-	6234 6322	1413 0
+kde-frameworks/kcodecs-6.32.0	8	hemod	5773.5	11 of 35, 0 repeated	5822 5725	712 0
+kde-frameworks/karchive-6.32.0	8	clang	5969.5	-	5968 5971	1445 0
+kde-frameworks/karchive-6.32.0	8	hemod	6016.5	7 of 18, 0 repeated	6164 5869	1169 0
+kde-frameworks/baloo-6.32.0	8	clang	39221	-	39322 39120	1582 0
+kde-frameworks/baloo-6.32.0	8	hemod	28354	74 of 146, 0 repeated	28345 28363	1660 0
+kde-apps/kate-addons-26.08.3	8	clang	94881	-	94881	2233 0
+kde-apps/kate-addons-26.08.3	8	hemod	69827	137 of 287, 0 repeated	69827	2701 0
+kde-apps/kate-addons-26.08.3	8	hemod-p16	66543	167 of 287, 0 repeated	66543	3019 0
+kde-plasma/plasma-workspace-6.7.6-r1	8	clang	431375	-	431375	2378 0
+kde-plasma/plasma-workspace-6.7.6-r1	8	hemod	413959	108 of 1190, 0 repeated	413959	2935 0
+kde-plasma/plasma-workspace-6.7.6-r1	8	hemod-p32	406451	186 of 1190, 0 repeated	406451	3324 0

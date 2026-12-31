@@ -1,0 +1,281 @@
+# What bench.sh said on the 9950X3D, with bench/m5/limited.sh in front. The .tsv files have the same results.
+== 4 cores, 8 threads
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kwidgetsaddons-6.32.0 at -j8, 2 rounds, load before the last build: 7.79
+  clang  34167.5 ms  1.00x  (33968 34367)  at most 1502 MB, waited 0 ms for memory
+  hemod  16878.5 ms  2.02x  (16874 16883)  at most 1544 MB, waited 0 ms for memory
+         85 of 92 C++ compiles can use a PCH (PCHs: 1, 36 MB, 4890 ms)
+  planner alone, median of 3: 1672 ms = 190 before the PCHs + 1320 building 1 + 159 testing them
+    processor time: itself 60 ms, Clang 1731 (finding headers 230, PCHs 1317, tests 179), Ninja, checksums and others 116
+    memory: itself 9 MB, largest Clang 313 MB, all at once with the PCHs 229 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/solid-6.32.0 at -j8, 2 rounds, load before the last build: 7.79
+  clang  35777.5 ms  1.00x  (35681 35874)  at most 1567 MB, waited 0 ms for memory
+  hemod    20245 ms  1.77x  (20202 20288)  at most 1188 MB, waited 0 ms for memory
+         84 of 104 C++ compiles can use a PCH (PCHs: 1, 34 MB, 4062 ms)
+  planner alone, median of 3: 1622 ms = 200 before the PCHs + 1260 building 1 + 163 testing them
+    processor time: itself 60 ms, Clang 1672 (finding headers 233, PCHs 1256, tests 185), Ninja, checksums and others 117
+    memory: itself 9 MB, largest Clang 304 MB, all at once with the PCHs 230 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kcoreaddons-6.32.0-r1 at -j8, 2 rounds, load before the last build: 6.83
+  clang    19329 ms  1.00x  (19327 19331)  at most 1496 MB, waited 0 ms for memory
+  hemod    14052 ms  1.38x  (14008 14096)  at most 1408 MB, waited 0 ms for memory
+         40 of 60 C++ compiles can use a PCH (PCHs: 2, 65 MB, 2662 ms)
+  planner alone, median of 3: 1687 ms = 240 before the PCHs + 1266 building 2 + 176 testing them
+    processor time: itself 90 ms, Clang 3335 (finding headers 518, PCHs 2444, tests 362), Ninja, checksums and others 119
+    memory: itself 9 MB, largest Clang 288 MB, all at once with the PCHs 412 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kconfig-6.32.0 at -j8, 2 rounds, load before the last build: 4.36
+  clang    17091 ms  1.00x  (17090 17092)  at most 1558 MB, waited 0 ms for memory
+  hemod  14168.5 ms  1.21x  (14167 14170)  at most 1230 MB, waited 0 ms for memory
+         25 of 49 C++ compiles can use a PCH (PCHs: 3, 101 MB, 2069 ms)
+  planner alone, median of 3: 1840 ms = 288 before the PCHs + 1355 building 3 + 197 testing them
+    processor time: itself 140 ms, Clang 5399 (finding headers 864, PCHs 3922, tests 614), Ninja, checksums and others 122
+    memory: itself 9 MB, largest Clang 296 MB, all at once with the PCHs 613 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kcodecs-6.32.0 at -j8, 2 rounds, load before the last build: 3.94
+  clang     6278 ms  1.00x  (6234 6322)  at most 1413 MB, waited 0 ms for memory
+  hemod   5773.5 ms  1.09x  (5725 5822)  at most 712 MB, waited 0 ms for memory
+         11 of 35 C++ compiles can use a PCH (PCHs: 1, 32 MB, 1570 ms)
+  planner alone, median of 3: 1476 ms = 172 before the PCHs + 1160 building 1 + 144 testing them
+    processor time: itself 50 ms, Clang 1527 (finding headers 203, PCHs 1158, tests 164), Ninja, checksums and others 112
+    memory: itself 6 MB, largest Clang 287 MB, all at once with the PCHs 217 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/karchive-6.32.0 at -j8, 2 rounds, load before the last build: 3.04
+  clang   5969.5 ms  1.00x  (5968 5971)  at most 1445 MB, waited 0 ms for memory
+  hemod   6016.5 ms  0.99x  (5869 6164)  at most 1169 MB, waited 0 ms for memory
+         7 of 18 C++ compiles can use a PCH (PCHs: 1, 34 MB, 1667 ms)
+  planner alone, median of 3: 1570 ms = 173 before the PCHs + 1237 building 1 + 160 testing them
+    processor time: itself 50 ms, Clang 1631 (finding headers 217, PCHs 1235, tests 181), Ninja, checksums and others 112
+    memory: itself 6 MB, largest Clang 302 MB, all at once with the PCHs 211 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/baloo-6.32.0 at -j8, 2 rounds, load before the last build: 7.05
+  clang    39221 ms  1.00x  (39120 39322)  at most 1582 MB, waited 0 ms for memory
+  hemod    28354 ms  1.38x  (28345 28363)  at most 1660 MB, waited 0 ms for memory
+         74 of 146 C++ compiles can use a PCH (PCHs: 6, 190 MB, 3202 ms)
+  planner alone, median of 3: 2743 ms = 537 before the PCHs + 1924 building 6 + 298 testing them
+    processor time: itself 280 ms, Clang 12681 (finding headers 1838, PCHs 9354, tests 1487), Ninja, checksums and others 122
+    memory: itself 14 MB, largest Clang 303 MB, all at once with the PCHs 859 MB
+== 2 cores, 4 threads
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kwidgetsaddons-6.32.0 at -j4, 2 rounds, load before the last build: 5.24
+  clang    62584 ms  1.00x  (62446 62722)  at most 1297 MB, waited 0 ms for memory
+  hemod    28843 ms  2.17x  (28788 28898)  at most 1335 MB, waited 0 ms for memory
+         85 of 92 C++ compiles can use a PCH (PCHs: 1, 36 MB, 7390 ms)
+  planner alone, median of 3: 1717 ms = 234 before the PCHs + 1320 building 1 + 162 testing them
+    processor time: itself 60 ms, Clang 1823 (finding headers 322, PCHs 1316, tests 181), Ninja, checksums and others 118
+    memory: itself 9 MB, largest Clang 313 MB, all at once with the PCHs 239 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/solid-6.32.0 at -j4, 2 rounds, load before the last build: 4.48
+  clang    64897 ms  1.00x  (64836 64958)  at most 1354 MB, waited 0 ms for memory
+  hemod  34507.5 ms  1.88x  (34497 34518)  at most 1218 MB, waited 0 ms for memory
+         84 of 104 C++ compiles can use a PCH (PCHs: 1, 34 MB, 6250 ms)
+  planner alone, median of 3: 1667 ms = 241 before the PCHs + 1262 building 1 + 163 testing them
+    processor time: itself 60 ms, Clang 1762 (finding headers 319, PCHs 1260, tests 182), Ninja, checksums and others 118
+    memory: itself 9 MB, largest Clang 304 MB, all at once with the PCHs 217 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kcoreaddons-6.32.0-r1 at -j4, 2 rounds, load before the last build: 3.46
+  clang    35084 ms  1.00x  (35042 35126)  at most 1214 MB, waited 0 ms for memory
+  hemod    22968 ms  1.53x  (22881 23055)  at most 1252 MB, waited 0 ms for memory
+         40 of 60 C++ compiles can use a PCH (PCHs: 2, 65 MB, 3230 ms)
+  planner alone, median of 3: 1821 ms = 361 before the PCHs + 1271 building 2 + 188 testing them
+    processor time: itself 110 ms, Clang 3521 (finding headers 636, PCHs 2461, tests 418), Ninja, checksums and others 116
+    memory: itself 9 MB, largest Clang 288 MB, all at once with the PCHs 405 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kconfig-6.32.0 at -j4, 2 rounds, load before the last build: 3.67
+  clang  27360.5 ms  1.00x  (27259 27462)  at most 802 MB, waited 0 ms for memory
+  hemod    21223 ms  1.29x  (21216 21230)  at most 946 MB, waited 0 ms for memory
+         25 of 49 C++ compiles can use a PCH (PCHs: 3, 101 MB, 2911 ms)
+  planner alone, median of 3: 2537 ms = 420 before the PCHs + 1857 building 3 + 263 testing them
+    processor time: itself 140 ms, Clang 6533 (finding headers 861, PCHs 4936, tests 742), Ninja, checksums and others 117
+    memory: itself 9 MB, largest Clang 298 MB, all at once with the PCHs 469 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kcodecs-6.32.0 at -j4, 2 rounds, load before the last build: 3.17
+  clang  11312.5 ms  1.00x  (11255 11370)  at most 744 MB, waited 0 ms for memory
+  hemod     8740 ms  1.29x  (8736 8744)  at most 546 MB, waited 0 ms for memory
+         11 of 35 C++ compiles can use a PCH (PCHs: 1, 32 MB, 1599 ms)
+  planner alone, median of 3: 1499 ms = 199 before the PCHs + 1162 building 1 + 143 testing them
+    processor time: itself 50 ms, Clang 1594 (finding headers 281, PCHs 1160, tests 164), Ninja, checksums and others 114
+    memory: itself 6 MB, largest Clang 287 MB, all at once with the PCHs 205 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/karchive-6.32.0 at -j4, 2 rounds, load before the last build: 2.95
+  clang  10233.5 ms  1.00x  (10181 10286)  at most 728 MB, waited 0 ms for memory
+  hemod     9183 ms  1.11x  (9080 9286)  at most 716 MB, waited 0 ms for memory
+         7 of 18 C++ compiles can use a PCH (PCHs: 1, 34 MB, 1844 ms)
+  planner alone, median of 3: 1601 ms = 207 before the PCHs + 1233 building 1 + 162 testing them
+    processor time: itself 50 ms, Clang 1711 (finding headers 300, PCHs 1230, tests 182), Ninja, checksums and others 112
+    memory: itself 6 MB, largest Clang 302 MB, all at once with the PCHs 228 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/baloo-6.32.0 at -j4, 2 rounds, load before the last build: 4.52
+  clang    72761 ms  1.00x  (72614 72908)  at most 1449 MB, waited 0 ms for memory
+  hemod  52959.5 ms  1.37x  (52918 53001)  at most 1300 MB, waited 0 ms for memory
+         63 of 146 C++ compiles can use a PCH (PCHs: 4, 136 MB, 3299 ms)
+  hemod-p8 50988.5 ms  1.43x  (50978 50999)  at most 1513 MB, waited 0 ms for memory
+         74 of 146 C++ compiles can use a PCH (PCHs: 6, 190 MB, 4959 ms)
+  planner alone, median of 3: 3127 ms = 595 before the PCHs + 2150 building 4 + 385 testing them
+    processor time: itself 210 ms, Clang 10680 (finding headers 1295, PCHs 8363, tests 1031), Ninja, checksums and others 118
+    memory: itself 12 MB, largest Clang 300 MB, all at once with the PCHs 865 MB
+== more PCHs than jobs
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-apps/kate-addons-26.08.3 at -j8, 1 rounds, load before the last build: 8.36
+  clang    94881 ms  1.00x  (94881)  at most 2233 MB, waited 0 ms for memory
+  hemod    69827 ms  1.36x  (69827)  at most 2701 MB, waited 0 ms for memory
+         137 of 287 C++ compiles can use a PCH (PCHs: 8, 279 MB, 6059 ms)
+  hemod-p16   66543 ms  1.43x  (66543)  at most 3019 MB, waited 0 ms for memory
+         167 of 287 C++ compiles can use a PCH (PCHs: 14, 480 MB, 8918 ms)
+  planner alone, median of 1: 3819 ms = 837 before the PCHs + 2584 building 8 + 398 testing them
+    processor time: itself 450 ms, Clang 22334 (finding headers 3038, PCHs 16962, tests 2334), Ninja, checksums and others 130
+    memory: itself 32 MB, largest Clang 339 MB, all at once with the PCHs 1377 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-apps/kate-addons-26.08.3 at -j4, 0 rounds, load before the last build: 4.66
+  clang   176999 ms  1.00x  (176999)  at most 1404 MB, waited 0 ms for memory
+  hemod   137323 ms  1.29x  (137323)  at most 1620 MB, waited 0 ms for memory
+         104 of 287 C++ compiles can use a PCH (PCHs: 4, 152 MB, 6897 ms)
+  hemod-p8  128097 ms  1.38x  (128097)  at most 1675 MB, waited 0 ms for memory
+         137 of 287 C++ compiles can use a PCH (PCHs: 8, 279 MB, 10170 ms)
+  hemod-p16  121136 ms  1.46x  (121136)  at most 2122 MB, waited 0 ms for memory
+         167 of 287 C++ compiles can use a PCH (PCHs: 14, 480 MB, 15153 ms)
+  planner alone, median of 1: 3528 ms = 728 before the PCHs + 2379 building 4 + 421 testing them
+    processor time: itself 270 ms, Clang 11772 (finding headers 1525, PCHs 9035, tests 1212), Ninja, checksums and others 127
+    memory: itself 32 MB, largest Clang 342 MB, all at once with the PCHs 913 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 4G of memory
+kde-apps/kate-addons-26.08.3 at -j4, 0 rounds, load before the last build: 4.38
+  clang   177311 ms  1.00x  (177311)  at most 1515 MB, waited 0 ms for memory
+  hemod   136901 ms  1.30x  (136901)  at most 1701 MB, waited 0 ms for memory
+         104 of 287 C++ compiles can use a PCH (PCHs: 4, 152 MB, 6868 ms)
+  hemod-p16  121128 ms  1.46x  (121128)  at most 2375 MB, waited 0 ms for memory
+         167 of 287 C++ compiles can use a PCH (PCHs: 14, 480 MB, 15036 ms)
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-plasma/plasma-workspace-6.7.6-r1 at -j8, 0 rounds, load before the last build: 8.20
+  clang   431375 ms  1.00x  (431375)  at most 2378 MB, waited 0 ms for memory
+  hemod   413959 ms  1.04x  (413959)  at most 2935 MB, waited 0 ms for memory
+         108 of 1190 C++ compiles can use a PCH (PCHs: 7, 235 MB, 5209 ms)
+  hemod-p32  406451 ms  1.06x  (406451)  at most 3324 MB, waited 0 ms for memory
+         186 of 1190 C++ compiles can use a PCH (PCHs: 21, 723 MB, 12803 ms)
+  planner alone, median of 1: 3954 ms = 1000 before the PCHs + 2221 building 7 + 733 testing them
+    processor time: itself 560 ms, Clang 19544 (finding headers 3088, PCHs 12992, tests 3465), Ninja, checksums and others 178
+    memory: itself 128 MB, largest Clang 323 MB, all at once with the PCHs 1146 MB
+== the planner alone, without a record
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kwidgetsaddons-6.32.0 at -j8, only the planner
+  planner alone, median of 3: 1650 ms = 169 before the PCHs + 1328 building 1 + 153 testing them
+    processor time: itself 40 ms, Clang 1716 (finding headers 210, PCHs 1326, tests 180), Ninja, hemod-key, checksums and others 28
+    memory: itself 8 MB, largest Clang 313 MB, all at once with the PCHs 230 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/solid-6.32.0 at -j8, only the planner
+  planner alone, median of 3: 1589 ms = 179 before the PCHs + 1255 building 1 + 156 testing them
+    processor time: itself 40 ms, Clang 1649 (finding headers 215, PCHs 1253, tests 182), Ninja, hemod-key, checksums and others 28
+    memory: itself 8 MB, largest Clang 304 MB, all at once with the PCHs 235 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kcoreaddons-6.32.0-r1 at -j8, only the planner
+  planner alone, median of 3: 1627 ms = 197 before the PCHs + 1266 building 2 + 159 testing them
+    processor time: itself 70 ms, Clang 3234 (finding headers 424, PCHs 2453, tests 358), Ninja, hemod-key, checksums and others 36
+    memory: itself 8 MB, largest Clang 287 MB, all at once with the PCHs 391 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kconfig-6.32.0 at -j8, only the planner
+  planner alone, median of 3: 1797 ms = 262 before the PCHs + 1356 building 3 + 180 testing them
+    processor time: itself 120 ms, Clang 5292 (finding headers 757, PCHs 3927, tests 607), Ninja, hemod-key, checksums and others 32
+    memory: itself 9 MB, largest Clang 297 MB, all at once with the PCHs 627 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kcodecs-6.32.0 at -j8, only the planner
+  planner alone, median of 3: 1487 ms = 146 before the PCHs + 1198 building 1 + 142 testing them
+    processor time: itself 40 ms, Clang 1554 (finding headers 187, PCHs 1196, tests 173), Ninja, hemod-key, checksums and others 15
+    memory: itself 6 MB, largest Clang 286 MB, all at once with the PCHs 212 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/karchive-6.32.0 at -j8, only the planner
+  planner alone, median of 3: 1521 ms = 148 before the PCHs + 1222 building 1 + 152 testing them
+    processor time: itself 30 ms, Clang 1597 (finding headers 195, PCHs 1220, tests 180), Ninja, hemod-key, checksums and others 23
+    memory: itself 6 MB, largest Clang 302 MB, all at once with the PCHs 218 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/baloo-6.32.0 at -j8, only the planner
+  planner alone, median of 3: 2656 ms = 482 before the PCHs + 1902 building 6 + 252 testing them
+    processor time: itself 230 ms, Clang 12623 (finding headers 1717, PCHs 9419, tests 1492), Ninja, hemod-key, checksums and others 60
+    memory: itself 13 MB, largest Clang 303 MB, all at once with the PCHs 887 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-plasma/kdeplasma-addons-6.7.6 at -j8, only the planner
+  planner alone, median of 3: 2770 ms = 616 before the PCHs + 1894 building 6 + 276 testing them
+    processor time: itself 310 ms, Clang 13252 (finding headers 2420, PCHs 9423, tests 1477), Ninja, hemod-key, checksums and others 85
+    memory: itself 23 MB, largest Clang 296 MB, all at once with the PCHs 911 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+kde-plasma/plasma-workspace-6.7.6-r1 at -j8, only the planner
+  planner alone, median of 3: 3956 ms = 908 before the PCHs + 2432 building 8 + 613 testing them
+    processor time: itself 490 ms, Clang 23609 (finding headers 2960, PCHs 17141, tests 3643), Ninja, hemod-key, checksums and others 177
+    memory: itself 125 MB, largest Clang 322 MB, all at once with the PCHs 1521 MB
+limited to processors 8,24,9,25,10,26,11,27, 32768 KB of L3 cache, 8G of memory
+media-gfx/digikam-9.1.0 at -j8, only the planner
+  planner alone, median of 3: 7200 ms = 3902 before the PCHs + 2855 building 6 + 401 testing them
+    processor time: itself 2350 ms, Clang 21834 (finding headers 5268, PCHs 14321, tests 2245), Ninja, hemod-key, checksums and others 996
+    memory: itself 400 MB, largest Clang 435 MB, all at once with the PCHs 1740 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kwidgetsaddons-6.32.0 at -j4, only the planner
+  planner alone, median of 3: 1664 ms = 176 before the PCHs + 1335 building 1 + 155 testing them
+    processor time: itself 40 ms, Clang 1732 (finding headers 219, PCHs 1333, tests 181), Ninja, hemod-key, checksums and others 30
+    memory: itself 8 MB, largest Clang 313 MB, all at once with the PCHs 229 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/solid-6.32.0 at -j4, only the planner
+  planner alone, median of 3: 1671 ms = 186 before the PCHs + 1317 building 1 + 161 testing them
+    processor time: itself 40 ms, Clang 1740 (finding headers 227, PCHs 1315, tests 190), Ninja, hemod-key, checksums and others 30
+    memory: itself 9 MB, largest Clang 304 MB, all at once with the PCHs 225 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kcoreaddons-6.32.0-r1 at -j4, only the planner
+  planner alone, median of 3: 1700 ms = 248 before the PCHs + 1277 building 2 + 175 testing them
+    processor time: itself 80 ms, Clang 3486 (finding headers 610, PCHs 2460, tests 416), Ninja, hemod-key, checksums and others 29
+    memory: itself 8 MB, largest Clang 287 MB, all at once with the PCHs 409 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kconfig-6.32.0 at -j4, only the planner
+  planner alone, median of 3: 2476 ms = 361 before the PCHs + 1867 building 3 + 248 testing them
+    processor time: itself 120 ms, Clang 6505 (finding headers 804, PCHs 4956, tests 746), Ninja, hemod-key, checksums and others 32
+    memory: itself 9 MB, largest Clang 297 MB, all at once with the PCHs 480 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/kcodecs-6.32.0 at -j4, only the planner
+  planner alone, median of 3: 1438 ms = 147 before the PCHs + 1152 building 1 + 136 testing them
+    processor time: itself 30 ms, Clang 1502 (finding headers 189, PCHs 1150, tests 164), Ninja, hemod-key, checksums and others 25
+    memory: itself 6 MB, largest Clang 286 MB, all at once with the PCHs 200 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/karchive-6.32.0 at -j4, only the planner
+  planner alone, median of 3: 1531 ms = 148 before the PCHs + 1229 building 1 + 153 testing them
+    processor time: itself 30 ms, Clang 1608 (finding headers 201, PCHs 1227, tests 180), Ninja, hemod-key, checksums and others 23
+    memory: itself 6 MB, largest Clang 302 MB, all at once with the PCHs 214 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-frameworks/baloo-6.32.0 at -j4, only the planner
+  planner alone, median of 3: 2974 ms = 490 before the PCHs + 2122 building 4 + 361 testing them
+    processor time: itself 170 ms, Clang 10602 (finding headers 1249, PCHs 8328, tests 1033), Ninja, hemod-key, checksums and others 43
+    memory: itself 11 MB, largest Clang 299 MB, all at once with the PCHs 845 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-plasma/kdeplasma-addons-6.7.6 at -j4, only the planner
+  planner alone, median of 3: 2910 ms = 493 before the PCHs + 2070 building 4 + 346 testing them
+    processor time: itself 170 ms, Clang 10134 (finding headers 1145, PCHs 8031, tests 954), Ninja, hemod-key, checksums and others 64
+    memory: itself 19 MB, largest Clang 295 MB, all at once with the PCHs 819 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-plasma/plasma-workspace-6.7.6-r1 at -j4, only the planner
+  planner alone, median of 3: 3787 ms = 776 before the PCHs + 2336 building 4 + 710 testing them
+    processor time: itself 320 ms, Clang 12832 (finding headers 1426, PCHs 9054, tests 2370), Ninja, hemod-key, checksums and others 159
+    memory: itself 126 MB, largest Clang 321 MB, all at once with the PCHs 1033 MB
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+media-gfx/digikam-9.1.0 at -j4, only the planner
+  planner alone, median of 3: 7392 ms = 3797 before the PCHs + 3080 building 4 + 538 testing them
+    processor time: itself 2220 ms, Clang 15697 (finding headers 3014, PCHs 11296, tests 1426), Ninja, hemod-key, checksums and others 974
+    memory: itself 400 MB, largest Clang 435 MB, all at once with the PCHs 1541 MB
+== more PCHs than jobs, 4 threads
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-plasma/kdeplasma-addons-6.7.6 at -j4, 1 rounds, load before the last build: 4.91
+  clang   192201 ms  1.00x  (192201)  at most 875 MB, waited 0 ms for memory
+  hemod   185053 ms  1.04x  (185053)  at most 1156 MB, waited 0 ms for memory
+         30 of 360 C++ compiles can use a PCH (PCHs: 4, 131 MB, 4195 ms)
+  hemod-p16  182550 ms  1.05x  (182550)  at most 1046 MB, waited 0 ms for memory
+         40 of 360 C++ compiles can use a PCH (PCHs: 6, 187 MB, 6208 ms)
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-plasma/plasma-workspace-6.7.6-r1 at -j4, 0 rounds, load before the last build: 4.69
+  clang   843213 ms  1.00x  (843213)  at most 1775 MB, waited 0 ms for memory
+  hemod   812812 ms  1.04x  (812812)  at most 1805 MB, waited 0 ms for memory
+         66 of 1190 C++ compiles can use a PCH (PCHs: 4, 144 MB, 5636 ms)
+  hemod-p16  823462 ms  1.02x  (823462)  at most 2173 MB, waited 0 ms for memory
+         157 of 1190 C++ compiles can use a PCH (PCHs: 14, 483 MB, 15746 ms)
+== again, in another order
+limited to processors 8,24,9,25, 32768 KB of L3 cache, 8G of memory
+kde-plasma/plasma-workspace-6.7.6-r1 at -j4, 0 rounds, load before the last build: 4.51
+  clang   901266 ms  1.00x  (901266)  at most 2021 MB, waited 0 ms for memory
+  hemod-p16  792335 ms  1.14x  (792335)  at most 2161 MB, waited 0 ms for memory
+         157 of 1190 C++ compiles can use a PCH (PCHs: 14, 483 MB, 15723 ms)
+  hemod   816051 ms  1.10x  (816051)  at most 1987 MB, waited 0 ms for memory
+         66 of 1190 C++ compiles can use a PCH (PCHs: 4, 144 MB, 5509 ms)

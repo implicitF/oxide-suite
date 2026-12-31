@@ -1,0 +1,273 @@
+# hemod's Portage hooks. Source this file from /etc/portage/bashrc:
+#
+#     source /usr/local/share/hemod/bashrc
+#
+# Your own pre_pkg_setup, pre_src_configure, pre_src_compile and
+# post_src_compile keep working if they are defined above that line. If they come
+# later, or are in a package's file in /etc/portage/env, they replace hemod's.
+# Then call hemod_sweep, hemod_check, hemod_setup and hemod_cleanup from them.
+#
+# Nothing here runs unless a package sets HEMOD_ENABLE=yes (see env/hemod.conf).
+# Even then, a package only gets precompiled headers if its exact version is in
+# the file HEMOD_ALLOWLIST, and HEMOD_VERIFIED has a record of it that still fits.
+# Without these files, no package does.
+# Problems in hemod_setup never stop a build: it goes on without hemod.
+
+# Stop early, with a clear message, if the compiler the wrapper needs is missing.
+hemod_check() {
+	[[ ${HEMOD_ENABLE} == yes ]] || return 0
+	local tool cc=${CC:-hemocc} cxx=${CXX:-hemocc++} # these two may have options after the name
+	for tool in "${cc%% *}" "${cxx%% *}" "${HEMOD_REAL_CC:-clang}" "${HEMOD_REAL_CXX:-clang++}"; do
+		type -P "${tool}" >/dev/null ||
+			die "hemod is enabled for this package, but \"${tool}\" can't be found. See HEMOD_REAL_CC and HEMOD_REAL_CXX."
+	done
+}
+
+# Is this a directory hemod_setup made, for a build of this user? With userpriv,
+# Portage compiles as its own user but runs pkg_setup and some die hooks as root,
+# so root may also remove that user's directories.
+_hemod_ours() {
+	[[ ${1##*/} == hemod-???????? && -d $1 && ! -L $1 ]] || return 1
+	[[ -O $1 ]] || [[ ${EUID} == 0 && $(stat -c %U -- "$1") == "${PORTAGE_USERNAME:-portage}" ]]
+}
+
+# Delete one build's directory in /dev/shm.
+_hemod_remove() {
+	local dir=$1 root=${HEMOD_SHM_ROOT:-/dev/shm}
+	[[ ${dir%/*} == "${root}" ]] && _hemod_ours "${dir}" || return 1
+	rm -rf --one-file-system -- "${dir}"
+}
+
+# Remove directories whose build is gone. A live build holds a lock on its
+# directory, and the kernel frees it however the build ends. The build user can
+# put anything in these directories, so nothing inside them is opened. The "/."
+# makes opening fail for anything that isn't a directory, such as a pipe put in
+# its place, which would hang.
+# This also runs before pkg_setup, which is always root and so can remove what
+# builds of either user left.
+hemod_sweep() {
+	[[ ${HEMOD_ENABLE} == yes ]] || return 0
+	local dir fd
+	for dir in "${HEMOD_SHM_ROOT:-/dev/shm}"/hemod-????????; do
+		_hemod_ours "${dir}" || continue
+		{ exec {fd}<"${dir}/."; } 2>/dev/null || continue
+		flock -n -x "${fd}" && _hemod_remove "${dir}"
+		exec {fd}<&-
+	done
+}
+
+# Make a directory in /dev/shm and lock it. This shell holds the lock until the
+# compile phase ends. Another build's sweep can remove the directory just before
+# it is locked, so check that it is still there, and try again if not.
+_hemod_new_dir() {
+	local _
+	for _ in 1 2 3; do
+		dir=$(mktemp -d "${HEMOD_SHM_ROOT:-/dev/shm}/hemod-XXXXXXXX") || break
+		{ exec {_HEMOD_LOCK}<"${dir}/."; } 2>/dev/null && flock -n -s "${_HEMOD_LOCK}" && [[ -d ${dir} ]] && return 0
+	done
+	return 1
+}
+
+_hemod_earlier_attempt() {
+	ewarn "hemod: an earlier attempt already compiled files with them. Clean the package first to build it without."
+}
+_hemod_how_to_verify() {
+	ewarn "hemod: compare the package with hemod's tests/compare-package.sh --record, and copy the new record there."
+}
+
+# Start the planner on every Ninja build directory. It runs next to the first
+# build steps. Until it is done, hemocc++ waits on the lock it holds on
+# "planning", which the kernel frees however the planner ends. If it fails or
+# finds nothing, there is no index, and hemocc++ only runs Clang. The same goes if
+# anything isn't as in the package's record. There is no way to skip that check.
+# The planner isn't a child of this shell, because some eclasses wait for all of
+# those. It also keeps this shell's lock on the directory, so while it runs, no
+# sweep can remove the directory.
+_hemod_start_planner() {
+	local builds=() args=() file lock plan=${HEMOD_PLAN:-hemod-plan} record=${HEMOD_VERIFIED}/${CATEGORY}/${PF}.txt
+	mapfile -d '' -t builds < <(find "${WORKDIR}" -name build.ninja -type f -print0 2>/dev/null)
+	((${#builds[@]})) || return 0
+	type -P "${plan}" >/dev/null || { ewarn "hemod: \"${plan}\" can't be found, building without it"; return 0; }
+	if [[ -z ${HEMOD_VERIFIED} || ! -f ${record} || ! -r ${record} ]]; then
+		ewarn "hemod: no precompiled headers, because there is no record of ${CATEGORY}/${PF} in ${HEMOD_VERIFIED:-HEMOD_VERIFIED} that user $(id -un) can read."
+		_hemod_how_to_verify
+		[[ ! ${_HEMOD_EARLIER} ]] || _hemod_earlier_attempt
+		return 0
+	fi
+	for file in "${builds[@]}"; do args+=(--build-dir "${file%/*}"); done
+	[[ " ${MAKEOPTS} " =~ [[:space:]](-j|--jobs[=[:space:]])[[:space:]]*([0-9]+)[[:space:]] ]] && args+=(--jobs "${BASH_REMATCH[2]}") || args+=(--jobs "$(nproc)")
+	mkdir "${HEMOD_DIR}/planning" && exec {lock}<"${HEMOD_DIR}/planning/." && flock -x "${lock}" || return 0
+	( "${plan}" --dir "${HEMOD_DIR}" --headers "${T}/hemod-headers" --work "${WORKDIR}" "${args[@]}" --record "${record}" \
+		</dev/null >"${T}/hemod-plan.log" 2>&1 & )
+	exec {lock}<&-
+}
+
+# Compare what a compile read, as hemocc++ wrote it down, with the package's record. Both
+# have a checksum and a name in each line, but only a name for files outside the package,
+# which the planner has checked already.
+_hemod_what_changed() {
+	awk 'FNR == 1 { file++ }
+		file == 1 { if (/^(file|read|made) /) known[substr($0, 77)] = substr($0, 12, 64); next }
+		FNR == 1 { next }
+		{ lines++ }
+		/^- / { name = substr($0, 3); if (!(name in known)) { print name " wasn\047t read then"; n++ } next }
+		{ name = substr($0, 66) }
+		!(name in known) { print name " wasn\047t read then"; n++; next }
+		known[name] != substr($0, 1, 64) { print name " changed"; n++ }
+		END { if (!n) print lines ? "other files of those in the record" : "a file that hemod can\047t find again, or that is behind a linked directory and \"..\"" }
+	' "${HEMOD_VERIFIED}/${CATEGORY}/${PF}.txt" "${T}/hemod-changed.log" 2>/dev/null
+}
+
+# Wait for the planner, so that nothing writes to the directory while it is
+# removed. It only takes a moment: a planner still at work here means the build
+# ended early. Then say how it went. Only for the user the build runs as.
+_hemod_finish_planner() {
+	local dir=$1 lock line="" ended=""
+	[[ -d ${dir}/planning ]] && { exec {lock}<"${dir}/planning/."; } 2>/dev/null || return 0
+	flock -s -w 10 "${lock}" && ended=yes
+	exec {lock}<&-
+	[[ -O ${dir} && -O ${T}/hemod-plan.log ]] || return 0
+	read -r line < "${T}/hemod-plan.log"
+	if [[ ${line} =~ ^[0-9]+\ of\ [0-9]+ ]]; then
+		einfo "hemod: ${line}"
+	elif [[ ${ended} ]]; then
+		ewarn "hemod: the planner failed, so there were no precompiled headers: ${line:-it left no message}"
+	fi
+	if grep -q "^  stale: " "${T}/hemod-plan.log"; then
+		ewarn "hemod: the record of ${CATEGORY}/${PF} is stale, so it was built without precompiled headers:"
+		while IFS= read -r line; do [[ ${line} != "  stale: "* ]] || ewarn "hemod:   ${line#  stale: }"; done < "${T}/hemod-plan.log"
+		_hemod_how_to_verify
+		[[ ! ${_HEMOD_EARLIER} ]] || _hemod_earlier_attempt
+	fi
+	if [[ -f ${dir}/changed && ! -L ${dir}/changed ]]; then
+		cp -- "${dir}/changed" "${T}/hemod-changed.log"
+		read -r line < "${T}/hemod-changed.log"
+		ewarn "hemod: ${line#"${WORKDIR}/"} read something else than when ${CATEGORY}/${PF} was compared. So it was"
+		ewarn "hemod: compiled again without a precompiled header, and no later file got one:"
+		while IFS= read -r line; do ewarn "hemod:   ${line}"; done < <(_hemod_what_changed)
+		_hemod_how_to_verify
+	fi
+	if [[ -s ${dir}/failed ]]; then
+		cp -- "${dir}/failed" "${T}/hemod-failed.log"
+		ewarn "hemod: $(wc -l < "${T}/hemod-failed.log") compiles failed with a PCH, and were repeated without it."
+		ewarn "hemod: see ${T}/hemod-failed.log"
+	fi
+}
+
+# Is this exact version of the package in the list? Each line is one
+# category/package-version. Nothing in it is a pattern, so one line can never
+# turn on a package that nobody compared.
+_hemod_allowed() {
+	local name rest
+	[[ -f ${HEMOD_ALLOWLIST} && -r ${HEMOD_ALLOWLIST} && -n ${CATEGORY} && -n ${PF} ]] || return 1
+	while read -r name rest || [[ -n ${name} ]]; do
+		name=${name%$'\r'} # from an editor that uses Windows line ends
+		[[ ${name} == "${CATEGORY}/${PF}" ]] && return 0
+	done < "${HEMOD_ALLOWLIST}"
+	return 1
+}
+
+# Does another computer compile parts of this package? Say with which program. Portage
+# turns them on in FEATURES, but they can also be in front of the compiler in PATH.
+# ccache runs the next one there, so look behind it.
+_hemod_distributed() {
+	local word names=() cxx=${HEMOD_REAL_CXX:-clang++}
+	while IFS= read -r word; do
+		word=$(readlink -f -- "${word}"); names+=("${word##*/}")
+		[[ ${word##*/} == ccache ]] || break
+	done < <(type -aP -- "${cxx}"; type -aP -- "${cxx##*/}")
+	for word in ${FEATURES} "${names[@]}"; do
+		case ${word} in distcc*|icecream|icecc*) echo "${word}"; return 0 ;; esac
+	done
+	return 1
+}
+
+hemod_setup() {
+	[[ ${HEMOD_ENABLE} == yes && -d ${T} ]] || return 0
+	hemod_cleanup # from an earlier attempt in the same build directory, or an earlier call
+	hemod_sweep
+	_HEMOD_EARLIER=$(find "${T}/hemod-headers" -name '*.h' ! -name '*.probe.h' -print -quit 2>/dev/null)
+	# Without HEMOD_DIR, hemocc++ only runs Clang.
+	if ! _hemod_allowed; then
+		if [[ -e ${HEMOD_ALLOWLIST} && ! -r ${HEMOD_ALLOWLIST} ]]; then
+			ewarn "hemod: no precompiled headers, because user $(id -un) can't read ${HEMOD_ALLOWLIST}"
+		else
+			einfo "hemod: no precompiled headers, because ${CATEGORY}/${PF} isn't in ${HEMOD_ALLOWLIST:-an allowlist}"
+		fi
+		[[ ! ${_HEMOD_EARLIER} ]] || _hemod_earlier_attempt
+		return 0
+	fi
+
+	local dir other
+	if other=$(_hemod_distributed); then
+		ewarn "hemod: no precompiled headers, because ${other} can compile on other computers, and those don't have them"
+		[[ ! ${_HEMOD_EARLIER} ]] || _hemod_earlier_attempt
+		return 0
+	fi
+	_hemod_new_dir || { ewarn "hemod: no directory in /dev/shm, building without it"; return 0; }
+	if ln -sT "${dir}" "${T}/hemod" && [[ ! -L ${T}/hemod-headers ]] && mkdir -p "${T}/hemod-headers"; then
+		# Umbrella headers go in hemod-headers, which outlives the compile phase.
+		# In /dev/shm, deleting them would make src_install compile everything again.
+		export HEMOD_DIR="${T}/hemod"
+		# This shell runs as the build user and gets here however it ends,
+		# except by SIGKILL. The die hook and the next build's sweep cover that.
+		# A stopped build often gets the signal twice. The second one must not
+		# end the commands hemod_cleanup runs.
+		[[ -n $(trap -p EXIT) ]] || trap 'trap "" HUP INT TERM; hemod_cleanup' EXIT
+		_hemod_start_planner
+	else
+		ewarn "hemod: setup failed, building without it"
+		_hemod_remove "${dir}"
+		hemod_cleanup
+	fi
+	return 0
+}
+
+# Runs after src_compile, when the phase's shell exits, and as a die hook.
+# Portage may run the die hook in a new process that has none of our variables,
+# so the link in ${T} is what counts. The build user can change that link, so it
+# only counts for a directory with the same owner.
+hemod_cleanup() {
+	local dir
+	if [[ -n ${T} && -L ${T}/hemod ]]; then
+		dir=$(readlink "${T}/hemod")
+		if [[ -z ${dir} || -e ${dir} ]]; then
+			[[ $(stat -c %u -- "${T}/hemod") == "$(stat -c %u -- "${dir}" 2>/dev/null)" ]] && _hemod_ours "${dir}" &&
+				_hemod_finish_planner "${dir}" && _hemod_remove "${dir}" ||
+				ewarn "hemod: did not remove ${dir}"
+		fi
+		rm -f -- "${T}/hemod"
+	fi
+	[[ -z ${_HEMOD_LOCK} ]] || { exec {_HEMOD_LOCK}<&-; } 2>/dev/null
+	unset HEMOD_DIR _HEMOD_LOCK
+	return 0
+}
+
+# Make NAME run the user's own hook of that name, if there is one, and FUNCTION.
+_hemod_hook() {
+	local name=$1 function=$2 old
+	old=$(declare -f "${name}")
+	if [[ -z ${old} ]]; then
+		eval "${name}() { : hemod-hook; ${function}; }"
+	elif [[ ${old} != *": hemod-hook;"* ]]; then # otherwise Portage reloaded it from an earlier phase
+		eval "_hemod_user_${old}"
+		if [[ ${name} == pre_* ]]; then
+			eval "${name}() { : hemod-hook; _hemod_user_${name}; ${function}; }"
+		else
+			eval "${name}() { : hemod-hook; ${function}; _hemod_user_${name}; }"
+		fi
+	fi
+}
+_hemod_hook pre_pkg_setup hemod_sweep
+_hemod_hook pre_src_configure hemod_check
+_hemod_hook pre_src_compile hemod_setup
+_hemod_hook post_src_compile hemod_cleanup
+
+# Portage reloads variables from earlier phases. These are only valid in the
+# compile phase that set them.
+unset HEMOD_DIR _HEMOD_LOCK
+
+# Portage refuses this call while it only reads metadata, and every package would fail.
+if [[ ${EBUILD_PHASE} != depend ]]; then
+	register_die_hook hemod_cleanup
+fi

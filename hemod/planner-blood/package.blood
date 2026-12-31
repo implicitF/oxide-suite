@@ -1,0 +1,6 @@
+Package {
+    name: "hemod_plan"
+    version: "0.1.0"
+    entry: "hemod_plan.main"
+    toolchain: "0.0.26"
+}

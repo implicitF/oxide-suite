@@ -1,0 +1,135 @@
+app-i18n/uchardet-0.0.8	pass	16	
+app-text/doxygen-1.16.1	pass	80	
+app-text/qpdf-12.4.2-r1	pass	135	
+dev-libs/double-conversion-3.4.0	pass	8	
+dev-libs/kirigami-addons-1.16.1	pass	156	
+dev-libs/protobuf-31.1	pass	690	
+dev-qt/qtmultimedia-6.12.1	pass	98	
+dev-qt/qtpositioning-6.12.1	pass	76	
+dev-qt/qtquick3d-6.12.1	fail	991	the calls were compared for every compile that got a PCH;... with the PCHs of the build;no function calls something else because of a PCH
+dev-qt/qttools-6.12.1	pass	117	
+games-engines/box2d-2.4.2-r1	pass	7	
+gui-apps/sddm-0.21.0_p20260819-r1	pass	54	
+kde-apps/ark-26.08.3	pass	118	
+kde-apps/baloo-widgets-26.08.3	pass	34	
+kde-apps/dolphin-26.08.3	pass	147	
+kde-apps/filelight-26.08.3	pass	62	
+kde-apps/gwenview-26.08.3	fail	172	every file is identical;no function calls something else because of a PCH
+kde-apps/kate-26.08.3	fail	73	no function calls something else because of a PCH
+kde-apps/kate-addons-26.08.3	fail	281	no function calls something else because of a PCH
+kde-apps/kate-lib-26.08.3	fail	77	no function calls something else because of a PCH
+kde-apps/kcalc-26.08.3	pass	32	
+kde-apps/kdenlive-26.12.0-r1	fail	364	no function calls something else because of a PCH
+kde-apps/kio-extras-26.08.3	pass	114	
+kde-apps/konsole-26.08.3	pass	158	
+kde-apps/kwalletmanager-26.08.3	pass	61	
+kde-apps/libkdcraw-26.08.3	pass	32	
+kde-apps/okular-26.08.3	pass	170	
+kde-frameworks/attica-6.32.0	pass	60	
+kde-frameworks/baloo-6.32.0	pass	491	
+kde-frameworks/bluez-qt-6.32.0	pass	84	
+kde-frameworks/karchive-6.32.0	pass		compared for Milestone 3
+kde-frameworks/kauth-6.32.0	pass	46	
+kde-frameworks/kbookmarks-6.32.0	pass	63	
+kde-frameworks/kcmutils-6.32.0	pass	55	
+kde-frameworks/kcodecs-6.32.0	pass		compared for Milestone 3
+kde-frameworks/kcolorscheme-6.32.0	pass	44	
+kde-frameworks/kcompletion-6.32.0	pass	48	
+kde-frameworks/kconfig-6.32.0	pass		compared for Milestone 3
+kde-frameworks/kconfigwidgets-6.32.0	pass	43	
+kde-frameworks/kcontacts-6.32.0	pass	73	
+kde-frameworks/kcoreaddons-6.32.0-r1	pass		compared for Milestone 3
+kde-frameworks/kdeclarative-6.32.0	pass	63	
+kde-frameworks/kdnssd-6.32.0	pass	48	
+kde-frameworks/kfilemetadata-6.32.0	pass	58	
+kde-frameworks/kguiaddons-6.32.0	pass	56	
+kde-frameworks/kholidays-6.32.0	pass	36	
+kde-frameworks/kiconthemes-6.32.0	pass	74	
+kde-frameworks/kimageformats-6.32.0	pass	67	
+kde-frameworks/kio-6.32.0-r1	fail	322	every file is identical;no function calls something else because of a PCH
+kde-frameworks/kirigami-6.32.0-r1	pass	129	
+kde-frameworks/kitemmodels-6.32.0	pass	37	
+kde-frameworks/kitemviews-6.32.0	pass	32	
+kde-frameworks/kjobwidgets-6.32.0	pass	57	
+kde-frameworks/knewstuff-6.32.0	pass	115	
+kde-frameworks/knotifications-6.32.0	pass	56	
+kde-frameworks/knotifyconfig-6.32.0	pass	34	
+kde-frameworks/kparts-6.32.0	pass	46	
+kde-frameworks/kpeople-6.32.0	pass	49	
+kde-frameworks/kquickcharts-6.32.0	pass	46	
+kde-frameworks/krunner-6.32.0	pass	35	
+kde-frameworks/kservice-6.32.0	pass	54	
+kde-frameworks/kstatusnotifieritem-6.32.0	pass	42	
+kde-frameworks/ksvg-6.32.0	pass	62	
+kde-frameworks/ktexteditor-6.32.0-r1	pass	138	
+kde-frameworks/ktextwidgets-6.32.0	pass	47	
+kde-frameworks/kunitconversion-6.32.0	pass	32	
+kde-frameworks/kwidgetsaddons-6.32.0	pass		compared for Milestone 3
+kde-frameworks/kwindowsystem-6.32.0	pass	68	
+kde-frameworks/kxmlgui-6.32.0	pass	39	
+kde-frameworks/modemmanager-qt-6.32.0	pass	127	
+kde-frameworks/prison-6.32.0	pass	56	
+kde-frameworks/purpose-6.32.0	pass	63	
+kde-frameworks/solid-6.32.0	pass		compared for Milestone 3
+kde-frameworks/sonnet-6.32.0	pass	65	
+kde-frameworks/syntax-highlighting-6.32.0-r1	pass	375	
+kde-frameworks/threadweaver-6.32.0-r1	pass	48	
+kde-misc/kdeconnect-26.08.3-r1	fail	1132	installing compiles nothing that it doesn't compile with Clang alone
+kde-plasma/aurorae-6.7.6	pass	49	
+kde-plasma/bluedevil-6.7.6	pass	59	
+kde-plasma/breeze-6.7.6	pass	59	
+kde-plasma/discover-6.7.6	pass	109	
+kde-plasma/drkonqi-6.7.6	pass	102	
+kde-plasma/kactivitymanagerd-6.7.6	pass	79	
+kde-plasma/kde-gtk-config-6.7.6	pass	46	
+kde-plasma/kdecoration-6.7.6	pass	46	
+kde-plasma/kdeplasma-addons-6.7.6	pass	243	
+kde-plasma/keditfiletype-6.7.6	pass	40	
+kde-plasma/kglobalacceld-6.7.6	pass	65	
+kde-plasma/kinfocenter-6.7.6	pass	70	
+kde-plasma/kmenuedit-6.7.6	pass	52	
+kde-plasma/krdp-6.7.6	pass	69	
+kde-plasma/kscreenlocker-6.7.6	pass	74	
+kde-plasma/ksystemstats-6.7.6	pass	87	
+kde-plasma/kwayland-6.7.6	pass	70	
+kde-plasma/kwin-6.7.6-r1	pass	1015	
+kde-plasma/libkscreen-6.7.6	pass	73	
+kde-plasma/libksysguard-6.7.6	pass	77	
+kde-plasma/libplasma-6.7.6	pass	145	
+kde-plasma/plasma-activities-stats-6.7.6-r1	pass	45	
+kde-plasma/plasma-browser-integration-6.7.6	pass	37	
+kde-plasma/plasma-desktop-6.7.6	fail	293	no compile had to be repeated;no function calls something else because of a PCH
+kde-plasma/plasma-disks-6.7.6	pass	41	
+kde-plasma/plasma-firewall-6.7.6	pass	49	
+kde-plasma/plasma-integration-6.7.6	pass	71	
+kde-plasma/plasma-nm-6.7.6	fail	223	no function calls something else because of a PCH
+kde-plasma/plasma-pa-6.7.6	pass	65	
+kde-plasma/plasma-systemmonitor-6.7.6	pass	59	
+kde-plasma/plasma-vault-6.7.6	pass	68	
+kde-plasma/plasma-workspace-6.7.6-r1	pass	1350	
+kde-plasma/plasma5support-6.7.6	pass	107	
+kde-plasma/powerdevil-6.7.6	pass	152	
+kde-plasma/print-manager-6.7.6	pass	73	
+kde-plasma/spectacle-6.7.6	pass	95	
+kde-plasma/systemsettings-6.7.6	pass	61	
+kde-plasma/xdg-desktop-portal-kde-6.7.6	pass	159	
+media-gfx/digikam-9.1.0	fail	1865	every file is identical;no function calls something else because of a PCH
+media-gfx/hugin-2026.0.0	clang build failed	40	
+media-gfx/inkscape-1.4.4-r1	pass	3357	
+media-gfx/skanpage-26.08.3	pass	43	
+media-libs/glu-9.0.3	pass	20	
+media-libs/kcolorpicker-0.3.1-r1	pass	41	
+media-libs/kimageannotator-0.7.2	pass	89	
+media-libs/kquickimageeditor-0.7.0.1	pass	62	
+media-libs/mlt-7.42.0	pass	185	
+media-libs/opentimelineio-0.18.1	pass	26	
+media-libs/shaderc-2026.4	pass	26	
+media-libs/taglib-2.3.2-r1	fail		compared for Milestone 3, for 32 and 64 bit
+media-libs/zxing-cpp-2.3.0-r1	pass	32	
+media-sound/easyeffects-8.3.0	pass	189	
+media-video/obs-studio-33.0.2	pass	206	
+net-misc/freerdp-3.32.1	pass	94	
+sci-libs/hdf5-2.2.0	fail	99	every file is identical
+sys-block/partitionmanager-26.08.3	pass	31	
+sys-libs/kpmcore-26.08.3	pass	78	
+x11-misc/xsettingsd-1.0.4	pass	18	

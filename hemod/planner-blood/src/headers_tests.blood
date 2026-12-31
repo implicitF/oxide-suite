@@ -1,0 +1,60 @@
+namespace hemod_plan
+
+fn work() -> Project { Project { work: "/w", real_work: "/real" } }
+
+fn chosen(names: Vec<str>, tree: str) -> str { std.text.join(choose(names, [], Tree.parse(tree), work()).names, " ") }
+
+test "the probe" {
+    assert probe(["a", "b/c.h"]) == "#if __has_include(<a>)\n#include <a>\n#endif\n#if __has_include(<b/c.h>)\n#include <b/c.h>\n#endif\n"
+    assert umbrella(["a", "b/c.h"]) == "#include <a>\n#include <b/c.h>\n"
+    assert missing_probe(["a"]).ends_with("#if !__has_include(<a>)\nhemod_missing \"a\"\n#endif\n")
+    assert has_assertions("int x;\nhemod_assertions\n") && !has_assertions("hemod_missing \"a\"\n")
+}
+
+test "reading Clang's list of headers" {
+    let t = Tree.parse(". /i/a\n.. /i/b\n... /i/c\n.. /i/d\n. /i/x/../e\nwarning: . no\n.. /i/b\n....... /i/too-deep\n")
+    assert t.top.len() == 2 && t.paths[t.top[1]] == "/i/e"
+    assert t.closure([t.top[0]]).len() == 4
+    assert t.closure([t.top[1]]).len() == 3 // b, and c through the first time b was seen
+}
+
+test "which headers may be in a PCH" {
+    assert chosen(["a", "b", "c"], ". /i/a\n. /i/b\n. /i/c\n") == "a b c"
+    assert chosen(["a", "b", "c"], ". /i/a\n. /i/c\n") == "a c" // b doesn't exist
+    assert chosen(["a", "b"], ". /i/a\n.. /w/config.h\n. /i/b\n") == "b"
+    assert chosen(["a", "b"], ". /i/a\n.. /real/config.h\n. /i/b\n") == "b"
+    assert chosen(["a", "b"], ". /i/a\n.. ../relative.h\n. /i/b\n") == "b"
+    assert chosen(["a", "b"], ". /i/a\n.. /i/qdebug.h\n. /i/b\n") == "b"
+    assert chosen(["a", "b"], ". /i/a\n.. /i/iostream\n. /i/b\n") == "b"
+    // qdebug.h was first seen under a, and b includes it too.
+    assert chosen(["a", "b", "c"], ". /i/a\n.. /i/h\n... /i/qdebug.h\n. /i/b\n.. /i/h\n. /i/c\n") == "c"
+}
+
+test "rare headers" {
+    let c = choose(["a", "b"], ["aa", "c"], Tree.parse(". /i/a\n. /i/b\n. /i/aa\n.. /i/x\n. /i/c\n"), work())
+    assert c.names.len() == 2 && c.files.len() == 2 && c.tops.len() == 4
+    let one = Set.new<str>()
+    let _ = one.insert("aa")
+    assert c.tops_of(one) == [2]
+}
+
+test "the source that tests a PCH" {
+    assert empty_source(choose(["a"], [], Tree.parse(". /i/a\n"), work())) == "int hemod_counter = __COUNTER__;\n"
+    assert empty_source(choose(["a"], [], Tree.parse(". /i/a\n.. /i/qversiontagging.h\n"), work())) == "#include \"/i/qversiontagging.h\"\nint hemod_counter = __COUNTER__;\n"
+}
+
+test "which sources gain from it" {
+    let have = Set.new<str>()
+    let _ = have.insert("a")
+    let qt = Set.new<str>()
+    for n in ["a", "QList"] { let _ = qt.insert(n.clone()) }
+    let t = Tree.parse(". /i/a\n")
+    let c = choose(["a"], [], t, work())
+    assert c.refuses(have, [], t).is_none()
+    assert c.refuses(Set.new<str>(), [], t).is_some()
+    let t = Tree.parse(". /i/a\n.. /i/qversiontagging.h\n. /i/QtTypes\n")
+    let c = choose(["a"], ["QtTypes"], t, work())
+    assert c.refuses(have, [0, 1], t).is_some() && c.refuses(qt, [0, 1], t).is_none()
+    assert c.refuses(qt, [0, 2], t).is_some() // uses Qt, but only a header without the tag
+    assert is_qt("QtCore/QList") && is_qt("qlist.h") && is_qt("QList") && !is_qt("Queue.h") && !is_qt("vector")
+}

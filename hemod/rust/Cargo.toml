@@ -1,0 +1,28 @@
+[package]
+name = "hemod"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+publish = false
+
+# No dependencies, so that it builds without a network, as Portage does.
+[dependencies]
+
+# It has no Rust `main`, so it can't have Rust's tests. It has tests/shim.sh.
+[[bin]]
+name = "hemocc"
+path = "src/bin/hemocc.rs"
+test = false
+
+[profile.test]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
