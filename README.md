@@ -39,10 +39,12 @@ differ: whether a copy is left depends on the optimizer.
 
 **When it pays off.** Each new version of a package needs its groups to be found again, and
 that takes longer than one build saves on the same computer: about 5 minutes for KWin, to
-save 1 to 2. So `alloy` is for packages that are built several times, or for a fast computer
-that finds the groups for slower ones. The record only fits if compiler, headers and kind of
-processor are the same, so it has to be made for the slower computer, with a copy of its
-files.
+save 1 to 2. So `alloy` is for packages that are built several times on the same system.
+
+It is no good for making builds on a slower computer faster. To find the groups, the fast one
+has to build the whole package with the other's compiler, headers and options. That gives a
+finished package, which the slower one can install in seconds. Portage can do that already
+(`buildpkg` and a binary package host).
 
 ### `lockjaw`
 
