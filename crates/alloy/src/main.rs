@@ -55,7 +55,7 @@ fn real() -> String {
 }
 
 fn learn(all: &[String]) -> Result<(), String> {
-    let o = Options::read(all, &["work", "record", "package", "jobs", "most", "share"])?;
+    let o = Options::read(all, &["work", "record", "package", "jobs", "most", "share", "for"])?;
     let start = Instant::now();
     let say = |t: String| eprintln!("[{:5.1} s] {t}", start.elapsed().as_secs_f64());
     let work = Work::new(o.get("work")?);
@@ -73,7 +73,7 @@ fn learn(all: &[String]) -> Result<(), String> {
     let tmp = std::env::temp_dir().join(format!("alloy-learn-{}", std::process::id()));
     std::fs::create_dir(&tmp).map_err(|e| format!("{}: {e}", tmp.display()))?;
     let jobs = o.number("jobs", compilers())? as usize;
-    let settings = learn::Settings { most: o.number("most", 8.0)? as usize, jobs, share: o.number("share", 0.02)? };
+    let settings = learn::Settings { most: o.number("most", 12.0)? as usize, jobs, share: o.number("share", 1.0 / (1.5 * o.number("for", processors())?))?, explain: std::env::var_os("ALLOY_VERBOSE").is_some() };
     let l = learn::learn(&files, &uses, &dir_of, &took, &tmp.to_string_lossy(), &settings, &say);
     let _ = std::fs::remove_dir_all(&tmp);
     let l = l?;
@@ -114,7 +114,7 @@ fn main() -> ExitCode {
         Some((c, rest)) if c == "learn" => learn(rest),
         Some((c, rest)) if c == "plan" => plan(rest),
         Some((c, [file, name])) if c == "show" => std::fs::read(file).map(|t| ir::show(&t, name).iter().for_each(|t| println!("{t}"))).map_err(|e| e.to_string()),
-        _ => Err("usage: alloy learn --work DIR [--record FILE --package NAME] [--jobs N] [--most N] [--share X] BUILD_DIR...\n       alloy plan --work DIR --record FILE --to DIR [--jobs N]".into()),
+        _ => Err("usage: alloy learn --work DIR [--record FILE --package NAME] [--jobs N] [--for JOBS] [--most N] [--share X] BUILD_DIR...\n       alloy plan --work DIR --record FILE --to DIR [--jobs N]".into()),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,

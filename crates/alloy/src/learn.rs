@@ -14,8 +14,10 @@ pub struct Settings {
     /// The most files in a group.
     pub most: usize,
     pub jobs: usize,
-    /// How long one group may take, compared with the whole build at full speed.
+    /// How long one group may take, as a share of the time that all compiles take together.
     pub share: f64,
+    /// Say why groups are refused.
+    pub explain: bool,
 }
 
 pub struct Group {
@@ -36,6 +38,15 @@ pub struct Learned {
 struct Compiled {
     meaning: Meaning,
     read: Vec<String>,
+}
+
+/// The line that fits the points best, without a negative part: `(a, b)` for `y = a + b x`.
+fn line(points: &[(f64, f64)]) -> (f64, f64) {
+    let n = points.len().max(1) as f64;
+    let (x, y) = (points.iter().map(|p| p.0).sum::<f64>() / n, points.iter().map(|p| p.1).sum::<f64>() / n);
+    let (over, under) = points.iter().fold((0.0, 0.0), |a, p| (a.0 + (p.0 - x) * (p.1 - y), a.1 + (p.0 - x) * (p.0 - x)));
+    let slope = if under > 0.0 { (over / under).clamp(0.0, if x > 0.0 { y / x } else { 0.0 }) } else { 0.0 };
+    (y - slope * x, slope)
 }
 
 /// Which members a failed compile blames: those whose lines, or whose headers, have errors.
@@ -93,7 +104,7 @@ fn check_steady(compiler: &str, tmp: &str) -> Result<(), String> {
 }
 
 /// Compiles one text as far as the code before optimization.
-fn compile(dir: &str, flags: &[String], source: &str, tag: &str) -> Result<Compiled, String> {
+fn code(dir: &str, flags: &[String], source: &str, tag: &str) -> Result<(Vec<u8>, Vec<String>), String> {
     let deps = format!("{tag}.d");
     let run = Command::new(&flags[0])
         .args(&flags[1..])
@@ -113,7 +124,21 @@ fn compile(dir: &str, flags: &[String], source: &str, tag: &str) -> Result<Compi
     let mut read: Vec<String> = words(&list).unwrap_or_default().into_iter().map(|w| join(dir, &String::from_utf8_lossy(&w))).collect();
     read.sort();
     read.dedup();
-    Ok(Compiled { meaning: ir::read(&run.stdout), read })
+    Ok((run.stdout, read))
+}
+
+fn compile(dir: &str, flags: &[String], source: &str, tag: &str) -> Result<Compiled, String> {
+    code(dir, flags, source, tag).map(|(text, read)| Compiled { meaning: ir::read(&text), read })
+}
+
+/// The first line in which a name differs between a file and its group.
+fn explain(file: &[u8], group: &[u8], name: &str) -> String {
+    let (a, b) = (ir::show(file, name).join("\n"), ir::show(group, name).join("\n"));
+    let cut = |l: Option<&str>| l.unwrap_or("(nothing)").chars().take(700).collect::<String>();
+    match a.lines().zip(b.lines()).find(|(x, y)| x != y) {
+        Some((x, y)) => format!("\n      alone: {}\n      group: {}", cut(Some(x)), cut(Some(y))),
+        None => format!("\n      alone: {} lines, group: {} lines", a.lines().count(), b.lines().count()),
+    }
 }
 
 /// A path without `.` and `..`, from a directory.
@@ -170,12 +195,20 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
     let total: f64 = took.iter().sum();
     let longest = took.iter().copied().fold(0.0, f64::max);
     let limit = (total * s.share).max(longest);
-    // What a file adds to a group: its own time without that of the headers, about.
-    let base = |k: &[usize]| k.iter().map(|i| took[*i]).fold(f64::MAX, f64::min) * 0.8;
-    let fits = |group: &[usize], more: &[usize], base: f64| {
-        let time: f64 = group.iter().chain(more).map(|i| (took[*i] - base).max(0.0)).sum();
-        group.len() + more.len() <= s.most && base + time <= limit
+    // A compile reads headers, which takes about as long for each file, and then works on the
+    // code, which takes as long as there is much. Both can be told from the files alone. A
+    // group reads the headers once, and has each inline function once.
+    let size = |i: usize| meaning.get(&i).map_or(0.0, |m| m.sizes.values().map(|s| *s as f64).sum());
+    let (fixed, per_byte) = line(&wanted.iter().filter(|i| meaning.contains_key(i)).map(|i| (size(*i), took[*i])).collect::<Vec<_>>());
+    let expect = |group: &[usize]| {
+        let mut all: HashMap<&str, u32> = HashMap::new();
+        for (name, size) in group.iter().flat_map(|i| &meaning[i].sizes) {
+            all.entry(name).and_modify(|s| *s = (*s).max(*size)).or_insert(*size);
+        }
+        // Own headers of each file come on top.
+        fixed * (1.0 + 0.1 * (group.len() - 1) as f64) + per_byte * all.values().map(|s| *s as f64).sum::<f64>()
     };
+    let fits = |group: &[usize]| group.len() <= s.most && expect(group) <= limit;
 
     // What runs before main must keep its order among all files of a library. The code of a
     // group goes where the first such file of it is, so between that one and the last one
@@ -209,12 +242,12 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
     *notes.entry("in a static library, and runs something before main").or_default() += wanted.iter().filter(|i| meaning.contains_key(i) && alone_in_archive(**i)).count();
     let mut refused: HashSet<Vec<usize>> = HashSet::new();
     let (mut tried, mut definitions) = (0, 0);
+    let (mut grouped, mut idle) = (0, 0);
     for round in 0..8 {
         // Which groups to try: first the files side by side, later those that are left with
         // others, and those that are left added to groups that have room.
         let mut tries: Vec<(usize, Vec<usize>, Option<usize>)> = Vec::new();
         for (k, rest) in left.iter_mut().enumerate() {
-            let base = base(&kinds[k]);
             if round > 0 {
                 let mut n = 0;
                 rest.retain(|i| {
@@ -224,7 +257,7 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
                         let mut new = members.clone();
                         new.push(*i);
                         new.sort_by_key(|i| place(*i).unwrap()[0].1);
-                        if fits(members, &[*i], base) && ordered(&new) && !refused.contains(&new) && !tries.iter().any(|t| t.0 == k && t.2 == Some(g)) {
+                        if ordered(&new) && fits(&new) && !refused.contains(&new) && !tries.iter().any(|t| t.0 == k && t.2 == Some(g)) {
                             tries.push((k, new, Some(g)));
                             n += 1;
                             return false;
@@ -239,12 +272,13 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
             let step = 1 + round * 2;
             let order: Vec<usize> = (0..step).flat_map(|o| rest.iter().copied().skip(o).step_by(step).collect::<Vec<_>>()).collect();
             for i in order {
-                if !group.is_empty() && !fits(&group, &[i], base) {
-                    if group.len() > 1 { tries.push((k, std::mem::take(&mut group), None)) } else { single.append(&mut group) }
-                }
                 group.push(i);
                 if !ordered(&group) {
                     single.extend(group.pop());
+                } else if !fits(&group) {
+                    group.pop();
+                    if group.len() > 1 { tries.push((k, std::mem::take(&mut group), None)) } else { single.append(&mut group) }
+                    group.push(i);
                 }
             }
             if group.len() > 1 { tries.push((k, group, None)) } else { single.append(&mut group) }
@@ -277,22 +311,29 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
                     return Err((format!("{path}: {e}"), Vec::new()));
                 }
                 let result = compile(&first.dir, &first.flags, &path, &tag);
-                let _ = std::fs::remove_file(&path);
-                match result {
+                let why = |d: &ir::Difference| {
+                    let name = d.what.split(": ").next().unwrap_or("");
+                    let Some(file) = d.files.last().filter(|_| s.explain).map(|f| &files[g[*f]]) else { return d.what.clone() };
+                    let both = code(&file.dir, &file.flags, &file.source, &tag).and_then(|a| Ok((a, code(&first.dir, &first.flags, &path, &tag)?)));
+                    both.map_or_else(|e| e, |(a, b)| format!("{}{}", d.what, explain(&a.0, &b.0, name)))
+                };
+                let result = match result {
                     Ok(mut c) => {
                         c.read.retain(|p| *p != path);
                         let differs = ir::compare(&g.iter().map(|i| &meaning[i]).collect::<Vec<_>>(), &c.meaning);
                         if differs.is_empty() {
                             Ok((text, c))
                         } else {
-                            Err((differs[0].what.clone(), differs.iter().flat_map(|d| d.files.last().copied()).collect()))
+                            Err((why(&differs[0]), differs.iter().flat_map(|d| d.files.last().copied()).collect()))
                         }
                     }
                     Err(e) => {
                         let names: Vec<&str> = list.iter().map(|l| l.0).collect();
                         Err((e.lines().find(|l| l.contains("error: ")).unwrap_or("fails").to_string(), blamed(&e, &names)))
                     }
-                }
+                };
+                let _ = std::fs::remove_file(&path);
+                result
             });
             let mut again = Vec::new();
             for ((k, g, into), result) in work.into_iter().zip(results) {
@@ -306,7 +347,7 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
                         }
                     }
                     Err((why, bad)) => {
-                        if std::env::var_os("ALLOY_VERBOSE").is_some() {
+                        if s.explain {
                             say(format!("  not together: {} files, {why}, blames {:?}", g.len(), bad.iter().collect::<std::collections::BTreeSet<_>>()));
                         }
                         refused.insert(g.clone());
@@ -327,8 +368,19 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
         }
         let (n, g): (usize, usize) = done.iter().flatten().fold((0, 0), |a, d| (a.0 + d.0.len(), a.1 + 1));
         say(format!("round {}: {n} files in {g} groups, {} left", round + 1, left.iter().map(Vec::len).sum::<usize>()));
+        // What two rounds could not place, others will hardly place either.
+        idle = if n > grouped { 0 } else { idle + 1 };
+        grouped = n;
+        if idle == 2 {
+            break;
+        }
     }
-    *notes.entry("clash with every other file that was tried").or_default() += left.iter().map(Vec::len).sum::<usize>();
+    for i in left.iter().flatten() {
+        let tried = refused.iter().any(|g| g.contains(i));
+        *notes.entry(if tried { "clash with every other file that was tried" } else { "would make a group take too long" }).or_default() += 1;
+    }
+    let times: Vec<f64> = done.iter().flatten().map(|d| expect(&d.0)).collect();
+    say(format!("expects up to {:.1} s for a group, and {:.0} s of work instead of {total:.0} s", times.iter().copied().fold(0.0, f64::max), total - done.iter().flatten().flat_map(|d| &d.0).map(|i| took[*i]).sum::<f64>() + times.iter().sum::<f64>()));
 
     let mut groups = Vec::new();
     for (members, mut g) in done.into_iter().flatten() {
@@ -364,6 +416,14 @@ mod tests {
     fn macros_end_with_their_file() {
         let t = text(&[("/a.cpp", "#define X 1\n #  define F(a) a\n#define X 2\n"), ("/b.cpp", "")]);
         assert_eq!(t, "#include \"/a.cpp\"\n#undef F\n#undef X\n#include \"/b.cpp\"\n");
+    }
+
+    #[test]
+    fn finds_the_line() {
+        let (a, b) = line(&[(0.0, 1.0), (1.0, 3.0), (2.0, 5.0)]);
+        assert!((a - 1.0).abs() < 1e-9 && (b - 2.0).abs() < 1e-9);
+        assert_eq!(line(&[(1.0, 4.0), (1.0, 2.0)]), (3.0, 0.0));
+        assert_eq!(line(&[(1.0, 4.0), (3.0, 2.0)]), (3.0, 0.0)); // more code can't be faster
     }
 
     #[test]

@@ -45,6 +45,8 @@ pub struct Start {
 #[derive(Debug, Default, Clone)]
 pub struct Meaning {
     pub defs: BTreeSet<Def>,
+    /// How much code each of them has, by name. It tells how long the optimizer will take.
+    pub sizes: HashMap<String, u32>,
     pub declared: HashSet<Def>,
     pub starts: Vec<Start>,
 }
@@ -320,7 +322,14 @@ impl<'a> Module<'a> {
 pub fn show(text: &[u8], name: &str) -> Vec<String> {
     let m = Module::parse(text);
     let named = m.order.iter().filter(|n| m.symbol(n) == name.as_bytes());
-    named.map(|n| String::from_utf8_lossy(&m.plain(m.symbols[n].text, Some(n))).into_owned()).collect()
+    let mut all: Vec<String> = named.map(|n| String::from_utf8_lossy(&m.plain(m.symbols[n].text, Some(n))).into_owned()).collect();
+    for line in &m.declarations {
+        let sign = line.iter().position(|c| *c == b'@').unwrap_or(line.len() - 1);
+        if m.symbol(name_at(&line[sign + 1..]).0) == name.as_bytes() {
+            all.push(String::from_utf8_lossy(&m.plain(line, None)).into_owned());
+        }
+    }
+    all
 }
 
 pub fn read(text: &[u8]) -> Meaning {
@@ -351,7 +360,11 @@ pub fn read(text: &[u8]) -> Meaning {
             b"" => Kind::Strong,
             _ => Kind::Merged,
         };
-        out.defs.insert(Def { name: words(m.symbol(name)), kind, sum: sum_of(&m.plain(s.text, Some(name))) });
+        let def = Def { name: words(m.symbol(name)), kind, sum: sum_of(&m.plain(s.text, Some(name))) };
+        if s.function {
+            *out.sizes.entry(def.name.clone()).or_default() += s.text.len() as u32;
+        }
+        out.defs.insert(def);
     }
     for line in &m.declarations {
         let sign = line.iter().position(|c| *c == b'@').unwrap_or(line.len() - 1);
