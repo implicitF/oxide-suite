@@ -20,6 +20,13 @@ found by trying, once for each version of a package:
    taken out and tried with others, for up to eight rounds.
 4. A group is only accepted if it defines exactly what its files define alone.
 
+**How large a group should be** depends on the number of jobs. Large groups save the most
+work, but one that takes too long keeps the whole build waiting at the end. From the amount
+of code in each file, `alloy` estimates how long a group will take. Then it simulates the
+build with different limits, and takes the best one. For HarfBuzz with 8 jobs it expected
+20.2 s, and the build took 21.3 s. More than 12 files in a group hardly help, but need more
+memory for each compile.
+
 **The proof** can't be identical files, as with `hemod`: the optimizer sees more at once and
 makes something else of it. But it starts from the same program. For every function, variable
 and constant, the code before optimization is the same, down to attributes and types.
@@ -27,7 +34,12 @@ Numbers that Clang gives in the order of the file (`.str.7`, `#12`, `!345`, `$_3
 replaced by a checksum of what they stand for. Also compared:
 
 - What runs before `main`, and in which order. A group is refused if it would change the
-  order within its library.
+  order within its library. In a static library such a file is always alone, because the
+  linker would else take it along with the others of its group.
+- Assembler text outside of functions, and all that Clang notes about a file as a whole. Only
+  `.globl` lines may appear in several files, because `<iostream>` has one. A file with a line
+  that `alloy` doesn't know is left out, so a new version of Clang can't add something that
+  nobody compares.
 - A variable that a header gives to each file (`static int n;`) must not become one for all.
 - In the installed package: exported symbols, needed libraries, and all other files.
 
@@ -38,11 +50,15 @@ that it works with the compiler.
 
 **In a build** the wrapper `alloycc++` compiles the whole group for its first file, and an
 empty file for each of the others. Every object is still there, and the link steps don't
-change. So nothing has to rewrite `build.ninja`. If a group fails, or reads other files than
+change. So nothing has to rewrite `build.ninja`. Sources with relative names, as in Meson, are
+included by their whole path, and `-fmacro-prefix-map` gives `__FILE__` its usual name. If a group fails, or reads other files than
 in the check, the wrapper compiles its files one by one and joins them with `ld -r`.
 
 **What a record locks:** the compiler and its libraries, what Clang makes of the options on
 this processor, every step in `build.ninja`, and every file that a group reads.
+
+**Only Clang** can be checked in this way. A computer that builds with GCC can still use
+`alloy` for chosen packages, which are then built with Clang, as with `hemod`.
 
 ## `lockjaw`: its own pool instead of `steve`
 
@@ -53,7 +69,7 @@ Ninja 1.13 and Cargo understand.
 - **One pool for all packages.** The first plan had one for each, so four packages at once
   could have run four times the jobs.
 - **It looks ahead.** A compiler that just started will still grow. From what finished jobs
-  used, `lockjaw` estimates what the running ones will need, and only lets more start if that
+  used, now and in the last build of the package, `lockjaw` estimates what the running ones will need, and only lets more start if that
   fits as well. Waiting for memory pressure would be too late.
 - **Pausing a compiler is the last resort,** and never the only one that runs.
 - **No process between builds.** Each package has a helper as long as it compiles. One of
