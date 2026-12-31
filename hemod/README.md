@@ -109,7 +109,7 @@ To remove `hemod`, first delete its lines from both `package.env` and `bashrc`, 
 
 ## Why it needs care
 
-Clang can accept a precompiled header that doesn't quite match and produce a different program without any warning. The [safety rules](docs/PLAN.md#pch-safety-rules) list the cases found so far, and the [`safety` issues](https://github.com/implicitF/hemod/labels/safety) track the open ones.
+Clang can accept a precompiled header that doesn't quite match and produce a different program without any warning. The [safety rules](docs/PLAN.md#pch-safety-rules) list the cases found so far, and the [`safety` issues](https://github.com/implicitF/oxide-suite/labels/safety) track the open ones.
 
 Gentoo also turns precompiled headers off on purpose in its build scripts. Please don't report problems to Gentoo for packages built with `hemod`.
 
@@ -160,5 +160,8 @@ JOBS=8 bench/m5/limited.sh 4 8G bench/m4/bench.sh -p 3 /var/db/repos/gentoo/kde-
 
 ## How work happens here
 
-- Problems and open questions go in [issues](https://github.com/implicitF/hemod/issues).
+`hemod` had [its own repository](https://github.com/implicitF/hemod) until 2026-12-31. Closed issues and
+pull requests are still there, and are called `hemod#1` and so on. The open ones are here.
+
+- Problems and open questions go in [issues](https://github.com/implicitF/oxide-suite/issues).
 - Changes go through pull requests that link the issue they fix.
