@@ -1,0 +1,23 @@
+# oxide-suite: put this line into /etc/portage/bashrc, after any hooks of your own:
+#     source /usr/local/share/oxide/bashrc
+# lockjaw and alloy each do nothing unless they are turned on for a package.
+source "${BASH_SOURCE[0]%/*}/lockjaw.bashrc"
+source "${BASH_SOURCE[0]%/*}/alloy.bashrc"
+
+# Makes NAME run the user's own hook of that name, if there is one, and these commands.
+_oxide_hook() {
+	local name=$1 when=$2 commands=$3 old
+	old=$(declare -f "${name}")
+	if [[ -z ${old} ]]; then
+		eval "${name}() { : oxide-hook; ${commands}; }"
+	elif [[ ${old} != *": oxide-hook;"* ]]; then # otherwise Portage reloaded it from an earlier phase
+		eval "_oxide_user_${old}"
+		if [[ ${when} == last ]]; then
+			eval "${name}() { : oxide-hook; _oxide_user_${name}; ${commands}; }"
+		else
+			eval "${name}() { : oxide-hook; ${commands}; _oxide_user_${name}; }"
+		fi
+	fi
+}
+_oxide_hook pre_src_compile last "alloy_start; lockjaw_start"
+_oxide_hook post_src_compile first "lockjaw_stop; alloy_report"

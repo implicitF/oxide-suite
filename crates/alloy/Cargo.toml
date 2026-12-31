@@ -1,0 +1,12 @@
+[package]
+name = "alloy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+oxide-core = { path = "../oxide-core" }
+
+[lints]
+workspace = true

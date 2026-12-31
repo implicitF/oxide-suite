@@ -4,7 +4,7 @@
 #
 #     tests/lockjaw-memory.sh [LIMIT_MB] [JOBS] [COUNT]
 cd "$(dirname "$0")/.." || exit 1
-LIMIT=${1:-4096} JOBS=${2:-16} COUNT=${3:-64} BIN=$PWD/target/release/lockjaw
+LIMIT=${1:-4096} JOBS=${2:-16} COUNT=${3:-64} BIN=$PWD/build/lockjaw
 W=$(mktemp -d /var/tmp/lockjaw-memory.XXXXXX) || exit 1; D=$(mktemp -d /dev/shm/lockjawtest-XXXXXX)
 trap 'rm -rf --one-file-system "$W" "$D"' EXIT
 # A stand-in for a compiler: grows to so many MB over a second, then works on for a while.

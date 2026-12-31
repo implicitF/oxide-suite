@@ -3,5 +3,20 @@
 version = 4
 
 [[package]]
+name = "alloy"
+version = "0.1.0"
+dependencies = [
+ "oxide-core",
+]
+
+[[package]]
+name = "alloy-steady"
+version = "0.1.0"
+
+[[package]]
 name = "lockjaw"
+version = "0.1.0"
+
+[[package]]
+name = "oxide-core"
 version = "0.1.0"

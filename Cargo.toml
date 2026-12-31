@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/lockjaw"]
+members = ["crates/oxide-core", "crates/lockjaw", "crates/alloy", "crates/alloy-steady"]
 resolver = "2"
 
 [workspace.package]
