@@ -33,7 +33,10 @@ s=$EPOCHREALTIME; with wrapper compile >> "$W/plain.log" 2>&1 || quit "doesn't c
 mapfile -t dirs < <(find "$B/work" -name build.ninja -type f -printf '%h\n' | sort)
 ((${#dirs[@]})) || quit "isn't built with Ninja"
 R=$C/verified/$CAT/$PF.txt
-TMPDIR=$W "$BIN/alloy" learn --work "$B/work" --record "$R" --package "$CAT/$PF" --for "${JOBS:-$(nproc)}" "${dirs[@]}" > "$W/learn.log" 2>&1 || quit "no groups" "$W/learn.log"
+# Some ebuilds, such as Mesa's, put another version of Clang first.
+path=$(sed -n 's/^declare -x PATH="\(.*\)"$/\1/p' "$B/temp/environment")
+cxx=$(PATH=${path:-$PATH} type -P clang++) || quit "there is no clang++"
+ALLOY_CXX=$cxx TMPDIR=$W "$BIN/alloy" learn --work "$B/work" --record "$R" --package "$CAT/$PF" --for "${JOBS:-$(nproc)}" "${dirs[@]}" > "$W/learn.log" 2>&1 || quit "no groups" "$W/learn.log"
 tail -n +1 "$W/learn.log" | cut -c1-200
 missing "without groups" > "$W/missing.plain"
 with wrapper install >> "$W/plain.log" 2>&1 || quit "doesn't install without groups" "$W/plain.log"
