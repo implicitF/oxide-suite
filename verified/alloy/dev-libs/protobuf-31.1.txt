@@ -1,8 +1,8 @@
-alloy 2
+alloy 3
 about package dev-libs/protobuf-31.1
 about compiler clang version 23.1.6
-about groups 368 of 376 C++ files in 40 groups, so 48 compiles
-about compared 571652 definitions, all the same before optimization
+about groups 370 of 376 C++ files in 40 groups, so 46 compiles
+about compared 611889 definitions, all the same before optimization
 about installed 306 files identical, 5 programs and libraries with 6849 symbols compared, 0 problems
 program cd94ded1b84e832cd8d397475fa2f3d2193288cf2611737177378b101dcf069b /usr/lib/llvm/23/bin/clang-23
 program d3347a6dc30962a0af4722a39165c25bcdfb6fb06e64177ae7c41e92d242675e /usr/lib/llvm/23/lib64/libLLVM.so.23.1
@@ -12,20 +12,20 @@ flags 5a882f8be2d3851a914f22667ea0d62f138f1683634e07fb7079138e66e40797 'clang++'
 flags b1cdaef7f99bde60fabef6858cda2019df2c89e3ac33e4e71bb8c8c6cbe6deef 'clang++' '-DGOOGLE_PROTOBUF_CMAKE_BUILD' '-DHAVE_ZLIB' '-DLIBPROTOBUF_EXPORTS' '-DPROTOBUF_USE_DLLS' '-Dlibprotobuf_lite_EXPORTS' '-IWORK/protobuf-31.1_build-abi_x86_64.amd64' '-IWORK/protobuf-31.1' '-IWORK/protobuf-31.1_build-abi_x86_64.amd64/src' '-IWORK/protobuf-31.1/src' '-IWORK/protobuf-31.1/third_party/utf8_range' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-fPIC' '-fvisibility=hidden' '-fvisibility-inlines-hidden'
 flags f9bb1d269a26f059125037ae69cf620476136f18d0ab26236cecd3f73aa09ab6 'clang++' '-DLIBPROTOC_EXPORTS' '-DPROTOBUF_USE_DLLS' '-Dlibprotoc_EXPORTS' '-IWORK/protobuf-31.1_build-abi_x86_64.amd64' '-IWORK/protobuf-31.1' '-IWORK/protobuf-31.1_build-abi_x86_64.amd64/src' '-IWORK/protobuf-31.1/src' '-IWORK/protobuf-31.1/third_party/utf8_range' '-IWORK/protobuf-31.1/upb/reflection/cmake' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-fPIC' '-fvisibility=hidden' '-fvisibility-inlines-hidden'
 flags 16ae377d5b589faa0ea2f45a79423b6241c9fc88baad150ab77b9d8b8ea75140 'clang++' '-IWORK/protobuf-31.1_build-abi_x86_64.amd64' '-IWORK/protobuf-31.1' '-IWORK/protobuf-31.1_build-abi_x86_64.amd64/src' '-IWORK/protobuf-31.1/src' '-IWORK/protobuf-31.1/third_party/utf8_range' '-IWORK/protobuf-31.1/upb_generator/cmake' '-IWORK/protobuf-31.1/upb/reflection/cmake' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-fPIE'
-group 0 cb71f2b311e8673bd38377df054ee573c940dc2e276d54637dead62adce16282 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/arena.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/arena.cc'
+group 0 cb71f2b311e8673bd38377df054ee573c940dc2e276d54637dead62adce16282 21059175c3dff7e3dbeca216aa162b13f7815a4b4ab82872b0a8d7e917506492 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotobuf.dir/src/google/protobuf/arena.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/arena.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/arena_align.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/arena_align.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/arenastring.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/arenastring.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/arenaz_sampler.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/arenaz_sampler.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/compiler/importer.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/importer.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/compiler/parser.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/parser.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/cpp_features.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/cpp_features.pb.cc'
-group 0 7b877f4d1a93c69605c772a51283c88b0f05fcc36d808fab357b08ec3a8b28b2 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/descriptor.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor.cc'
+group 0 7b877f4d1a93c69605c772a51283c88b0f05fcc36d808fab357b08ec3a8b28b2 8258ea82a78657c269f7dae7d3d4a71975b1135488580816a9ac2de4047a6a3e plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotobuf.dir/src/google/protobuf/descriptor.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/descriptor.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor.pb.cc'
-group 0 9f1646e107bf9e015be9fe4b2bc443553d2b4ce7a6490da31cacb79eef604a6e plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_util.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_util.cc'
+group 0 9f1646e107bf9e015be9fe4b2bc443553d2b4ce7a6490da31cacb79eef604a6e d6c501bb2fc116c02eb8253731cf183bb8b6cae7fa4d896513af8d3173b3293b plain WORK/protobuf-31.1_build-abi_x86_64.amd64
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_tctable_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_tctable_lite.cc'
+lead 'CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_util.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_util.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/implicit_weak_message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/implicit_weak_message.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/inlined_string_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/inlined_string_field.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/internal_feature_helper.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/internal_feature_helper.cc'
@@ -36,8 +36,8 @@ member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/io/printer.cc.o' 'WORK/pr
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/io/strtod.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/strtod.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/io/tokenizer.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/tokenizer.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/io/zero_copy_sink.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_sink.cc'
-group 0 5486fd810815291c586e69159ecbc6febf23830e833e13de3565f2bbdf09a633 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/map_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/map_field.cc'
+group 0 5486fd810815291c586e69159ecbc6febf23830e833e13de3565f2bbdf09a633 b53f30a2bd1bf556a741f9b1ed9059e7f681334621a2843593d89cad7fb9cdec plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotobuf.dir/src/google/protobuf/map_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/map_field.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/message.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/message_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/message_lite.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/micro_string.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/micro_string.cc'
@@ -49,8 +49,8 @@ member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/reflection_ops.cc.o' 'WOR
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/repeated_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/repeated_field.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/repeated_ptr_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/repeated_ptr_field.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/service.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/service.cc'
-group 0 918a16faf3811350820b6c6702434fd4a25b44236be75bbdf229482e6daabc04 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/api.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/api.pb.cc'
+group 0 918a16faf3811350820b6c6702434fd4a25b44236be75bbdf229482e6daabc04 eaf52358ad8a592f0bd7a65bfc06fac8a7e017dfab4474f6d59df79ecdfb1bdf plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotobuf.dir/src/google/protobuf/api.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/api.pb.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/stubs/common.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/stubs/common.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/text_format.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/text_format.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/unknown_field_set.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/unknown_field_set.cc'
@@ -62,13 +62,13 @@ member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/util/time_util.cc.o' 'WOR
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/util/type_resolver_util.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/util/type_resolver_util.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/wire_format.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/wire_format.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/wire_format_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/wire_format_lite.cc'
-group 0 e279a5cc8bde8e97896ad6347f3c212abf749a6247702db3ceb4b1c731d91d5c plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/any.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/any.pb.cc'
+group 0 e279a5cc8bde8e97896ad6347f3c212abf749a6247702db3ceb4b1c731d91d5c dd63c49731c3a9e11af244bec8f7477b018e5bf5254668e46b97d7a4f343d016 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotobuf.dir/src/google/protobuf/any.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/any.pb.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/any.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/any.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/any_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/any_lite.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/extension_set_heavy.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/extension_set_heavy.cc'
-group 0 4916c3e7358e143773d1c2f490d75b089f4cebe8cc7001c6600edf37105a38ce plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/duration.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/duration.pb.cc'
+group 0 4916c3e7358e143773d1c2f490d75b089f4cebe8cc7001c6600edf37105a38ce 770744d185aed9efc90a9b352f4e3eba61361b28d5c4ef96ecff8fe70dc93ba8 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotobuf.dir/src/google/protobuf/duration.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/duration.pb.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/descriptor_database.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor_database.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/dynamic_message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/dynamic_message.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/extension_set.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/extension_set.cc'
@@ -77,8 +77,8 @@ member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_enum_util.cc.o'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_bases.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_bases.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_tctable_full.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_tctable_full.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_tctable_gen.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_tctable_gen.cc'
-group 0 b3ee7697a17b4fb17a4bf3fdaa1cc04500b52c21f67f27a5f6233f6548ef4e35 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/empty.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/empty.pb.cc'
+group 0 b3ee7697a17b4fb17a4bf3fdaa1cc04500b52c21f67f27a5f6233f6548ef4e35 46194ff6c858f8b89e4b73204439cd73747052f7235dd2705b4365f050e2c591 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotobuf.dir/src/google/protobuf/empty.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/empty.pb.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/io/zero_copy_stream.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/io/zero_copy_stream_impl.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream_impl.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/io/zero_copy_stream_impl_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream_impl_lite.cc'
@@ -90,12 +90,11 @@ member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/json/internal/writer.cc.o
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/json/internal/zero_copy_buffered_stream.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/json/internal/zero_copy_buffered_stream.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/json/json.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/json/json.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/map.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/map.cc'
-group 0 f8840b9a94f24f2bff9087583a6c322bb28c18dd93461338aa74da9d870ff9c5 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/source_context.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/source_context.pb.cc'
+group 0 9b63b279e5d359a6bd0fa879e45278ceae8e95d013edcb4c185b970a28a11dcb f56624f68b4926352d82f34f65655eac526210b644fc459f48f36ee01a61f9dd plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotobuf.dir/src/google/protobuf/struct.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/struct.pb.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/generated_message_reflection.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_reflection.cc'
 member 'CMakeFiles/libprotobuf.dir/src/google/protobuf/json/internal/untyped_message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/json/internal/untyped_message.cc'
-group 1 3918724f2680a0d43949213f61f78a4e6870df88ff4636bb329fd41ba4d599f8 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/generated_message_util.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_util.cc'
+group 1 3918724f2680a0d43949213f61f78a4e6870df88ff4636bb329fd41ba4d599f8 b9cfe795bb3efea07c99be4867336605bf87ae2ac4dc69abd46664f529888b5f plain WORK/protobuf-31.1_build-abi_x86_64.amd64
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/any_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/any_lite.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/arena.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/arena.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/arena_align.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/arena_align.cc'
@@ -104,11 +103,12 @@ member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/arenaz_sampler.cc.o'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/extension_set.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/extension_set.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/generated_enum_util.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_enum_util.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/generated_message_tctable_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_tctable_lite.cc'
+lead 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/generated_message_util.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_util.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/implicit_weak_message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/implicit_weak_message.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/inlined_string_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/inlined_string_field.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/coded_stream.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/coded_stream.cc'
-group 1 5369e6172214d747d79788063720062b73e9dc7821c9940b6842d86e0871ffc8 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/io_win32.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/io_win32.cc'
+group 1 5369e6172214d747d79788063720062b73e9dc7821c9940b6842d86e0871ffc8 22c4ef0829a2e45ad2eb5effbe066cde9ecf006fdc1affa88c9c9c32d9ee2424 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/io_win32.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/io_win32.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/zero_copy_stream.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/zero_copy_stream_impl.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream_impl.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/io/zero_copy_stream_impl_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream_impl_lite.cc'
@@ -120,11 +120,11 @@ member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/port.cc.o' 'WORK/pro
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/raw_ptr.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/raw_ptr.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/repeated_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/repeated_field.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/repeated_ptr_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/repeated_ptr_field.cc'
-group 1 52cadf4eb3e03c058ab9a538447b0d8a1a147c0001776b5c338c31e45033fef2 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/common.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/stubs/common.cc'
+group 1 52cadf4eb3e03c058ab9a538447b0d8a1a147c0001776b5c338c31e45033fef2 66141a9e532cdd44ad6796ebbacd9d4c5a379b338fd2fabd08df33defac908fb plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/stubs/common.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/stubs/common.cc'
 member 'CMakeFiles/libprotobuf-lite.dir/src/google/protobuf/wire_format_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/wire_format_lite.cc'
-group 2 9f76e31492fd98db51a73b37fdde2909c5c045d9795de4546339948d0185181c plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/message.cc'
+group 2 9f76e31492fd98db51a73b37fdde2909c5c045d9795de4546339948d0185181c 393b6e1a5befa0fa0bdf37a8cf74838250226e2849be25f771ab1f870b81386e plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/message.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/message_layout_helper.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/message_layout_helper.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/namespace_printer.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/namespace_printer.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/parse_function_generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/parse_function_generator.cc'
@@ -136,8 +136,8 @@ member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_enum
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_field_base.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/csharp/csharp_field_base.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/csharp/csharp_generator.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_helpers.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/csharp/csharp_helpers.cc'
-group 2 3a1a65a54c6a47dc0cedaeff8ff6cd929ac385a108c328917d56caa9b2415365 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_map_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/csharp/csharp_map_field.cc'
+group 2 3a1a65a54c6a47dc0cedaeff8ff6cd929ac385a108c328917d56caa9b2415365 e9696b8fce6c503a87d063c77700e162ede1a51d8e23fdf661ef2a34a5679023 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_map_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/csharp/csharp_map_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/csharp/csharp_message.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_message_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/csharp/csharp_message_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_primitive_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/csharp/csharp_primitive_field.cc'
@@ -149,14 +149,14 @@ member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_sour
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/csharp_wrapper_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/csharp/csharp_wrapper_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/csharp/names.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/csharp/names.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/context.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/context.cc'
-group 2 c731c0b637190ba64da4efadd65d7cfb779f64389ef3d9fc7969f0bcb736d20f plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/enum.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/enum.cc'
+group 2 c731c0b637190ba64da4efadd65d7cfb779f64389ef3d9fc7969f0bcb736d20f 5f77bd35bb35dccbde69a3bccf85fce0bbd6789f482c104f5097d66403c98c1b plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/enum.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/enum.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_generators/string_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_generators/string_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/file.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/file.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/generator.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/ifndef_guard.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/ifndef_guard.cc'
-group 2 2e4f69f35e2987f79d6a6ac151e25d470ae7b8fa4facf2487202c48b691a684f plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field.cc'
+group 2 2e4f69f35e2987f79d6a6ac151e25d470ae7b8fa4facf2487202c48b691a684f cca7a1725f3ddb8fedf12f4ad47213012e3a944e819c52a2ecaf77bbf8871d53 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/doc_comment.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/doc_comment.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/field_common.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/field_common.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/file.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/file.cc'
@@ -167,20 +167,20 @@ member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/make_fie
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/map_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/full/map_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/full/message.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/message_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/full/message_field.cc'
-group 2 c0fc85dd50128d571ddf9f69c4d675626a8d6c69789cd35d472811d020dc853d plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/java_features.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/java_features.pb.cc'
+group 2 c0fc85dd50128d571ddf9f69c4d675626a8d6c69789cd35d472811d020dc853d a2a513042cf1c9ba34771b0959afe5f282e843c28491440d45cc2c3e40995f87 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_chunk.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_chunk.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/primitive_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/full/primitive_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/service.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/full/service.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/generator.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/helpers.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/helpers.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/internal_helpers.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/internal_helpers.cc'
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/java_features.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/java_features.pb.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/lite/enum.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/lite/enum.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/lite/extension.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/lite/extension.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/lite/generator_factory.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/lite/generator_factory.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/lite/make_field_gens.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/lite/make_field_gens.cc'
-group 2 fef9ec1c4c10df6a4393c3c1770988f3af9e436d16ca9021932fef07607d317e plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_generators/enum_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_generators/enum_field.cc'
+group 2 fef9ec1c4c10df6a4393c3c1770988f3af9e436d16ca9021932fef07607d317e 8094485bb80a3d50d444b002de90ad7264e3580226994e0445292739c19dba16 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_generators/enum_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_generators/enum_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/lite/map_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/lite/map_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/lite/message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/lite/message.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/lite/message_builder.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/lite/message_builder.cc'
@@ -192,8 +192,8 @@ member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/names.cc.o' '
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/shared_code_generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/shared_code_generator.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/kotlin/field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/kotlin/field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/kotlin/file.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/kotlin/file.cc'
-group 2 21b67bbd05fc18acb793f85c2598162bf0ba1c229936250dc2b863c6b3ba9291 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_generators/primitive_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_generators/primitive_field.cc'
+group 2 21b67bbd05fc18acb793f85c2598162bf0ba1c229936250dc2b863c6b3ba9291 e931e1b02cb53371a224bc0a9c168613ca42db301b79439c9bf0e99d111411b0 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_generators/primitive_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_generators/primitive_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/kotlin/message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/kotlin/message.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/enum.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/enum.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/enum_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/enum_field.cc'
@@ -205,11 +205,11 @@ member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/helpers
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/import_writer.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/import_writer.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/line_consumer.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/line_consumer.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/map_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/map_field.cc'
-group 2 313368735df3cccc5b582b4f4ad3a75136e9c7a3fa6fbbb948a51283519d5d7a plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/names.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/names.cc'
+group 2 313368735df3cccc5b582b4f4ad3a75136e9c7a3fa6fbbb948a51283519d5d7a 2fe706cc350e42ba312a35ca0eb96668c8226ad519fdef1545a66c06116ea16d plain WORK/protobuf-31.1_build-abi_x86_64.amd64
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_generators/string_view_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_generators/string_view_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/message.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/message_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/message_field.cc'
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/names.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/names.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/oneof.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/oneof.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/primitive_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/primitive_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/objectivec/tf_decode_data.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/objectivec/tf_decode_data.cc'
@@ -218,8 +218,8 @@ member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/php/php_generator.
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/plugin.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/plugin.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/python/helpers.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/python/helpers.cc'
 member 'CMakeFiles/libprotoc.dir/upb_generator/minitable/names_internal.cc.o' 'WORK/protobuf-31.1/upb_generator/minitable/names_internal.cc'
-group 2 164783a282a122836fed0ae41f96edfe8f4e94e7d1ac5666c92390c99a9b1219 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/helpers.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/helpers.cc'
+group 2 164783a282a122836fed0ae41f96edfe8f4e94e7d1ac5666c92390c99a9b1219 bcecdc3072380155a73bb91d8aabb47120f62c23aa110e3f537725c6a43da96a plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/helpers.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/helpers.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/ruby/ruby_generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/ruby/ruby_generator.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/accessors/unsupported_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/accessors/unsupported_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/accessors/with_presence.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/accessors/with_presence.cc'
@@ -231,8 +231,8 @@ member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/message.cc.o'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/oneof.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/oneof.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/relative_path.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/relative_path.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/rust_keywords.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/rust_keywords.cc'
-group 2 a67b0335259b2abbf843d919c660cb4939d214ffedbae0f488b9e13b14e41538 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/enum_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/full/enum_field.cc'
+group 2 a67b0335259b2abbf843d919c660cb4939d214ffedbae0f488b9e13b14e41538 ba207af5bc0c5aef047f263bbd5e42114b5c153078962f5e6a2c61095f68e080 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/enum_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/full/enum_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/retention.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/retention.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/accessors/accessor_case.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/accessors/accessor_case.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/accessors/accessors.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/accessors/accessors.cc'
@@ -244,8 +244,8 @@ member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/accessors/sin
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/accessors/singular_scalar.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/accessors/singular_scalar.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/accessors/singular_string.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/accessors/singular_string.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/rust_field_type.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/rust_field_type.cc'
-group 2 176b2a9fc2d3c2ba4512adbcf16ccec2560619d5cda7b3f3e9931d3bc2f32cd9 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/message_builder.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/full/message_builder.cc'
+group 2 176b2a9fc2d3c2ba4512adbcf16ccec2560619d5cda7b3f3e9931d3bc2f32cd9 5f22c84afd8808f9beb9046334cf95ce085ed271c4ef300047e77cc14598bf7f plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/message_builder.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/full/message_builder.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/full/string_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/full/string_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/python/pyi_generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/python/pyi_generator.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/upb_helpers.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/upb_helpers.cc'
@@ -257,30 +257,31 @@ member 'CMakeFiles/libprotoc.dir/upb_generator/common/names.cc.o' 'WORK/protobuf
 member 'CMakeFiles/libprotoc.dir/upb_generator/file_layout.cc.o' 'WORK/protobuf-31.1/upb_generator/file_layout.cc'
 member 'CMakeFiles/libprotoc.dir/upb_generator/minitable/fasttable.cc.o' 'WORK/protobuf-31.1/upb_generator/minitable/fasttable.cc'
 member 'CMakeFiles/libprotoc.dir/upb_generator/plugin.cc.o' 'WORK/protobuf-31.1/upb_generator/plugin.cc'
-group 2 076d23cd5b3460cd757ea7727981bb327da5f22a7ea2f850f04b2cf7c9671761 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/code_generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/code_generator.cc'
+group 2 076d23cd5b3460cd757ea7727981bb327da5f22a7ea2f850f04b2cf7c9671761 365bf6ad96a41f3bc7bad06f52dba8321c7b4b3b50eeee5ba2d4b197e1b39d3a plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/code_generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/code_generator.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/code_generator_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/code_generator_lite.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/command_line_interface.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/command_line_interface.cc'
-group 2 596631d9af369a8f28df2f5a02349c3f63eb32dab14c5b8b1fffe9eee8a92eca plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/plugin.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/plugin.pb.cc'
+group 2 596631d9af369a8f28df2f5a02349c3f63eb32dab14c5b8b1fffe9eee8a92eca dcc2b480a3bb00cedad9dfd6fa7ac849fa47bf112945b59e3ee78567e16b444c plain WORK/protobuf-31.1_build-abi_x86_64.amd64
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/extension.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/extension.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_generators/cord_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_generators/cord_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_generators/message_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_generators/message_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/lite/enum_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/lite/enum_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/java/lite/string_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/java/lite/string_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/kotlin/generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/kotlin/generator.cc'
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/plugin.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/plugin.pb.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/python/generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/python/generator.cc'
 member 'CMakeFiles/libprotoc.dir/upb_generator/minitable/names.cc.o' 'WORK/protobuf-31.1/upb_generator/minitable/names.cc'
-group 2 c1c3df300a9a6c6de5fadb724b7097dc38d5067e7447f53fd81303f4c0726404 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_generators/map_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_generators/map_field.cc'
+group 2 c1c3df300a9a6c6de5fadb724b7097dc38d5067e7447f53fd81303f4c0726404 35632b977f9b873814ec8ed95a00e827b269eba79432f925b9df9968b1b39da8 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/cpp/field_generators/map_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/cpp/field_generators/map_field.cc'
 member 'CMakeFiles/libprotoc.dir/src/google/protobuf/compiler/rust/naming.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/rust/naming.cc'
 member 'CMakeFiles/libprotoc.dir/upb_generator/minitable/generator.cc.o' 'WORK/protobuf-31.1/upb_generator/minitable/generator.cc'
-group 3 7b877f4d1a93c69605c772a51283c88b0f05fcc36d808fab357b08ec3a8b28b2 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/descriptor.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor.cc'
+group 3 b1ee542b75a2435a162baa458b67079237a0b029c3ae66bf58afe628e4affe85 d7a065ebe6d4ced19ecb1877479c4ee74ef50f8f05b9c846f94b870a45d3a356 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/descriptor.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/descriptor.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor.pb.cc'
-group 3 80fce44461f8ff72e450c2a09629a1637acb59234309e7d84343e88565e42071 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/generated_message_util.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_util.cc'
+member 'CMakeFiles/protoc-gen-upb.dir/upb_generator/minitable/names.cc.o' 'WORK/protobuf-31.1/upb_generator/minitable/names.cc'
+group 3 80fce44461f8ff72e450c2a09629a1637acb59234309e7d84343e88565e42071 d6c501bb2fc116c02eb8253731cf183bb8b6cae7fa4d896513af8d3173b3293b plain WORK/protobuf-31.1_build-abi_x86_64.amd64
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/generated_message_tctable_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_tctable_lite.cc'
+lead 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/generated_message_util.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_util.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/implicit_weak_message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/implicit_weak_message.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/inlined_string_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/inlined_string_field.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/internal_feature_helper.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/internal_feature_helper.cc'
@@ -291,8 +292,8 @@ member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/io/printer.cc.o' 'WORK
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/io/strtod.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/strtod.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/io/tokenizer.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/tokenizer.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/io/zero_copy_sink.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_sink.cc'
-group 3 b881524a8846ea80246a3dfe1a1ba42138616b11cd10b37ee418933f990b0f55 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/io/zero_copy_stream.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream.cc'
+group 3 b881524a8846ea80246a3dfe1a1ba42138616b11cd10b37ee418933f990b0f55 ba10aa96a85b6895fbe67331db71c2e3af967d2bb24e8724af1feb740e56c79e plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/io/zero_copy_stream.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/io/zero_copy_stream_impl.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream_impl.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/io/zero_copy_stream_impl_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream_impl_lite.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/map.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/map.cc'
@@ -304,8 +305,8 @@ member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/parse_context.cc.o' 'W
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/port.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/port.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/raw_ptr.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/raw_ptr.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/reflection_mode.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/reflection_mode.cc'
-group 3 b06341ab5cc5ef09f0b4e91537f9548a6c9d2ca702fc282f816f8c17aa902dbf plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/reflection_ops.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/reflection_ops.cc'
+group 3 b06341ab5cc5ef09f0b4e91537f9548a6c9d2ca702fc282f816f8c17aa902dbf 091a73e907b98f6c4f5a0119dc921c8157dd88a8f63ffed10a92ac3e76783d65 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/reflection_ops.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/reflection_ops.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/repeated_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/repeated_field.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/repeated_ptr_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/repeated_ptr_field.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/service.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/service.cc'
@@ -317,8 +318,7 @@ member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/wire_format_lite.cc.o'
 member 'CMakeFiles/protoc-gen-upb.dir/upb_generator/c/generator.cc.o' 'WORK/protobuf-31.1/upb_generator/c/generator.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/upb_generator/c/names.cc.o' 'WORK/protobuf-31.1/upb_generator/c/names.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/upb_generator/c/names_internal.cc.o' 'WORK/protobuf-31.1/upb_generator/c/names_internal.cc'
-group 3 185520dc6d7fb451fefdb6243cf69ccd4b41fc382e8a7662fb2664c1b7ead4e9 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/compiler/plugin.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/plugin.pb.cc'
+group 3 185520dc6d7fb451fefdb6243cf69ccd4b41fc382e8a7662fb2664c1b7ead4e9 4b1d5f063d7c9e273c376b560aa3a413c66bbb720c55fab3bcfc675503b03350 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/any.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/any.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/any_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/any_lite.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/arena.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/arena.cc'
@@ -328,10 +328,11 @@ member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/arenaz_sampler.cc.o' '
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/compiler/code_generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/code_generator.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/compiler/code_generator_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/code_generator_lite.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/compiler/plugin.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/plugin.cc'
+lead 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/compiler/plugin.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/plugin.pb.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/compiler/retention.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/retention.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/extension_set_heavy.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/extension_set_heavy.cc'
-group 3 7184a868202a6e06d52697f849a524e373f5a68a6e7f5c1e0b9c1a08be18376f plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/cpp_features.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/cpp_features.pb.cc'
+group 3 7184a868202a6e06d52697f849a524e373f5a68a6e7f5c1e0b9c1a08be18376f 73eba288f9984e82d562046d13c4c1857234a1db114cbdb7b1a7755d8d442aa2 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/cpp_features.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/cpp_features.pb.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/descriptor_database.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor_database.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/dynamic_message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/dynamic_message.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/extension_set.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/extension_set.cc'
@@ -341,18 +342,19 @@ member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/generated_message_base
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/generated_message_tctable_full.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_tctable_full.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/generated_message_tctable_gen.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_tctable_gen.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/upb_generator/minitable/names_internal.cc.o' 'WORK/protobuf-31.1/upb_generator/minitable/names_internal.cc'
-group 3 5c89ec8930886f4ff6f5eb86a9566ee837a43e6e9cf3f751b7287f99e668c07a plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/generated_message_reflection.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_reflection.cc'
+group 3 5c89ec8930886f4ff6f5eb86a9566ee837a43e6e9cf3f751b7287f99e668c07a 2c475424f203b5d2765f30a965b2265e166d4f8d05559fa30feabeed912bd94e plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/protoc-gen-upb.dir/src/google/protobuf/generated_message_reflection.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_reflection.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/upb_generator/common.cc.o' 'WORK/protobuf-31.1/upb_generator/common.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/upb_generator/common/names.cc.o' 'WORK/protobuf-31.1/upb_generator/common/names.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/upb_generator/file_layout.cc.o' 'WORK/protobuf-31.1/upb_generator/file_layout.cc'
 member 'CMakeFiles/protoc-gen-upb.dir/upb_generator/plugin.cc.o' 'WORK/protobuf-31.1/upb_generator/plugin.cc'
-group 3 7b877f4d1a93c69605c772a51283c88b0f05fcc36d808fab357b08ec3a8b28b2 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/descriptor.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor.cc'
+group 3 aeddf525c2b60e9eed18366a487f9a0a196caeeb9f7750d992881f6aaefd34bc 92adb4f7a5b1a21cf6247e3552836a71983020a9bbe0044f5fec14215a64204d plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/descriptor.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/descriptor.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor.pb.cc'
-group 3 80fce44461f8ff72e450c2a09629a1637acb59234309e7d84343e88565e42071 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/generated_message_util.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_util.cc'
+member 'CMakeFiles/protoc-gen-upbdefs.dir/upb_generator/minitable/names_internal.cc.o' 'WORK/protobuf-31.1/upb_generator/minitable/names_internal.cc'
+group 3 80fce44461f8ff72e450c2a09629a1637acb59234309e7d84343e88565e42071 d6c501bb2fc116c02eb8253731cf183bb8b6cae7fa4d896513af8d3173b3293b plain WORK/protobuf-31.1_build-abi_x86_64.amd64
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/generated_message_tctable_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_tctable_lite.cc'
+lead 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/generated_message_util.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_util.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/implicit_weak_message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/implicit_weak_message.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/inlined_string_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/inlined_string_field.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/internal_feature_helper.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/internal_feature_helper.cc'
@@ -363,8 +365,8 @@ member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/io/printer.cc.o' '
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/io/strtod.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/strtod.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/io/tokenizer.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/tokenizer.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/io/zero_copy_sink.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_sink.cc'
-group 3 b881524a8846ea80246a3dfe1a1ba42138616b11cd10b37ee418933f990b0f55 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/io/zero_copy_stream.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream.cc'
+group 3 b881524a8846ea80246a3dfe1a1ba42138616b11cd10b37ee418933f990b0f55 ba10aa96a85b6895fbe67331db71c2e3af967d2bb24e8724af1feb740e56c79e plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/io/zero_copy_stream.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/io/zero_copy_stream_impl.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream_impl.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/io/zero_copy_stream_impl_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/io/zero_copy_stream_impl_lite.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/map.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/map.cc'
@@ -376,8 +378,8 @@ member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/parse_context.cc.o
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/port.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/port.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/raw_ptr.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/raw_ptr.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/reflection_mode.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/reflection_mode.cc'
-group 3 96c64899d757488305d8d1bf9255d9d09944d33520242020f1d719ca6807df59 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/reflection_ops.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/reflection_ops.cc'
+group 3 96c64899d757488305d8d1bf9255d9d09944d33520242020f1d719ca6807df59 87deb76e3f8f33d6dcda5182f6a47e6e058c80a3ebe1b1e4cd80da6ac5931b9e plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/reflection_ops.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/reflection_ops.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/repeated_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/repeated_field.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/repeated_ptr_field.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/repeated_ptr_field.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/service.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/service.cc'
@@ -389,8 +391,7 @@ member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/wire_format_lite.c
 member 'CMakeFiles/protoc-gen-upbdefs.dir/upb_generator/common.cc.o' 'WORK/protobuf-31.1/upb_generator/common.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/upb_generator/common/names.cc.o' 'WORK/protobuf-31.1/upb_generator/common/names.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/upb_generator/file_layout.cc.o' 'WORK/protobuf-31.1/upb_generator/file_layout.cc'
-group 3 185520dc6d7fb451fefdb6243cf69ccd4b41fc382e8a7662fb2664c1b7ead4e9 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/compiler/plugin.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/plugin.pb.cc'
+group 3 185520dc6d7fb451fefdb6243cf69ccd4b41fc382e8a7662fb2664c1b7ead4e9 4b1d5f063d7c9e273c376b560aa3a413c66bbb720c55fab3bcfc675503b03350 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/any.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/any.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/any_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/any_lite.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/arena.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/arena.cc'
@@ -400,10 +401,11 @@ member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/arenaz_sampler.cc.
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/compiler/code_generator.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/code_generator.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/compiler/code_generator_lite.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/code_generator_lite.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/compiler/plugin.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/plugin.cc'
+lead 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/compiler/plugin.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/plugin.pb.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/compiler/retention.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/compiler/retention.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/extension_set_heavy.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/extension_set_heavy.cc'
-group 3 77b57e80c6042380b180a681c68cc4b139cc9f96a85d2a8a176f55e3a90a9de4 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/cpp_features.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/cpp_features.pb.cc'
+group 3 77b57e80c6042380b180a681c68cc4b139cc9f96a85d2a8a176f55e3a90a9de4 92534d7fbc84bff889bb0f20128086aaf15099efa079b2b89f716a1a4159be5a plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/cpp_features.pb.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/cpp_features.pb.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/descriptor_database.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/descriptor_database.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/dynamic_message.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/dynamic_message.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/extension_set.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/extension_set.cc'
@@ -413,8 +415,8 @@ member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/generated_message_
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/generated_message_tctable_full.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_tctable_full.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/generated_message_tctable_gen.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_tctable_gen.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/upb_generator/reflection/names.cc.o' 'WORK/protobuf-31.1/upb_generator/reflection/names.cc'
-group 3 8616f41c6c64d391b21927456ea35e309e94abac3dfa3297857fbac04eb9a213 plain WORK/protobuf-31.1_build-abi_x86_64.amd64
-member 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/generated_message_reflection.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_reflection.cc'
+group 3 8616f41c6c64d391b21927456ea35e309e94abac3dfa3297857fbac04eb9a213 7ec422f2eaf87af85a70324250ab84e96882d9acaf06092d12985a53d237540b plain WORK/protobuf-31.1_build-abi_x86_64.amd64
+lead 'CMakeFiles/protoc-gen-upbdefs.dir/src/google/protobuf/generated_message_reflection.cc.o' 'WORK/protobuf-31.1/src/google/protobuf/generated_message_reflection.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/upb_generator/minitable/names.cc.o' 'WORK/protobuf-31.1/upb_generator/minitable/names.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/upb_generator/plugin.cc.o' 'WORK/protobuf-31.1/upb_generator/plugin.cc'
 member 'CMakeFiles/protoc-gen-upbdefs.dir/upb_generator/reflection/generator.cc.o' 'WORK/protobuf-31.1/upb_generator/reflection/generator.cc'
@@ -1532,6 +1534,7 @@ read 3bab1f6d1df0e4d1872d9e70b7e9d2840c62d451aa0613d062359c454d5f6edd WORK/proto
 read 0730841466d524372069198620ba6552a3289d1fd26b06a38862f6e46efaeb89 WORK/protobuf-31.1/src/google/protobuf/json/json.h
 read 8671c4a737a39fbf8d7e5080cc40ad2a6ef4ddda3dcae350ef585d1c83adf4b3 WORK/protobuf-31.1/src/google/protobuf/map.cc
 read 079ef2cc6bf092d6b93f5c6096874ebd9abd8fbe325b50bf7dda14c5cb5b1912 WORK/protobuf-31.1/src/google/protobuf/map.h
+read 79e0f47de04ad71e41f9ed6566846ce99c21c48d29d48332b2689aad5f468548 WORK/protobuf-31.1/src/google/protobuf/map_entry.h
 read 5086bd81f2f878f28aabcc27d364e5ab77befcde67849b269009d65e2845dab3 WORK/protobuf-31.1/src/google/protobuf/map_field.cc
 read 0d41cbd726b3ffb79004b6291aad81ed3065e12a9121444bb5420ca6814eebf2 WORK/protobuf-31.1/src/google/protobuf/map_field.h
 read 78386623da61f66e4bacef9748a9d8d6d16c364c4de9b0b875baaf58560cd2c0 WORK/protobuf-31.1/src/google/protobuf/map_field_lite.h
@@ -1567,9 +1570,10 @@ read d668f4a18dc1d7d37bf8a4b39ea64b07f883903ff59f65f82d05d815c2a3cbd0 WORK/proto
 read b56a15d87461674805d6aa9509b8cd77e99d58772c119cc2cb5538bf1933400d WORK/protobuf-31.1/src/google/protobuf/serial_arena.h
 read 71689e0eccf5fc4bc8438de529cdf3e1098e9bfc66343a27848a169db879d81c WORK/protobuf-31.1/src/google/protobuf/service.cc
 read 12356b260d9af26ad753e8b301225a4283b0c24dbd1541b5294a95b3558a7eff WORK/protobuf-31.1/src/google/protobuf/service.h
-read 11f5c99e3b16025f1b372ba9920186f114e7358fd04b99ea621b6e569fee68f3 WORK/protobuf-31.1/src/google/protobuf/source_context.pb.cc
 read 1738c24b060986f586142a042e9d7284a72830e0792e72be91ae17c75ba34e0d WORK/protobuf-31.1/src/google/protobuf/source_context.pb.h
 read b81e38ff07d96135ca690f5c3f2a23ecee88f6d95360d1e05a0cb582fdba9ba9 WORK/protobuf-31.1/src/google/protobuf/string_block.h
+read 81bc115b40bb068ccadc1ef9cf7af5e8bf0bb8d912d1a096c1f0105417785357 WORK/protobuf-31.1/src/google/protobuf/struct.pb.cc
+read 7a3cb4694d7d81af167c5c7318a2a5e343aa08b6a2e297530d78148df3061f0c WORK/protobuf-31.1/src/google/protobuf/struct.pb.h
 read 5ea85b7e77ef6d7e85bfc48a859e03ad50898d860ceace8b5db25921bced6bfe WORK/protobuf-31.1/src/google/protobuf/stubs/callback.h
 read 38734ca901739022ed7dab86a643894a63397647fe07f2e598aa2f8777cb0bc5 WORK/protobuf-31.1/src/google/protobuf/stubs/common.cc
 read 07e37d8f16caaff866537709e07427e2ba2d1186d1830bad177a62df6bdc1436 WORK/protobuf-31.1/src/google/protobuf/stubs/common.h

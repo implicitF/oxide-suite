@@ -64,19 +64,26 @@ The compile phase only, with Clang, on a desktop with 32 threads:
 
 | Package | 8 jobs | in groups | | 32 jobs | in groups | |
 |---|---|---|---|---|---|---|
-| KWin 6.7.6 | 244.7 s | 110.8 s | 2.2x | 114.3 s | 63.2 s | 1.8x |
-| Protobuf 31.1 | 69.5 s | 29.7 s | 2.3x | 34.0 s | 16.4 s | 2.1x |
-| HarfBuzz 12.3.2 | 36.1 s | 21.3 s | 1.7x | 23.9 s | 19.7 s | 1.2x |
-| Poppler 26.09.0 | 33.6 s | 18.7 s | 1.8x | 15.6 s | 11.2 s | 1.4x |
-| Solid 6.32.0 | 24.0 s | 10.5 s | 2.3x | 12.9 s | 7.7 s | 1.7x |
-| KWidgetsAddons 6.32.0 | 22.1 s | 9.5 s | 2.3x | 11.0 s | 6.6 s | 1.7x |
+| KWin 6.7.6 | 244.7 s | 110.8 s | 2.2x | 116.4 s | 64.3 s | 1.8x |
+| Protobuf 31.1 | 69.5 s | 29.7 s | 2.3x | 35.9 s | 16.7 s | 2.1x |
+| HarfBuzz 12.3.2 | 36.1 s | 21.3 s | 1.7x | 25.4 s | 19.8 s | 1.3x |
+| Poppler 26.09.0 | 33.6 s | 18.7 s | 1.8x | 16.0 s | 11.4 s | 1.4x |
+| Solid 6.32.0 | 24.0 s | 10.5 s | 2.3x | 13.2 s | 7.8 s | 1.7x |
+| KWidgetsAddons 6.32.0 | 22.1 s | 9.5 s | 2.3x | 11.4 s | 7.0 s | 1.6x |
+| Mesa 26.2.7 | | | | 52.0 s | 50.0 s | 1.04x |
 
-Each was measured once, and KWin with 32 jobs twice. The programs are not byte for byte the
-same as without groups, because the optimizer sees more at once. What is the same: the code
-before optimization, the exported symbols, the needed libraries, and all other files.
+Each was measured once. The times with 8 jobs are from before the fix below, with nearly the same
+groups. Mesa gains almost nothing, because most of it is C.
 
-HarfBuzz can't be turned on yet: one of its groups needs a source that the build only makes
-later. That group was compiled file by file, and so there is no record for the package.
+The programs are not byte for byte the same as without groups, because the optimizer sees more at
+once. What is the same: the code before optimization, the exported symbols, the needed libraries,
+and all other files.
+
+**Don't use records that start with `alloy 2`.** They are from before two mistakes were fixed:
+[groups were compiled in another order than they were checked in](https://github.com/implicitF/oxide-suite/issues/12),
+so one group in KWin got other code, and
+[a build could fail](https://github.com/implicitF/oxide-suite/issues/11) if a group needed a file
+that the build makes later. All records here are new, and this version refuses the old ones.
 
 **Finding the groups takes longer than one build saves:** about 5 minutes for KWin, to save 1 to 2
 each time. So it only pays off if you build the same version several times on the same system.

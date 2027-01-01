@@ -23,8 +23,12 @@ pub struct Settings {
 }
 
 pub struct Group {
-    /// In the order in which they are compiled. The first one's object gets the code of all.
+    /// In the order in which they are compiled, which is that of the link step.
     pub files: Vec<usize>,
+    /// The one whose compile makes the code of all, and whose object gets it. It's only a
+    /// mark: nothing moves, because in another order the code could be different.
+    pub lead: usize,
+    /// What was compiled for the check.
     pub text: String,
     /// What the compile of the group read.
     pub read: Vec<String>,
@@ -164,6 +168,14 @@ fn explain(file: &[u8], group: &[u8], name: &str) -> String {
     }
 }
 
+/// Does this object, which alloy can't look into, run something before main? It may be made
+/// from C, or with options that alloy leaves alone.
+fn runs_early(object: &str) -> bool {
+    let has = |data: &[u8], name: &[u8]| data.windows(name.len()).any(|w| w == name);
+    // The names of its sections are in it as they are.
+    !std::fs::read(object).is_ok_and(|o| o.starts_with(b"\x7fELF") && !has(&o, b"init_array") && !has(&o, b".ctors"))
+}
+
 /// A path without `.` and `..`, from a directory.
 pub fn join(dir: &str, path: &str) -> String {
     let full = if path.starts_with('/') { path.to_string() } else { format!("{dir}/{path}") };
@@ -280,28 +292,47 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
     }
     let fits = |group: &[usize]| group.len() <= s.most && expect(group) <= limits[dir_of[group[0]]];
 
-    // What runs before main must keep its order among all files of a library. The code of a
-    // group goes where the first such file of it is, so between that one and the last one
-    // there must be none from outside.
     let starts = |i: usize| meaning.get(&i).is_none_or(|m| !m.starts.is_empty());
-    let ranks: HashMap<usize, usize> = HashMap::from_iter({
-        let mut by_step: BTreeMap<(usize, usize), Vec<(usize, usize)>> = BTreeMap::new();
-        for (i, f) in files.iter().enumerate() {
-            for (step, at) in uses[dir_of[i]].of.get(&f.out).into_iter().flatten().take(1) {
-                by_step.entry((dir_of[i], *step)).or_default().push((*at, i));
+    // For each link step, the places of the objects that run something before main.
+    let mut early: HashMap<(usize, usize), Vec<usize>> = HashMap::new();
+    // If Ninja lists one twice, the first counts, as above.
+    let compiled: HashMap<(usize, &str), usize> = files.iter().enumerate().rev().map(|(i, f)| ((dir_of[i], f.out.as_str()), i)).collect();
+    let objects: Vec<(usize, &String)> = (0..uses.len()).flat_map(|d| uses[d].of.keys().map(move |o| (d, o))).collect();
+    let paths: Vec<Option<&str>> = (0..uses.len()).map(|d| (0..files.len()).find(|i| dir_of[*i] == d).map(|i| files[i].dir.as_str())).collect();
+    let runs = in_parallel(&objects, s.jobs, |(d, o)| match compiled.get(&(*d, o.as_str())) {
+        Some(i) if meaning.contains_key(i) => starts(*i),
+        _ => paths[*d].is_some_and(|p| runs_early(&join(p, o))),
+    });
+    for (d, o) in objects.iter().zip(runs).filter(|(_, r)| *r).map(|(o, _)| *o) {
+        uses[d].of[o].iter().filter(|(step, _)| !uses[d].names.contains(step)).for_each(|(step, at)| early.entry((d, *step)).or_default().push(*at));
+    }
+    early.values_mut().for_each(|l| l.sort());
+    // Who can lead a group, if anyone. Two things must stay as they are without groups:
+    //
+    // What runs before main must keep its order among all files of a library. So no such file
+    // from outside may be between those of the group, nor between them and the leader. The next
+    // file outside can be in a group too, and its code can move as well. So all only move in one
+    // direction: from the first such file on, and never past the next one outside.
+    //
+    // And the compile of the leader reads the files of all, so it must only start once all is
+    // there that the compiles of the others wait for: sources and headers that the build makes.
+    let lead = |group: &[usize]| -> Option<usize> {
+        let mut group = group.to_vec();
+        group.sort_by_key(|i| place(*i).unwrap()[0].1);
+        let dir = dir_of[group[0]];
+        let mut between = Vec::new();
+        for (n, (step, _)) in place(group[0]).unwrap().iter().enumerate() {
+            let Some(list) = early.get(&(dir, *step)) else { continue };
+            let ranks: Vec<usize> = group.iter().filter(|i| starts(**i)).map(|i| list.binary_search(&place(*i).unwrap()[n].1).unwrap()).collect();
+            if ranks.windows(2).any(|w| w[1] != w[0] + 1) {
+                return None;
+            }
+            if let (Some(a), Some(b)) = (ranks.first(), ranks.last()) {
+                between.push((n, list[*a], list.get(b + 1).copied().unwrap_or(usize::MAX)));
             }
         }
-        let mut ranks = Vec::new();
-        for list in by_step.values_mut() {
-            list.sort();
-            ranks.extend(list.iter().filter(|x| starts(x.1)).enumerate().map(|(rank, x)| (x.1, rank)));
-        }
-        ranks
-    });
-    let ordered = |group: &[usize]| {
-        let mut r: Vec<usize> = group.iter().filter_map(|i| ranks.get(i).copied()).collect();
-        r.sort();
-        r.windows(2).all(|w| w[1] == w[0] + 1)
+        let can = |l: usize| between.iter().all(|(n, first, next)| (*first..*next).contains(&place(l).unwrap()[*n].1)) && group.iter().all(|i| uses[dir].waits_as_long(&files[l].out, &files[*i].out));
+        group.iter().copied().find(|l| can(*l))
     };
 
     let mut done: Vec<Vec<(Vec<usize>, Group)>> = kinds.iter().map(|_| Vec::new()).collect();
@@ -327,7 +358,7 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
                         let mut new = members.clone();
                         new.push(*i);
                         new.sort_by_key(|i| place(*i).unwrap()[0].1);
-                        if ordered(&new) && fits(&new) && !refused.contains(&new) && !tries.iter().any(|t| t.0 == k && t.2 == Some(g)) {
+                        if lead(&new).is_some() && fits(&new) && !refused.contains(&new) && !tries.iter().any(|t| t.0 == k && t.2 == Some(g)) {
                             tries.push((k, new, Some(g)));
                             n += 1;
                             return false;
@@ -343,7 +374,7 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
             let order: Vec<usize> = (0..step).flat_map(|o| rest.iter().copied().skip(o).step_by(step).collect::<Vec<_>>()).collect();
             for i in order {
                 group.push(i);
-                if !ordered(&group) {
+                if lead(&group).is_none() {
                     single.extend(group.pop());
                 } else if !fits(&group) {
                     group.pop();
@@ -412,8 +443,9 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
             for ((k, g, into), result) in work.into_iter().zip(results) {
                 match result {
                     Ok((text, c)) => {
+                        let Some(lead) = lead(&g) else { unreachable!("only groups that someone can lead are tried") };
                         definitions += c.meaning.defs.len();
-                        let group = (g.clone(), Group { files: g, text, read: c.read });
+                        let group = (g.clone(), Group { files: g, lead, text, read: c.read });
                         match into {
                             Some(at) => done[k][at] = group,
                             None => done[k].push(group),
@@ -433,7 +465,7 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
                         let (out, keep): (Vec<_>, Vec<_>) = g.iter().enumerate().partition(|(at, _)| bad.contains(at));
                         left[k].extend(out.iter().map(|x| *x.1));
                         let keep: Vec<usize> = keep.iter().map(|x| *x.1).collect();
-                        if keep.len() > 1 && !refused.contains(&keep) { again.push((k, keep, None)) } else { left[k].extend(keep) }
+                        if keep.len() > 1 && !refused.contains(&keep) && lead(&keep).is_some() { again.push((k, keep, None)) } else { left[k].extend(keep) }
                     }
                 }
             }
@@ -450,25 +482,12 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
     }
     for i in left.iter().flatten() {
         let tried = refused.iter().any(|g| g.contains(i));
-        *notes.entry(if tried { "clash with every other file that was tried" } else { "would make a group take too long" }).or_default() += 1;
+        *notes.entry(if tried { "clash with every other file that was tried" } else { "would make a group take too long, run in another order, or have to wait for files that the build makes" }).or_default() += 1;
     }
     let times: Vec<f64> = done.iter().flatten().map(|d| expect(&d.0)).collect();
     say(format!("expects up to {:.1} s for a group, and {:.0} s of work instead of {total:.0} s", times.iter().copied().fold(0.0, f64::max), total - done.iter().flatten().flat_map(|d| &d.0).map(|i| took[*i]).sum::<f64>() + times.iter().sum::<f64>()));
 
-    let mut groups = Vec::new();
-    for (members, mut g) in done.into_iter().flatten() {
-        // Files that were taken out can leave a gap between the others.
-        if !ordered(&members) {
-            *notes.entry("would change what runs first").or_default() += members.len();
-            continue;
-        }
-        if let Some(first) = members.iter().filter(|i| ranks.contains_key(i)).min_by_key(|i| ranks[i]) {
-            let lead = g.files.iter().position(|i| i == first).unwrap();
-            let first = g.files.remove(lead);
-            g.files.insert(0, first);
-        }
-        groups.push(g);
-    }
+    let groups = done.into_iter().flatten().map(|d| d.1).collect();
     Ok(Learned { groups, tried, notes, definitions })
 }
 

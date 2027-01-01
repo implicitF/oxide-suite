@@ -64,7 +64,7 @@ fn learn(all: &[String]) -> Result<(), String> {
         let (mut found, others) = build::compiles(d)?;
         say(format!("{}: {} C++ compiles, {others} that alloy leaves alone", work.hide(d), found.len()));
         found.iter_mut().filter(|f| f.flags[0].ends_with("alloycc++")).for_each(|f| f.flags[0] = real());
-        uses.push(build::uses(&std::fs::read_to_string(format!("{d}/build.ninja")).map_err(|e| format!("{d}/build.ninja: {e}"))?));
+        uses.push(build::uses(&build::ninja_file(d)?));
         let times = times(d);
         took.extend(found.iter().map(|f| times.get(&f.out).copied().unwrap_or(1.0)));
         dir_of.extend(found.iter().map(|_| n));
