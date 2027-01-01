@@ -81,8 +81,8 @@ don't form a group. This needs no list of packages, and no change to the build:
   Meson doesn't. HarfBuzz and Mesa have such files.
 - A file that a step makes without saying so is as safe as without groups: who leads waits for
   the same steps as the file that reads it.
-- If `build.ninja` has something that `alloy` can't follow, such as `subninja`, there are no
-  groups at all.
+- If `build.ninja` has something that `alloy` can't follow, such as `subninja` or steps in an
+  included file, there are no groups at all.
 - After the build, `compare-package.sh` asks Ninja (`-t missingdeps`) whether a group read a
   file from a step that it doesn't wait for. This doesn't rely on what `alloy` read from
   `build.ninja`.

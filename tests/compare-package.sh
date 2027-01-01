@@ -20,9 +20,11 @@ package_config "$(readlink -f "$1")"
 quit() { echo "$CAT/$PF: $1"; [[ ! $2 ]] || tail -n 25 "$2" | cut -c1-300; exit 1; }
 span() { echo "$(((${2/./} - ${1/./}) / 1000000)).$(((${2/./} - ${1/./}) / 100000 % 10)) s"; }
 missing() { # WHICH: a line for each such file, or if Ninja can't tell
-	local d out l
+	local d out l leaders
 	for d in "${dirs[@]}"; do
-		out=$(ninja -C "$d" -t missingdeps 2>&1)
+		# Ninja would only look at what it builds by default.
+		mapfile -t leaders < <(awk -F"'" -v dir="WORK/${d#"$B/work/"}" '/^group / { d = $0; sub(/^group [^ ]+ [^ ]+ [^ ]+ [^ ]+ /, "", d) } /^lead / && d == dir { print $2 }' "$R")
+		out=$(ninja -C "$d" -t missingdeps "${leaders[@]}" 2>&1)
 		[[ $out == *"No missing dependencies on generated files found."* || $out == *"missing dependency paths."* ]] || echo "$d, $1: Ninja can't tell. ${out:0:300}"
 		while read -r l; do [[ $l != "Missing dep: "* ]] || echo "${d#"$B/work/"}: ${l#*: }"; done <<< "$out"
 	done | sort -u

@@ -9,7 +9,7 @@ SHARE  = $(DESTDIR)$(PREFIX)/share/oxide
 all:
 	$(CARGO) build --release --offline --quiet
 	mkdir -p $(B)
-	cp --remove-destination target/release/lockjaw target/release/alloy target/release/alloycc target/release/liballoy_steady.so $(B)/
+	cp -u --remove-destination target/release/lockjaw target/release/alloy target/release/alloycc target/release/liballoy_steady.so $(B)/
 	ln -sf alloycc $(B)/alloycc++
 	$(MAKE) -C hemod
 

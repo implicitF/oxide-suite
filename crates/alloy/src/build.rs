@@ -74,7 +74,7 @@ pub fn compiles(dir: &str) -> Result<(Vec<Compile>, usize), String> {
     Ok((found, others))
 }
 
-/// The build.ninja of a directory, with what it includes. That can have steps and variables too.
+/// The build.ninja of a directory, with what it includes: the rules, if CMake wrote it.
 pub fn ninja_file(dir: &str) -> Result<String, String> {
     fn add(dir: &str, name: &str, depth: usize, out: &mut String) -> Result<(), String> {
         let path = crate::learn::join(dir, name);
@@ -84,6 +84,8 @@ pub fn ninja_file(dir: &str) -> Result<String, String> {
                 Some(("subninja", _)) => return Err(format!("{path} has a build of its own in another file, which alloy can't read")),
                 Some(("include", _)) if depth == 9 || line.contains('$') => return Err(format!("{path}: alloy can't follow {line}")),
                 Some(("include", file)) => add(dir, file.trim(), depth + 1, out)?,
+                // A record only notices when build.ninja itself changes.
+                Some(("build", _)) if depth > 0 => return Err(format!("{path} has steps, which alloy only reads in build.ninja")),
                 _ => {
                     out.push_str(line);
                     out.push('\n');
@@ -97,11 +99,15 @@ pub fn ninja_file(dir: &str) -> Result<String, String> {
     Ok(out)
 }
 
-/// A dollar sign at the end of a line continues it, without the spaces that the next one starts with.
+/// A dollar sign at the end of a line continues it, without the spaces that the next one starts
+/// with. In a comment it means nothing, so comments are left out.
 fn whole_lines(text: &str) -> String {
     let (mut out, mut chars) = (String::with_capacity(text.len()), text.chars().peekable());
     while let Some(c) = chars.next() {
         match (c, chars.peek()) {
+            ('#', _) if out.rsplit('\n').next().is_some_and(|l| l.trim().is_empty()) => {
+                while chars.next_if(|c| *c != '\n').is_some() {}
+            }
             ('$', Some('\n')) => {
                 chars.next();
                 while chars.next_if_eq(&' ').is_some() {}
@@ -365,6 +371,7 @@ mod tests {
         assert_eq!(words("build a$ b|c: R d||e |@ f$:g$$", [&own, &file]), ["build", "a b", "|", "c", ":", "R", "d", "||", "e", "|@", "f:g$"]);
         assert_eq!(words("${w.d}c$x.h $none$x/${x}y ${none}", [&own, &file]), ["/a b/c1.h", "1/1y"]);
         assert_eq!(whole_lines("a $\n   b$\n  c$$\nd\n"), "a bc$$\nd\n");
+        assert_eq!(whole_lines("# a $\nb #c$\n d\n  # e $\nf"), "\nb #cd\n  \nf");
         assert_eq!(["./a//b", "a/../b", "../a", "../../x/../y", "/a/./b"].map(known_as), ["a/b", "b", "../a", "../../y", "/a/b"]);
     }
 
@@ -380,9 +387,10 @@ mod tests {
         std::fs::create_dir_all(dir.join("more")).unwrap();
         let (d, write) = (dir.to_string_lossy().into_owned(), |name: &str, text: &str| std::fs::write(dir.join(name), text).unwrap());
         write("build.ninja", "a = 1\ninclude more/rules.ninja\nbuild x: R $\n  y\n");
-        write("more/rules.ninja", "build z: R\n");
-        assert_eq!(ninja_file(&d).unwrap(), "a = 1\nbuild z: R\nbuild x: R y\n");
-        for bad in ["include build.ninja\n", "subninja more/rules.ninja\n", "include $a\n", "include gone\n"] {
+        write("more/rules.ninja", "rule R\n  command = x\n");
+        assert_eq!(ninja_file(&d).unwrap(), "a = 1\nrule R\n  command = x\nbuild x: R y\n");
+        write("more/steps.ninja", "build z: R\n");
+        for bad in ["include build.ninja\n", "subninja more/rules.ninja\n", "include $a\n", "include gone\n", "include more/steps.ninja\n"] {
             write("build.ninja", bad);
             assert!(ninja_file(&d).is_err(), "{bad}");
         }
