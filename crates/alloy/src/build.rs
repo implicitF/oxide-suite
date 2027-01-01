@@ -74,13 +74,79 @@ pub fn compiles(dir: &str) -> Result<(Vec<Compile>, usize), String> {
     Ok((found, others))
 }
 
-/// The words of a line in build.ninja. A dollar sign escapes a space, a colon or itself. The
-/// signs between the lists of files are words of their own: `:`, `|`, `||` and `|@`.
-fn words(line: &str) -> Vec<String> {
+/// The build.ninja of a directory, with what it includes. That can have steps and variables too.
+pub fn ninja_file(dir: &str) -> Result<String, String> {
+    fn add(dir: &str, name: &str, depth: usize, out: &mut String) -> Result<(), String> {
+        let path = crate::learn::join(dir, name);
+        for line in whole_lines(&std::fs::read_to_string(&path).map_err(|e| format!("{path}: {e}"))?).lines() {
+            match line.split_once(' ') {
+                // The names in such a file are its own. CMake and Meson don't write this.
+                Some(("subninja", _)) => return Err(format!("{path} has a build of its own in another file, which alloy can't read")),
+                Some(("include", _)) if depth == 9 || line.contains('$') => return Err(format!("{path}: alloy can't follow {line}")),
+                Some(("include", file)) => add(dir, file.trim(), depth + 1, out)?,
+                _ => {
+                    out.push_str(line);
+                    out.push('\n');
+                }
+            }
+        }
+        Ok(())
+    }
+    let mut out = String::new();
+    add(dir, "build.ninja", 0, &mut out)?;
+    Ok(out)
+}
+
+/// A dollar sign at the end of a line continues it, without the spaces that the next one starts with.
+fn whole_lines(text: &str) -> String {
+    let (mut out, mut chars) = (String::with_capacity(text.len()), text.chars().peekable());
+    while let Some(c) = chars.next() {
+        match (c, chars.peek()) {
+            ('$', Some('\n')) => {
+                chars.next();
+                while chars.next_if_eq(&' ').is_some() {}
+            }
+            ('$', Some(_)) => out.extend([c].into_iter().chain(chars.next())),
+            _ => out.push(c),
+        }
+    }
+    out
+}
+
+/// The variables of a step, and those of the file up to there.
+type Names<'a> = [&'a HashMap<String, String>; 2];
+
+/// Adds what a dollar sign stands for: a variable, or the character behind it.
+fn dollar(chars: &mut std::iter::Peekable<std::str::Chars>, names: Names, out: &mut String) {
+    let simple = |c: &char| c.is_ascii_alphanumeric() || matches!(c, '_' | '-');
+    let mut name = String::new();
+    if chars.next_if_eq(&'{').is_some() {
+        name.extend(chars.by_ref().take_while(|c| *c != '}'));
+    } else if chars.peek().is_some_and(simple) {
+        while let Some(c) = chars.next_if(simple) {
+            name.push(c);
+        }
+    } else {
+        return out.extend(chars.next());
+    }
+    out.push_str(names.iter().find_map(|n| n.get(&name)).map_or("", String::as_str));
+}
+
+fn value(text: &str, names: Names) -> String {
+    let (mut out, mut chars) = (String::new(), text.chars().peekable());
+    while let Some(c) = chars.next() {
+        if c == '$' { dollar(&mut chars, names, &mut out) } else { out.push(c) }
+    }
+    out
+}
+
+/// The words of a line in build.ninja. The signs between the lists of files are words of their
+/// own: `:`, `|`, `||` and `|@`.
+fn words(line: &str, names: Names) -> Vec<String> {
     let (mut all, mut word, mut chars) = (Vec::new(), String::new(), line.chars().peekable());
     while let Some(c) = chars.next() {
         match c {
-            '$' => word.extend(chars.next()),
+            '$' => dollar(&mut chars, names, &mut word),
             ' ' | ':' | '|' => {
                 if !word.is_empty() {
                     all.push(std::mem::take(&mut word));
@@ -175,11 +241,36 @@ fn before(steps: &[Step]) -> Vec<Vec<u64>> {
     sets
 }
 
+/// Takes a build.ninja whose lines are whole, as from `ninja_file`.
 pub fn uses(ninja: &str) -> Uses {
     let (mut found, mut steps) = (Uses::default(), Vec::new());
-    let joined = ninja.replace("$\n", " ");
-    for (step, line) in joined.lines().filter(|l| l.starts_with("build ")).enumerate() {
-        let words = words(line);
+    // Steps, or kinds of steps, that only learn from a file during the build what they wait for.
+    let (mut unsure, mut unsure_rules) = (HashSet::new(), HashSet::new());
+    let mut file: HashMap<String, String> = HashMap::new();
+    let mut lines = ninja.lines().filter(|l| !l.trim_start().starts_with('#') && !l.trim().is_empty()).peekable();
+    while let Some(line) = lines.next() {
+        let mut own: HashMap<String, String> = HashMap::new();
+        let pair = |l: &str| l.split_once('=').map(|(n, v)| (n.trim().to_string(), v.trim_start().to_string()));
+        while let Some(l) = lines.next_if(|l| l.starts_with(' ')) {
+            if let Some((name, v)) = pair(l) {
+                own.insert(name, value(&v, [&file, &file]));
+            }
+        }
+        if let Some(rule) = line.strip_prefix("rule ") {
+            if own.contains_key("dyndep") {
+                unsure_rules.insert(rule.trim().to_string());
+            }
+            continue;
+        }
+        if !line.starts_with("build ") {
+            if let Some((name, v)) = pair(line).filter(|(n, _)| !n.contains(' ')) {
+                let v = value(&v, [&file, &file]);
+                file.insert(name, v);
+            }
+            continue;
+        }
+        let step = steps.len();
+        let words = words(line, [&own, &file]);
         let colon = words.iter().position(|w| w == ":").unwrap_or(words.len());
         for (place, w) in words.iter().enumerate().skip(colon + 2).filter(|(_, w)| w.ends_with(".o")) {
             found.of.entry(w.clone()).or_default().push((step, place));
@@ -187,19 +278,24 @@ pub fn uses(ninja: &str) -> Uses {
         if words[..colon].iter().any(|w| w.ends_with(".a")) {
             found.archives.insert(step);
         }
-        let name = words.get(colon + 1).is_some_and(|w| w == "phony");
-        if name {
+        let rule = words.get(colon + 1).map_or("", String::as_str);
+        if rule == "phony" {
             found.names.insert(step);
+        }
+        // CMake does this for modules. A file that uses none gets nothing from there, and
+        // whether it does is in the other file that CMake names here.
+        if own.contains_key("dyndep") && !own.contains_key("DYNDEP_MODULE_MAP_FILE") || unsure_rules.contains(rule) {
+            unsure.insert(step);
         }
         // After `|@` are checks that a step doesn't wait for.
         let files = |w: &[String]| w.iter().take_while(|w| *w != "|@").filter(|w| !w.starts_with('|')).map(|w| known_as(w)).collect();
-        steps.push(Step { makes: files(&words[1..colon]), needs: files(words.get(colon + 2..).unwrap_or_default()), name });
+        steps.push(Step { makes: files(&words[1..colon]), needs: files(words.get(colon + 2..).unwrap_or_default()), name: rule == "phony" });
     }
     let sets = before(&steps);
     let mut known: HashMap<&[u64], usize> = HashMap::new();
     let makers: HashMap<&str, usize> = steps.iter().enumerate().flat_map(|(n, s)| s.makes.iter().map(move |m| (m.as_str(), n))).collect();
     for out in found.of.keys() {
-        if let Some(step) = makers.get(known_as(out).as_str()) {
+        if let Some(step) = makers.get(known_as(out).as_str()).filter(|s| !unsure.contains(s)) {
             let n = known.len();
             found.waits.insert(out.clone(), *known.entry(&sets[*step]).or_insert(n));
         }
@@ -236,7 +332,7 @@ mod tests {
 
     #[test]
     fn finds_what_uses_an_object() {
-        let text = "build a.o: CXX /s/a.cpp || x\n  F = 1\nbuild d$ e.o: CXX /s/d.cpp\nbuild lib.so: LINK a.o $\n d$ e.o | x.a\nbuild all: phony lib.so a.o\nbuild x.a: AR f.o\n";
+        let text = "build a.o: CXX /s/a.cpp || x\n  F = 1\nbuild d$ e.o: CXX /s/d.cpp\nbuild lib.so: LINK a.o d$ e.o | x.a\nbuild all: phony lib.so a.o\nbuild x.a: AR f.o\n";
         let u = uses(text);
         assert_eq!(u.of["a.o"], [(2, 4), (3, 5)]);
         assert_eq!(u.of["d e.o"], [(2, 5)]);
@@ -265,8 +361,32 @@ mod tests {
 
     #[test]
     fn splits_a_line_as_ninja_does() {
-        assert_eq!(words("build a$ b|c: R d||e |@ f$:g$|"), ["build", "a b", "|", "c", ":", "R", "d", "||", "e", "|@", "f:g|"]);
+        let (own, file) = (HashMap::from([("x".to_string(), "1".to_string())]), HashMap::from([("x".to_string(), "2".to_string()), ("w.d".to_string(), "/a b/".to_string())]));
+        assert_eq!(words("build a$ b|c: R d||e |@ f$:g$$", [&own, &file]), ["build", "a b", "|", "c", ":", "R", "d", "||", "e", "|@", "f:g$"]);
+        assert_eq!(words("${w.d}c$x.h $none$x/${x}y ${none}", [&own, &file]), ["/a b/c1.h", "1/1y"]);
+        assert_eq!(whole_lines("a $\n   b$\n  c$$\nd\n"), "a bc$$\nd\n");
         assert_eq!(["./a//b", "a/../b", "../a", "../../x/../y", "/a/./b"].map(known_as), ["a/b", "b", "../a", "../../y", "/a/b"]);
+    }
+
+    #[test]
+    fn knows_variables_and_included_files() {
+        let text = "x = no\nwd = /abs/$x/\nbuild late.h | ${wd}late.h: GEN\nwd = /else/\nrule D\n  dyndep = $out.dd\nbuild p.o: CXX p.cpp || $wd/../no/late.h ${w}late.h\n  w = /abs/no/\n\
+                    build o.o: CXX o.cpp\n  w = late.h\nbuild q.o: CXX q.cpp || $w\n  # no comment\n  w = late.h\nbuild d.o: D d.cpp\nbuild e.o: CXX e.cpp\n  dyndep = e.dd\n\
+                    build m.o: CXX m.cpp\n  dyndep = m.dd\n  DYNDEP_MODULE_MAP_FILE = m.o.modmap\nbuild l.so: LINK p.o o.o q.o d.o e.o m.o\n";
+        let u = uses(text);
+        assert!(!u.waits_as_long("o.o", "p.o") && !u.waits_as_long("o.o", "q.o") && u.waits_as_long("p.o", "q.o") && u.waits_as_long("q.o", "p.o"));
+        assert!(u.waits_as_long("m.o", "o.o") && !u.waits_as_long("p.o", "d.o") && !u.waits_as_long("p.o", "e.o"));
+        let dir = std::env::temp_dir().join(format!("alloy-ninja-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("more")).unwrap();
+        let (d, write) = (dir.to_string_lossy().into_owned(), |name: &str, text: &str| std::fs::write(dir.join(name), text).unwrap());
+        write("build.ninja", "a = 1\ninclude more/rules.ninja\nbuild x: R $\n  y\n");
+        write("more/rules.ninja", "build z: R\n");
+        assert_eq!(ninja_file(&d).unwrap(), "a = 1\nbuild z: R\nbuild x: R y\n");
+        for bad in ["include build.ninja\n", "subninja more/rules.ninja\n", "include $a\n", "include gone\n"] {
+            write("build.ninja", bad);
+            assert!(ninja_file(&d).is_err(), "{bad}");
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

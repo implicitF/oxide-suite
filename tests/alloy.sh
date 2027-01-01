@@ -123,30 +123,38 @@ late() {
 	# Two sources that are made on their own, and one that waits for neither.
 	src q 'int fq() { return 1; }'
 	# r would have to lead, because of x, which is compiled with other options. But t waits for more.
+	# It names late.h by its whole path, which Ninja only knows from ${wd}late.h.
 	src r 'static Early r1("r starts");\nint fr() { return 1; }'; src x 'static Early x1("x starts");\nint fx() { return 1; }'; src t '#include "late.h"\nint ft() { return LATE; }'
 	# c is C, and runs something between u and v.
 	src u 'static Early u1("u starts");\nint fu() { return 1; }'; printf '#include <stdio.h>\n__attribute__((constructor)) static void c(void) { puts("c starts"); }\n' > c.c; src v 'static Early v1("v starts");\nint fv() { return 1; }'
 	# y and z go into two libraries, and only one of them has x between them.
 	src y 'static Early y1("y starts");\nint fy() { return 1; }'; src z 'static Early z1("z starts");\nint fz() { return 1; }'
+	# Two groups side by side: g with i, which waits, and h with j. None may pass the other.
+	src g 'static Early g1("g starts");\nint fg() { return 1; }'; src h 'int fh() { return 1; }'; src i '#include "late.h"\nint fi() { return LATE; }'; src j 'static Early j1("j starts");\nint fj() { return 1; }'
+	# w waits, and comes before k, which runs something. It can't lead, or k would run sooner.
+	src w '#include "late.h"\nint fw() { return LATE; }'; src k 'static Early k1("k starts");\nint fk() { return 1; }'
 	echo '#include <cstdio>
+int fg(); int fh(); int fi(); int fj(); int fw(); int fk(); int more() { return fg() + fh() + fi() + fj() + fw() + fk(); }
 int fo(); int fp(); int fq(); int fm1(); int fm2(); int fr(); int ft(); int fu(); int fv(); int fy(); int fz();
-int main() { std::printf("%d %d %d %d %d %d %d %d %d %d %d\n", fo(), fp(), fq(), fm1(), fm2(), fr(), ft(), fu(), fv(), fy(), fz()); }' > main.cpp
+int main() { std::printf("%d %d %d %d %d %d %d %d %d %d %d %d\n", more(), fo(), fp(), fq(), fm1(), fm2(), fr(), ft(), fu(), fv(), fy(), fz()); }' > main.cpp
 	{
 		printf 'rule cxx\n  command = "%s" $more -O2 -fPIC "-I%s/w/src" -I. -MD -MT $out -MF $out.d -o $out -c "$file"\n  depfile = $out.d\n  deps = gcc\nrule cc\n  command = clang -fPIC -o $out -c $in\n' "$BIN/alloycc++" "$W"
 		printf 'rule link\n  command = clang++ -shared -o $out $in\nrule exe\n  command = clang++ -o $out $in -Wl,-rpath,.\n'
-		printf 'rule header\n  command = sleep 0.7; echo "#define LATE 5" > late.h; echo "#define ASIDE 6" > aside.h\nbuild late.h: header\nbuild headers: phony late.h\n'
+		printf 'rule header\n  command = sleep 0.7; echo "#define LATE 5" > late.h; echo "#define ASIDE 6" > aside.h\nwd = %s/w/b/\nbuild late.h | ${wd}late.h: header\nbuild headers: phony ${wd}late.h\n' "$W"
 		printf 'rule made\n  command = sleep $wait; echo "int f$name() { return 3; }" > $name.cpp\nbuild m1.cpp: made\n  name = m1\n  wait = 0.5\nbuild m2.cpp: made\n  name = m2\n  wait = 0.9\n'
 		one() { printf 'build %s.o: cxx %s%s\n  file = %s\n  more = %s\n' "$1" "$2" "$3" "${2//\$ / }" "$4"; }
-		for f in o q r u v y z main; do one $f "$s/src/$f.cpp"; done
-		one x "$s/src/x.cpp" "" -DOTHER; one p "$s/src/p.cpp" " || headers"; one t "$s/src/t.cpp" " | late.h"; one m1 m1.cpp; one m2 m2.cpp
+		for f in o q r u v y z k main; do one $f "$s/src/$f.cpp"; done
+		one x "$s/src/x.cpp" "" -DOTHER; one p "$s/src/p.cpp" " || headers"; one t "$s/src/t.cpp" " | $s/b/late.h"; one m1 m1.cpp; one m2 m2.cpp
+		one g "$s/src/g.cpp" "" -DONE; one h "$s/src/h.cpp" "" -DTWO; one i "$s/src/i.cpp" " || headers" -DONE; one j "$s/src/j.cpp" "" -DTWO; one w "$s/src/w.cpp" " || headers"
+		echo "build 7.so: link g.o h.o i.o j.o"; echo "build 8.so: link w.o k.o"
 		echo "build c.o: cc $s/src/c.c"
 		echo "build 1.so: link o.o p.o"; echo "build 2.so: link q.o m1.o m2.o"; echo "build 3.so: link r.o x.o t.o"; echo "build 4.so: link u.o c.o v.o"
-		echo "build 5.so: link y.o z.o"; echo "build 6.so: link y.o x.o z.o"; echo "build prog: exe main.o 1.so 2.so 3.so 4.so 5.so"
+		echo "build 5.so: link y.o z.o"; echo "build 6.so: link y.o x.o z.o"; echo "build prog: exe main.o 1.so 2.so 3.so 4.so 5.so 7.so 8.so"
 	} > "$W/w/b/build.ninja"
 	cd - > /dev/null || exit 1
 }
 late; build > "$W/late.log" || cat "$W/late.log"; starts=$(run)
-is "late files: the project works" "$(tail -1 <<< "$starts")" "1 13 1 3 3 1 5 1 1 1 1"
+is "late files: the project works" "$(tail -1 <<< "$starts")" "14 1 13 1 3 3 1 5 1 1 1 1"
 mv "$W/record" "$W/absolute"; "$BIN/alloy" learn --work "$W/w" --record "$W/record" --package a/b-1 --limit 1000 "$W/w/b" > "$W/late.log" 2>&1 || cat "$W/late.log"
 leads() { awk -v f="$1.o" '/^group/ { g = ""; n = 0 } /^(member|lead)/ { gsub("\x27", ""); g = g " " ($1 == "lead" ? "[" $2 "]" : $2); if ($2 == f) print_it = 1 } /^(group|read)/ { if (print_it) print last; print_it = 0 } { last = g }' "$W/record" | tail -1; }
 is "... a file that waits for more leads, and stays where it was" "$(leads p)" " o.o [p.o]"
@@ -155,8 +163,10 @@ is "... two sources that are made on their own are apart" "$(leads m2)" ""
 is "... apart, if who waits longest can't lead" "$(leads t)$(leads r)" ""
 is "... apart, if C code between them runs something before main" "$(leads u)$(leads v)" ""
 is "... apart, if only one of two libraries has something between them" "$(leads y)$(leads z)" ""
+is "... two groups side by side don't pass each other" "$(leads g)$(leads h)" " g.o [i.o] h.o [j.o]"
+is "... apart, if who waits comes before who runs something" "$(leads w)$(leads k)" ""
 for j in 32 1; do
-	late; has "... with $j jobs: the record fits" "$(plan)" "4 files in 2 groups"
+	late; has "... with $j jobs: the record fits" "$(plan)" "8 files in 4 groups"
 	(cd "$W/w/b" && ALLOY_DIR="$W/to" ninja -j$j > "$W/late.log" 2>&1) || tail -5 "$W/late.log"; is "... it does the same as without groups" "$(run)" "$starts"
 	is "... no group was compiled file by file" "$(cat "$W/to/singly" 2>/dev/null)" ""; has "... and Ninja finds nothing that could be missing" "$(ninja -C "$W/w/b" -t missingdeps 2>&1)" "No missing dependencies on generated files found"
 done

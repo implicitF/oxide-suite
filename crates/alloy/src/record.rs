@@ -241,7 +241,7 @@ impl Record {
             }
         }
         let known = r.groups.iter().all(|g| g.members.len() > 1 && g.lead < g.members.len() && g.flags < r.flags.len());
-        if !complete || !known || r.programs.is_empty() || r.builds.is_empty() {
+        if !complete || !known || r.groups.is_empty() || r.programs.is_empty() || r.builds.is_empty() {
             return Err("it isn't complete".into());
         }
         Ok(r)
@@ -449,6 +449,7 @@ mod tests {
         assert!(Record::parse(&(text.clone() + "read 1 /x\n")).is_err());
         assert!(Record::parse(&text.replace("alloy 3", "alloy 2")).is_err());
         assert!(Record::parse(&text.replace("group 0", "group 7")).is_err());
+        assert!(Record::parse("alloy 3\nprogram 1 /a\nbuild 2 b\nend\n").is_err());
         // Exactly one member leads.
         assert!(Record::parse(&text.replace("lead ", "member ")).is_err());
         assert!(Record::parse(&text.replace("member ", "lead ")).is_err());

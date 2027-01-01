@@ -310,7 +310,9 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
     // Who can lead a group, if anyone. Two things must stay as they are without groups:
     //
     // What runs before main must keep its order among all files of a library. So no such file
-    // from outside may be between those of the group, nor between them and the leader.
+    // from outside may be between those of the group, nor between them and the leader. The next
+    // file outside can be in a group too, and its code can move as well. So all only move in one
+    // direction: from the first such file on, and never past the next one outside.
     //
     // And the compile of the leader reads the files of all, so it must only start once all is
     // there that the compiles of the others wait for: sources and headers that the build makes.
@@ -326,10 +328,10 @@ pub fn learn(files: &[Compile], uses: &[Uses], dir_of: &[usize], took: &[f64], t
                 return None;
             }
             if let (Some(a), Some(b)) = (ranks.first(), ranks.last()) {
-                between.push((n, a.checked_sub(1).map_or(0, |r| list[r]), list.get(b + 1).copied().unwrap_or(usize::MAX)));
+                between.push((n, list[*a], list.get(b + 1).copied().unwrap_or(usize::MAX)));
             }
         }
-        let can = |l: usize| between.iter().all(|(n, after, until)| (after + 1..*until).contains(&place(l).unwrap()[*n].1)) && group.iter().all(|i| uses[dir].waits_as_long(&files[l].out, &files[*i].out));
+        let can = |l: usize| between.iter().all(|(n, first, next)| (*first..*next).contains(&place(l).unwrap()[*n].1)) && group.iter().all(|i| uses[dir].waits_as_long(&files[l].out, &files[*i].out));
         group.iter().copied().find(|l| can(*l))
     };
 
