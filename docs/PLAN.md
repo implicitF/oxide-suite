@@ -36,8 +36,10 @@ Numbers that Clang gives in the order of the file (`.str.7`, `#12`, `!345`, `$_3
 replaced by a checksum of what they stand for. Also compared:
 
 - What runs before `main`, and in which order. A group is refused if it would change the
-  order within its library. In a static library such a file is always alone, because the
-  linker would else take it along with the others of its group.
+  order within a library or program that it goes into. Objects that `alloy` can't look into,
+  such as those from C, count if they have a section for such code. In a static library such a
+  file is always alone, because the linker would else take it along with the others of its
+  group.
 - Assembler text outside of functions, and all that Clang notes about a file as a whole. Only
   `.globl` lines may appear in several files, because `<iostream>` has one. A file with a line
   that `alloy` doesn't know is left out, so a new version of Clang can't add something that
@@ -50,22 +52,47 @@ depending on what came first. `alloy-steady` is a small library that is loaded i
 while groups are checked, and turns that off for both sides. `alloy learn` first makes sure
 that it works with the compiler.
 
-**In a build** the wrapper `alloycc++` compiles the whole group for its first file, and an
-empty file for each of the others. Every object is still there, and the link steps don't
-change. So nothing has to rewrite `build.ninja`. Sources with relative names, as in Meson, are
-included by their whole path, and `-fmacro-prefix-map` gives `__FILE__` its usual name. If a group fails, or reads other files than
-in the check, the wrapper compiles its files one by one and joins them with `ld -r`.
+**In a build** the wrapper `alloycc++` compiles the whole group for one of its files, the
+leader, and an empty file for each of the others. Every object is still there, and the link
+steps don't change. So nothing has to rewrite `build.ninja`. Sources with relative names, as in
+Meson, are included by their whole path, and `-fmacro-prefix-map` gives `__FILE__` its usual
+name. If a group fails, or reads other files than in the check, the wrapper compiles its files
+one by one and joins them with `ld -r`.
 
-**What a record locks:** the compiler and its libraries, what Clang makes of the options on
-this processor, every step in `build.ninja`, and every file that a group reads. The directory
-that the package is built in can be another one. CMake and KDE's KI18n name some steps and files
-after its path, so those names don't count, and neither does the path of Portage's directory for
-temporary files. Other tools may do the same, such as `qt_add_ui` of Qt. Then the record only fits
-where it was made, and the package builds without groups elsewhere.
+**The order is that of the check.** In C++, the order of files can decide which function a call
+means. So the files always stay in the order of the link step, wherever the leader is among
+them. The record has a checksum of the text that was checked, and the wrapper compares it. Until
+format 3 of the records, the leader was moved to the front after the check. One group in KWin
+got other code that way.
 
-**A source that the build makes itself** may not be there yet when its group is compiled for
-another file. Then the group is compiled file by file, and `compare-package.sh` writes no
-record. HarfBuzz has one such group.
+**Who leads.** A source or a header may come from another step of the build, and may not be
+there yet when the leader is compiled. Compiling the files one by one wouldn't help then, and
+the build would fail. So `alloy` reads from `build.ninja` what each compile waits for: all steps
+before it, also those that Ninja only keeps in order (`||`), and through any number of names
+(`phony`). A file can lead if it waits for everything that the others wait for. If the group has
+files that run something before `main`, the leader must be the first of these or come after
+it, but before the next such file that isn't in the group. That way the code of every group
+only moves towards the end, and no two groups can pass each other. If no file can lead, they
+don't form a group. This needs no list of packages, and no change to the build:
+
+- Two sources that are made by steps of their own are never in one group, unless a third file
+  waits for both.
+- CMake lets all files of a library wait for the same things, so there it hardly matters.
+  Meson doesn't. HarfBuzz and Mesa have such files.
+- A file that a step makes without saying so is as safe as without groups: who leads waits for
+  the same steps as the file that reads it.
+- If `build.ninja` has something that `alloy` can't follow, such as `subninja`, there are no
+  groups at all.
+- After the build, `compare-package.sh` asks Ninja (`-t missingdeps`) whether a group read a
+  file from a step that it doesn't wait for. This doesn't rely on what `alloy` read from
+  `build.ninja`.
+
+**What a record locks:** the compiler and its libraries, what Clang makes of the options on this
+processor, every step in `build.ninja`, every file that a group reads, and the text of each
+group. The directory that the package is built in can be another one. CMake and KDE's KI18n name
+some steps and files after its path, so those names don't count, and neither does the path of
+Portage's directory for temporary files. Other tools may do the same, such as `qt_add_ui` of Qt.
+Then the record only fits where it was made, and the package builds without groups elsewhere.
 
 **Only Clang** can be checked in this way. A computer that builds with GCC can still use
 `alloy` for chosen packages, which are then built with Clang, as with `hemod`.
