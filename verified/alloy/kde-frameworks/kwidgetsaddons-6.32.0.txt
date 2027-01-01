@@ -1,125 +1,121 @@
-alloy 2
+alloy 3
 about package kde-frameworks/kwidgetsaddons-6.32.0
 about compiler clang version 23.1.6
-about groups 88 of 92 C++ files in 23 groups, so 27 compiles
-about compared 55249 definitions, all the same before optimization
+about groups 85 of 92 C++ files in 22 groups, so 29 compiles
+about compared 47225 definitions, all the same before optimization
 about installed 277 files identical, 1 programs and libraries with 4399 symbols compared, 0 problems
 program cd94ded1b84e832cd8d397475fa2f3d2193288cf2611737177378b101dcf069b /usr/lib/llvm/23/bin/clang-23
 program d3347a6dc30962a0af4722a39165c25bcdfb6fb06e64177ae7c41e92d242675e /usr/lib/llvm/23/lib64/libLLVM.so.23.1
 program 4d97b8a2b4ed3d8e58b27d426d29e4ffc900d87b0087aa1bb6a3a0e1b20eea60 /usr/lib/llvm/23/lib64/libclang-cpp.so.23.1
 build 186d32bab0019c0dc491f84b4ec887dc4015be721c321df4d7f5c5342bdde7cf WORK/kwidgetsaddons-6.32.0_build/build.ninja
 flags d75dddde158b516806e84e1ac138f9aa77f34333fa2472d78fc406ca7d0effad 'clang++' '-DKF6WidgetsAddons_EXPORTS' '-DKWIDGETSADDONS_DEPRECATED_WARNINGS_SINCE=0x0' '-DKWIDGETSADDONS_DISABLE_DEPRECATED_BEFORE_AND_AT=0x0' '-DQT_CORE_LIB' '-DQT_DEPRECATED_WARNINGS_SINCE=0x70000' '-DQT_DISABLE_DEPRECATED_BEFORE=0x60b00' '-DQT_GUI_LIB' '-DQT_NO_CAST_FROM_ASCII' '-DQT_NO_CAST_FROM_BYTEARRAY' '-DQT_NO_CAST_TO_ASCII' '-DQT_NO_DEBUG' '-DQT_NO_FOREACH' '-DQT_NO_KEYWORDS' '-DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT' '-DQT_NO_URL_CAST_FROM_STRING' '-DQT_STRICT_ITERATORS' '-DQT_USE_QSTRINGBUILDER' '-DQT_WIDGETS_LIB' '-D_GNU_SOURCE' '-D_LARGEFILE64_SOURCE' '-IWORK/kwidgetsaddons-6.32.0_build/src' '-IWORK/kwidgetsaddons-6.32.0/src' '-isystem' 'WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include' '-isystem' '/usr/include/qt6/QtWidgets' '-isystem' '/usr/include/qt6' '-isystem' '/usr/include/qt6/QtCore' '-isystem' '/usr/lib64/qt6/mkspecs/linux-g++' '-isystem' '/usr/include/qt6/QtGui' '-DQT_NO_DEBUG' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-fno-operator-names' '-fno-exceptions' '-Wno-gnu-zero-variadic-macro-arguments' '-Wall' '-Wextra' '-Wcast-align' '-Wchar-subscripts' '-Wformat-security' '-Wno-long-long' '-Wpointer-arith' '-Wundef' '-Wnon-virtual-dtor' '-Woverloaded-virtual' '-Werror=return-type' '-Werror=init-self' '-Werror=undef' '-Wvla' '-Wdate-time' '-pedantic' '-Wzero-as-null-pointer-constant' '-fdiagnostics-color=always' '-std=c++20' '-fPIC' '-fvisibility=hidden' '-fvisibility-inlines-hidden' '-fno-direct-access-external-data'
-group 0 5d0e5ca9622f61bab6f0afadb300f153631b2da8b0a7f36e678b06b7364d9c8d plain WORK/kwidgetsaddons-6.32.0_build
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kacceleratormanager.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kacceleratormanager.cpp'
+group 0 fc72ca321f86499b7894808a0d15e4a98c2981a00c8f5d2d53599b27b544e2f9 8a23e6fe761db94303212b541ab0559e1578d9d9352cd4ade2cfc82f36212db0 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kacceleratormanager.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kacceleratormanager.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kactionmenu.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kactionmenu.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kactionselector.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kactionselector.cpp'
-group 0 8ce4737b61d5cfa7971a6f62f2a91bb9a5042d092a07c6a54e6fe19cbdcc259e plain WORK/kwidgetsaddons-6.32.0_build
+group 0 33af94baa117e8c64813b43daa94088b21990f6298078c667897d26f63f8cd16 c0f72ab01ce7b8b0f21c4ed5c53dfa6f5cb1259163089ec7c01510880ac161a3 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kactionselector.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kactionselector.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kadjustingscrollarea.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kadjustingscrollarea.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kanimatedbutton.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kanimatedbutton.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kassistantdialog.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kassistantdialog.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kbusyindicatorwidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kbusyindicatorwidget.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kcapacitybar.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcapacitybar.cpp'
-group 0 e2f6599b05e220703d9c2cf426e20109c0f833938ecb808eaabcc11dd95f5dea plain WORK/kwidgetsaddons-6.32.0_build
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kcharselectdata.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcharselectdata.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kcollapsiblegroupbox.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcollapsiblegroupbox.cpp'
-group 0 f2ba52a91ad83ab4ffb3048f8e81dad8626b2fbd2b904751497a433ffb7a2967 plain WORK/kwidgetsaddons-6.32.0_build
+group 0 146315c4fd664eaf8ebe4948b0c95e589066b35d434d70c1104514c9f3bdd86e c0c2ac62be443111fc3e08dd6c2e63d4639001d0ba312239bd69d4978e415463 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kcollapsiblegroupbox.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcollapsiblegroupbox.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kcolorbutton.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcolorbutton.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kcolorcombo.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcolorcombo.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kcolormimedata.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcolormimedata.cpp'
+group 0 c4b9b52607be72e3af8759195613bc180ec8c95412a446fd53b171c46feb2e27 8fe14e0d78b67b8374ba46994870429d3dc66e23e94d01e12ef9afe17e2c960a plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kcapacitybar.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcapacitybar.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kcolumnresizer.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcolumnresizer.cpp'
-group 0 ac43a80c58c4ab8526325cbfc27b70898c4428130695fc39540a0ea4416d7caf plain WORK/kwidgetsaddons-6.32.0_build
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kcontextualhelpbutton.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcontextualhelpbutton.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kcursor.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kcursor.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kdatecombobox.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdatecombobox.cpp'
-group 0 7774461de9c07248962b66d972be9afdcaaaf42f2535ec9d33f508513802eb6c plain WORK/kwidgetsaddons-6.32.0_build
+group 0 08e5638323b8a4cab5e24d6116257b8287ca4d772c5cd90cba2374c82f39f315 31c189d04e471ba3af47b68a2c3cc7ba18be2662542871d6bf0333a378ad191d plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kdatecombobox.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdatecombobox.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kdatepicker.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdatepicker.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kdatepickerpopup.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdatepickerpopup.cpp'
+group 0 2636ca6e878f7efe5397b21556f3eff434d05cf4142bd0c815f07de2435ca697 96ca56878bb2474f6ab99415c920f7d324f7775b73262a17bf0573a474b4044b plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kdatepickerpopup.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdatepickerpopup.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kdaterangecontrol.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdaterangecontrol.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kdatetable.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdatetable.cpp'
-group 0 5e8586a51f957eba45ab2e43dc956b682b9b54b6929404d48d8effc8d5534292 plain WORK/kwidgetsaddons-6.32.0_build
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kdatetimeedit.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdatetimeedit.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kdragwidgetdecorator.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdragwidgetdecorator.cpp'
-group 0 88459aa266ace8cde2997d01c817e13c34d1a6977a2a66b6178f59c32eaa4450 plain WORK/kwidgetsaddons-6.32.0_build
+group 0 73674c9b9679a64cef37d1904a390902ec83a6539215bdd4498ecc09e07a97ad c2ba542a254c5f360ca903c338ed3b6f6804705ae35fec76931ce022808262c8 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kdragwidgetdecorator.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdragwidgetdecorator.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kdualaction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kdualaction.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/keditlistwidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/keditlistwidget.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kfontaction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kfontaction.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktogglefullscreenaction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktogglefullscreenaction.cpp'
-group 0 2f1d4fd904e830fa182f2575ece6d63ddc09ec5835fac7bbd91dd45a64c0d81c plain WORK/kwidgetsaddons-6.32.0_build
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/KF6WidgetsAddons_autogen/EWIEGA46WW/qrc_icons.cpp.o' 'WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/EWIEGA46WW/qrc_icons.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kfontchooser.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kfontchooser.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kfontchooserdialog.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kfontchooserdialog.cpp'
-group 0 9fea2555a241fe7e6f1cd71de3471e3da8503f011fe4d8254e60ea378087fadf plain WORK/kwidgetsaddons-6.32.0_build
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/.qt/rcc/qrc_kcharselect-data.cpp.o' 'WORK/kwidgetsaddons-6.32.0_build/src/.qt/rcc/qrc_kcharselect-data.cpp'
+group 0 5eea8794328fc995a48f5ccb611e909f9232f2c658fec9398d2a2799c33d4fc6 73e15c1599333e7c87a543b96dc0caf32a433ac9857b03ba47a08ab6b1e001c1 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kfontchooserdialog.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kfontchooserdialog.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kfontrequester.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kfontrequester.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kfontsizeaction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kfontsizeaction.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kguiitem.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kguiitem.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kled.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kled.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/klineediteventhandler.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/klineediteventhandler.cpp'
-group 0 b02362f1672e89af65c6ab80a7a66d90057b266270591df2c245d01a30b91fc2 plain WORK/kwidgetsaddons-6.32.0_build
+group 0 9cfda2a64272a858feb47b8e162d4f9f0c8256da6c77ea1dd880644ca2f4035a eceebb4c08b5cd995152558ee033a400c24a9ef8d192515f3d9f4c761c90ebbe plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/klineediteventhandler.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/klineediteventhandler.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kmessagebox.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kmessagebox.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kmessagebox_p.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kmessagebox_p.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kmessagedialog.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kmessagedialog.cpp'
-group 0 adf58b87fa23fe97e7e0c21c6d931d9f0c2c5994465f3a7faa1c36f47db6cdf2 plain WORK/kwidgetsaddons-6.32.0_build
+group 0 6c45f81ed7d70e55dd54e10b23613701866dfa5117a9ade6fabe987a0380b676 aaf9e40947e68660e41646f164373eb095d89852b3da6d943dfcfbdcd1e89545 plain WORK/kwidgetsaddons-6.32.0_build
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kmessagewidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kmessagewidget.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kmimetypechooser.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kmimetypechooser.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kmultitabbar.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kmultitabbar.cpp'
-group 0 2b8b0e3050eef2f0c14118fe393176fe859a676cbf95c52efab31dd27acc524e plain WORK/kwidgetsaddons-6.32.0_build
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpageview_p.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpageview_p.cpp'
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/KF6WidgetsAddons_autogen/EWIEGA46WW/qrc_icons.cpp.o' 'WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/EWIEGA46WW/qrc_icons.cpp'
+group 0 65c75af1df448bfc3a03924d50c4e024f453170df4aafebb62da52866375deb6 cb31610c337d5c9ac8ebd22e40e626eb32ee4822f7b7b24dd50a55ca91f84eca plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kmultitabbar.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kmultitabbar.cpp'
+member 'src/CMakeFiles/KF6WidgetsAddons.dir/knewpassworddialog.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/knewpassworddialog.cpp'
+member 'src/CMakeFiles/KF6WidgetsAddons.dir/knewpasswordwidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/knewpasswordwidget.cpp'
+member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpagedialog.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpagedialog.cpp'
+group 0 2b8b0e3050eef2f0c14118fe393176fe859a676cbf95c52efab31dd27acc524e 4c2b8ff9dc4921d56861b616c4470c35da644533f534f9b9ef9e90bf79fd56e6 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kpageview_p.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpageview_p.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpagewidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpagewidget.cpp'
-group 0 a727e2899ff23ee0475f30873e7957eaa825631bbcf30b31831ff579dcd16184 plain WORK/kwidgetsaddons-6.32.0_build
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpagewidgetmodel.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpagewidgetmodel.cpp'
+group 0 5dffaee047b298e7e5a682365fe12ec46b98daefc08bae1b97c7e3e97982743c 609a07228e2c8d0f6f94a86f009cd31249f99e1e8fcbfb39d10baffef1d44c07 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kpagewidgetmodel.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpagewidgetmodel.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpassworddialog.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpassworddialog.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpasswordlineedit.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpasswordlineedit.cpp'
-group 0 b3da905d5a5524512d37f370be8e8fb6fb97192c42ae1acb7129df950c1df16e plain WORK/kwidgetsaddons-6.32.0_build
+group 0 90b7cd37396f05af6fe77693667b3ea6f858337b1eff2f343d5624c5a413fbbc f87218f6daf52bda4d934d8039ab4eed0f21e89a05916173c7c8ef9bf7c83aeb plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kpasswordlineedit.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpasswordlineedit.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpixmapregionselectordialog.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpixmapregionselectordialog.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpixmapregionselectorwidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpixmapregionselectorwidget.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpixmapsequence.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpixmapsequence.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpixmapsequenceoverlaypainter.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpixmapsequenceoverlaypainter.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpixmapsequencewidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpixmapsequencewidget.cpp'
+group 0 0af12fe04d0d246b6517f5e33ef4d5c2f06bdb389811cbf9883caaab75d07457 0af28d860289476599c08da979eb7419182354c3302c52aef38955a614a9d696 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kpixmapsequencewidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpixmapsequencewidget.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpopupframe.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpopupframe.cpp'
-group 0 d8ec8fb193544d2ab3d10a44868e0c5b88481ee1b715a13c60b92739bb997fad plain WORK/kwidgetsaddons-6.32.0_build
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kratingpainter.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kratingpainter.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kratingwidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kratingwidget.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/krecentfilesmenu.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/krecentfilesmenu.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kruler.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kruler.cpp'
-group 0 6e76dedd8a27898ca4885be53326b29667cc5b427338549b92f0d9b51be4208d plain WORK/kwidgetsaddons-6.32.0_build
+group 0 e5e74ac593fc6fe30d94db794ba60083cfb49c1591b7a256a366c06393df93e9 d1f64e1d35369d993fb979025a29c4ce33eb2038d7524c98ff92dbc157018e88 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kruler.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kruler.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kselectaction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kselectaction.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kselector.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kselector.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kseparator.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kseparator.cpp'
+group 0 d15a9724c0accdac0eafb80ce8f5d8f7c37b03a7a3e3ffe95e25dc11444017d6 a7756df3c28e30c0eb0df0962c81d941e4d458cecf7a1a61cc0164b973a52fed plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kseparator.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kseparator.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/ksplittercollapserbutton.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ksplittercollapserbutton.cpp'
-group 0 81cc5bcd96f547ff5e58b3ffed3e2b0862926a99ef1e638546d9865866c7926a plain WORK/kwidgetsaddons-6.32.0_build
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/ksqueezedtextlabel.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ksqueezedtextlabel.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kstandardguiitem.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kstandardguiitem.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kstyleextensions.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kstyleextensions.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktimecombobox.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktimecombobox.cpp'
-group 0 11437630f46f6cae4bb635b4497a101ab4164dbf6db5629f58c5d80c5766fd74 plain WORK/kwidgetsaddons-6.32.0_build
+group 0 51970d9e9f50817ad61c1baceac4fa3adf6d15720de38e40bd6452d2ddf8c505 d23cf00fb43415f986b8d302a6256f2726de131a3215107f6118a0e286a2a1d5 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/ktoolbarlabelaction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktoolbarlabelaction.cpp'
+member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktoolbarpopupaction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktoolbarpopupaction.cpp'
+member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktoolbarspaceraction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktoolbarspaceraction.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktooltipwidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktooltipwidget.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktwofingerswipe.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktwofingerswipe.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktwofingertap.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktwofingertap.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kurllabel.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kurllabel.cpp'
+group 0 e81b4ed448aa3d52cc4cab01a31867eaaf4de611127076cfd0438df489b30b0f fe5cab65a9cfffc6aae171898b1da5366495752661f43a3c13e576be727f3c53 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/kurllabel.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kurllabel.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kviewstatemaintainerbase.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kviewstatemaintainerbase.cpp'
-group 0 ffc42181dd1260e6ffb86418df09b8da213312c74b0b3ea06cd35a0aec266da8 plain WORK/kwidgetsaddons-6.32.0_build
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kviewstateserializer.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kviewstateserializer.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kxyselector.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kxyselector.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/klineediturldropeventfilter.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/klineediturldropeventfilter.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kjobwidgets.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kjobwidgets.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kmimetypeeditor.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kmimetypeeditor.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/loggingcategory.cpp.o' 'WORK/kwidgetsaddons-6.32.0_build/src/loggingcategory.cpp'
-group 0 394e2d35130aaddf1c9094ad3bd8f127923142bb2e1c5568b53acb4a7e4e0d2b plain WORK/kwidgetsaddons-6.32.0_build
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/ECMQmLoader-kwidgetsaddons6_qt.cpp.o' 'WORK/kwidgetsaddons-6.32.0_build/src/ECMQmLoader-kwidgetsaddons6_qt.cpp'
+group 0 394e2d35130aaddf1c9094ad3bd8f127923142bb2e1c5568b53acb4a7e4e0d2b c6f0a2367fe1533497c96e88189adb6e4039d47865915b9416afa2c251ab56c5 plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/ECMQmLoader-kwidgetsaddons6_qt.cpp.o' 'WORK/kwidgetsaddons-6.32.0_build/src/ECMQmLoader-kwidgetsaddons6_qt.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/common_helpers.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/common_helpers.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/highcontrasthelper.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/highcontrasthelper.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/kabstractcoloredit.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kabstractcoloredit.cpp'
-group 0 6af8df53a9aafba1c33445fba3f7e6c08d2647f1960828450802772be3ed1929 plain WORK/kwidgetsaddons-6.32.0_build
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/knewpassworddialog.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/knewpassworddialog.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/knewpasswordwidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/knewpasswordwidget.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/kpagedialog.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kpagedialog.cpp'
-group 0 9c67a4a0de63051d815fc4331801b8e7415939c546c9b8bdc57d02002098c3e2 plain WORK/kwidgetsaddons-6.32.0_build
+group 0 f1c98b4eba2a2e7bfc489b186b764a558f1c70af1ab5586e0ea244971f7f7670 a84c5d3680daec0519655b1c877e16c3f9eb49deab23379f44fa55359353e0fa plain WORK/kwidgetsaddons-6.32.0_build
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/ktimecombobox.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktimecombobox.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktitlewidget.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktitlewidget.cpp'
 member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktoggleaction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktoggleaction.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktoolbarlabelaction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktoolbarlabelaction.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktoolbarpopupaction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktoolbarpopupaction.cpp'
-member 'src/CMakeFiles/KF6WidgetsAddons.dir/ktoolbarspaceraction.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/ktoolbarspaceraction.cpp'
+group 0 11fc84cb6073acc42e741e7125f4a5cd925a74ef881abd3c7213c10d04dbdeef 766f6057593c1855ec9e2a0c2a042ab003774d143907c8afeca123addd3704dd plain WORK/kwidgetsaddons-6.32.0_build
+member 'src/CMakeFiles/KF6WidgetsAddons.dir/kjobwidgets.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kjobwidgets.cpp'
+member 'src/CMakeFiles/KF6WidgetsAddons.dir/kmimetypeeditor.cpp.o' 'WORK/kwidgetsaddons-6.32.0/src/kmimetypeeditor.cpp'
+member 'src/CMakeFiles/KF6WidgetsAddons.dir/loggingcategory.cpp.o' 'WORK/kwidgetsaddons-6.32.0_build/src/loggingcategory.cpp'
+lead 'src/CMakeFiles/KF6WidgetsAddons.dir/.qt/rcc/qrc_kcharselect-data.cpp.o' 'WORK/kwidgetsaddons-6.32.0_build/src/.qt/rcc/qrc_kcharselect-data.cpp'
 read cb5ea6285def24864da9698db30ba6fbff156e263625e1be33064f94a8dc64b3 /usr/include/alloca.h
 read 3a8e58cc67210c5a2b3bf24c84a96328e974dfe94206c74e5478d3142c991cf7 /usr/include/asm-generic/bitsperlong.h
 read 2c148e92b8318deeb767fabd60822113e575ee664ff09a1873aed8f7a495793c /usr/include/asm-generic/errno-base.h
@@ -242,7 +238,6 @@ read c727536544246f3c48d2d116cae82e02539bdec1b905799bf93579ba35527ecf /usr/inclu
 read 5479c95276c6693fdd1baa448f5d457dee57fc02b31277bfa04df63cc0b26a94 /usr/include/pthread.h
 read a4778a751c10e71cb137d393dae72b63d1db05e4d73c54ca84068c636d32ac50 /usr/include/qt6/QtCore/QAbstractItemModel
 read 1a4535da0d3ba39e9c83587ff80c4d16d705ee9c7c356fa4cd231bdd7adb5082 /usr/include/qt6/QtCore/QAbstractProxyModel
-read aa4d40ff00d7a548d929349fbfdfed7d2140b14150e32078854467604517925c /usr/include/qt6/QtCore/QChar
 read a3ef5e763f95492f8f6a6556c77bb9f9de4d090c53bffa5074847f6b59b87bff /usr/include/qt6/QtCore/QCoreApplication
 read 94a79880f0a823c7b737aec5577e2770d54ffd82a25e3486cf42059deaee5df9 /usr/include/qt6/QtCore/QDate
 read 94a79880f0a823c7b737aec5577e2770d54ffd82a25e3486cf42059deaee5df9 /usr/include/qt6/QtCore/QDateTime
@@ -250,9 +245,6 @@ read e168efe650fe5ab39967abee646d2723678cc21bd0c29d28b40c0bd8c5816b35 /usr/inclu
 read e3b02b56c868bd5d1681b05e4d4663bf555c8053b4d99b367a9c443422629abf /usr/include/qt6/QtCore/QDir
 read 4fbccdb98a3e868b3d76820e402c45f93a8c68ce8a2b1703b2e3c2db78740081 /usr/include/qt6/QtCore/QEvent
 read 4e135bfef8bf7af657801c0c7715899425fb64e61cdf8d335e74793b9c11d55c /usr/include/qt6/QtCore/QEventLoop
-read ac5c72a55c6d65d506d1fd6d5c8816048f5ad2fa5fdfbe3a848aa547e590f454 /usr/include/qt6/QtCore/QFile
-read 456ebd5d0a7cd6c84216a3a414f90299721d40f37df9e2f0dedf18b454d54447 /usr/include/qt6/QtCore/QFuture
-read 879eae56481484c9805f5849579d52288b736aa8d8dc5569d4409716163dec26 /usr/include/qt6/QtCore/QFutureInterface
 read 412beea53dd248c415d4d8e306f0f5a5d0a4ac3e8124a3879bbc19b636322092 /usr/include/qt6/QtCore/QGlobalStatic
 read af2cbb00ce86b7239390e933b2b45c8a3d462f93c44db0a17f89a32a32af8038 /usr/include/qt6/QtCore/QHash
 read b9fd52a1d5a09dbee0de9fe3af0e4b659fb83c4a48fb077eb8fcf1f466cd58f3 /usr/include/qt6/QtCore/QItemSelectionModel
@@ -273,7 +265,6 @@ read f3a9473180535945e37152921d089d0f5ff00a0e15b94f45c8a61ef0536a3d8e /usr/inclu
 read daa91f80300653274938b7f62ad0607e1908b5c90614926c138012a1a1dab4b4 /usr/include/qt6/QtCore/QProcess
 read 1cd2917e157a86952279f7eb5ee0cc724ace42e855290b1ac4c6a0d750c71a00 /usr/include/qt6/QtCore/QRect
 read e1d9e578efadf2b8ef788e47689c003513a4030ac24f845cca52f5bcd2b8d32e /usr/include/qt6/QtCore/QRegularExpression
-read 24c50eeb202aa116cbb72717a9f6914529bafe8c83ec1999f26c36cc9028d63d /usr/include/qt6/QtCore/QRunnable
 read f644d4cdd25173554644c8da9cc722eb0e82945a3094951382e5e5e64671e968 /usr/include/qt6/QtCore/QSet
 read 7b3aa8385dbce9ce5256e353bbce67745252a0ed5407239146a74b23d55085ca /usr/include/qt6/QtCore/QSettings
 read fb4537ec283fb6970a26f0c961820238de92d527467c51cdac27551cd9159902 /usr/include/qt6/QtCore/QSharedData
@@ -286,10 +277,8 @@ read 0c1d3ebd14a12af507f4ca58b5af85f9bfd168a9453682ca3f454ff763549ba2 /usr/inclu
 read 0491588f1124b5fbee928f082998542afae60578dc3fff0d6e86328a594fa4b1 /usr/include/qt6/QtCore/QStringList
 read 41bbe3403ba9b4b038184a33e79c9c831e22bf6f7c05eb71242bff013417a042 /usr/include/qt6/QtCore/QStringListModel
 read 2f89449e1016a21885b61235c522cc3d3e7044c8436637045c0d5d27b45417c0 /usr/include/qt6/QtCore/QThread
-read 66c8be9cd4b9b845634b418ab313a564c6e4367893230796d44e9d56d512717c /usr/include/qt6/QtCore/QThreadPool
 read 94a79880f0a823c7b737aec5577e2770d54ffd82a25e3486cf42059deaee5df9 /usr/include/qt6/QtCore/QTime
 read 5251968454aff53bf9bcdb50e0c732057ac46d2590de114c5f302992d04cb9e5 /usr/include/qt6/QtCore/QTimeLine
-read 6c3623239a4d922777a5eaa706bcb6535824d8042ac87ae804272e81a29651cd /usr/include/qt6/QtCore/QTimeZone
 read a2f5b4b8cbd31ac4a4e3f8a6e3cc8a2139de04fc82a936eebf0db975fb3a0ef9 /usr/include/qt6/QtCore/QTimer
 read 0ae76df3dc7582d69f9adf2577d26895afb4b4c5e6e306a31a95a8c5a1ef2437 /usr/include/qt6/QtCore/QTranslator
 read abc03bd4f6c3cbc932d2fd1e4e37df8681879b87832fbe50c59eec52b3ea409f /usr/include/qt6/QtCore/QUrl
@@ -356,7 +345,6 @@ read ed6201edc79068680ca48aa248079031d26d4a4131cd99896d79e830c88f2f45 /usr/inclu
 read 89bbed593fa7c42913577d9947dc7eb3da5b89ce1b3aa148b2a88a7f8a92c011 /usr/include/qt6/QtCore/qeasingcurve.h
 read 9ba7adbd783192fe233e8a6db9c633959b4634fa9ba5d0fdb7fa052c6dbb2220 /usr/include/qt6/QtCore/qendian.h
 read 5f1d71a6c1f96210a85e8fc1415492c5e3a6bacd12623f8962a7687505d21904 /usr/include/qt6/QtCore/qeventloop.h
-read 11df9b60af509b7990c291c50a72913cd709f17536d0825f1dcc07a564f23b7d /usr/include/qt6/QtCore/qexception.h
 read 012e9f6cf10a0ae55b9de72578c1a1e5eff6a5e280cf8df5667ca3db1044003f /usr/include/qt6/QtCore/qexceptionhandling.h
 read bbcbf0746282577a73ff912e020e237c4ed14a26e297561410c78f65702bd024 /usr/include/qt6/QtCore/qfactoryinterface.h
 read 620150aa0d66c614b2b16a77652053bf3d4002708cc890ff21a4abb8508f3f01 /usr/include/qt6/QtCore/qfile.h
@@ -367,9 +355,6 @@ read 083550f2da2ccf334dc864636ffd2d1afd3fff91ceb6d7621b1e2f5be577a798 /usr/inclu
 read 40f5d51dd5bfc1afb16ad360a04296fd61eac88f9896249d3327362c6bd23084 /usr/include/qt6/QtCore/qforeach.h
 read d1c5fef5791f1e089d58a7eb975c97ad2f05ab2512a37f699318d49cbed4f90a /usr/include/qt6/QtCore/qfunctionaltools_impl.h
 read 38698b3aa9707a43a8dd9d6637f0dfc683ba58dd3379647f46aadbf57b6aeb9a /usr/include/qt6/QtCore/qfunctionpointer.h
-read b97761fe95235964bf1ffc02b57f46f7fd11e5373784538c1470acf923fd4846 /usr/include/qt6/QtCore/qfuture.h
-read 069a0a0aad07a2a99252b66975209c0da888451a5ef7e6f31ab14f705425fafe /usr/include/qt6/QtCore/qfuture_impl.h
-read c9e27a52b05405e4692a6e257ecbe437e49c9a5ad63c72658368f2a6f65f3d3d /usr/include/qt6/QtCore/qfutureinterface.h
 read 5a15fb842fea4fd88e33253b0b854162101f14fccf36d02c72bdcb32ad3088f5 /usr/include/qt6/QtCore/qgenericatomic.h
 read 701afb76d34526593d7bd128219f2db5abccd029cdba7b9e115305c3cd558aac /usr/include/qt6/QtCore/qglobal.h
 read df7159c8fdd022cba3088f22dd41f66d7568824e22b9e24f341debcf42c49d9e /usr/include/qt6/QtCore/qglobalstatic.h
@@ -402,7 +387,6 @@ read c3a5dcda7c0e2c72a3e6290b1b95aea7e6bb0a2e7696de0481bfeeb45135e203 /usr/inclu
 read 1801936afa1ab6220d6ff119576f9f7c1f4e8bc5d1b7757db040e2bf9739ed96 /usr/include/qt6/QtCore/qmimedatabase.h
 read cf5c5e814a423215219fed037243e305f7084ca908bbac48568816dd5c4e2c86 /usr/include/qt6/QtCore/qmimetype.h
 read 1400f376f352c20f0fe33bc5360e047a0f2327e30fac8d24d5b6729b4da73d67 /usr/include/qt6/QtCore/qminmax.h
-read 18073ac03eeb574f71b7dbe8fdaad1b321632798b48d1ab4c52e764eaacf9e6e /usr/include/qt6/QtCore/qmutex.h
 read a5521fc6c8cc943bc1ff5983ca27d85e088e0ac5547ca0365d703ea80ebdfe34 /usr/include/qt6/QtCore/qnamespace.h
 read 246ef37094304ce8089e6136b9d7d82077b95a778c129b6868696168e49618fa /usr/include/qt6/QtCore/qnativeinterface.h
 read a0c5bb942fab69939c9ec020520a10f7c1014da72ddeb74a204cd1e1a0141a4b /usr/include/qt6/QtCore/qnumeric.h
@@ -418,12 +402,9 @@ read cff52b14135d6b5a5f10260632fd905bd3c86d789a99221348bbf38c7870fea6 /usr/inclu
 read 37610b4a3be3c516c1d894c93403de212b44a939c086131d55796f326965af1f /usr/include/qt6/QtCore/qpointer.h
 read dc0aa49e76ea0aad1db8ba8a7b31bc89486a395ce0094a7e2c96237f880912ba /usr/include/qt6/QtCore/qprocess.h
 read fc137d6462d2793947df60f1475a792733b1ef9d3861cd086c6372805b5116ee /usr/include/qt6/QtCore/qprocessordetection.h
-read abd19d5caf237e1fc272096d893cc63eede4470cb87d9ce1af6745855b5b7108 /usr/include/qt6/QtCore/qpromise.h
 read c57609a665a7343f579d9f8bbdadbceabc52cfa4f08936d708e52290412488aa /usr/include/qt6/QtCore/qrect.h
 read 00daf4341c7d040e49bd14fef885383412639c384177e0c621e46777cf4f7a8c /usr/include/qt6/QtCore/qrefcount.h
 read 2bb9053ebd88daaa8e412d9f04af02ac796a7210df49a9d5d32130b2ba936e62 /usr/include/qt6/QtCore/qregularexpression.h
-read d62382e24942308a190b374f4e2c5ef9fdbe0576c5d720975b59a90cf92e90b6 /usr/include/qt6/QtCore/qresultstore.h
-read 8e3b6bb637485df0e4cb5820c80aca934929402277654079e0697ca3a26e1cb7 /usr/include/qt6/QtCore/qrunnable.h
 read 39fc4086ef2217e72a9eecbfca76c831817dc2f841d26e4f825c7e6e715abe8c /usr/include/qt6/QtCore/qscopedpointer.h
 read 1f9ef274d8206ee1356b2e1e5045acdd1c5bd9bfe7fa32a15d93b6074860f26c /usr/include/qt6/QtCore/qscopeguard.h
 read 6c7f82be09b1bfb18fe452591b21abedd1bbc643366c0410ffcc864b8a99a55e /usr/include/qt6/QtCore/qset.h
@@ -464,7 +445,6 @@ read 3a60d8ca840298317638bdca2addb2a6b34d30ba3c4e46f083b2ca8b812eefcb /usr/inclu
 read a732dcdb90841bcfd4d7978600cbf848d07405a3a5c43f5d4bc6760b4ae3cee8 /usr/include/qt6/QtCore/qtextstream.h
 read 01aeadd604a5287f7a71f70699dce3e9ab6d48269e6ac557a4c955efeef0adf4 /usr/include/qt6/QtCore/qtformat_impl.h
 read 857d3c4190c9e43da0286a71399589246ee583c5eba77f8882448680c6802a2a /usr/include/qt6/QtCore/qthread.h
-read c4b5a7db4e3f3058a90e8a990e5c4b6a291536a61859475b8212c10deafef768 /usr/include/qt6/QtCore/qthreadpool.h
 read e9b0f4e93647e18afdd44ca861eca17b50f524b790fc5b08b9e242aacd2b7502 /usr/include/qt6/QtCore/qtimeline.h
 read ec61137676f42e6fd9891ca274d30f35c8e85488b8e38f352a5ecac7c111817b /usr/include/qt6/QtCore/qtimer.h
 read 1c4a7b332fd574d4d6ccec1377619cedf11343852936e793c4618c81edee8cf5 /usr/include/qt6/QtCore/qtimezone.h
@@ -475,7 +455,6 @@ read 9b878c74cc078f9008783b14eebdcbe32f28880b63ae8becf367f96b8a73b3fc /usr/inclu
 read 290474a59e1854eda83fa5921b7d538f03ca13cc67778f13c0169529024996dd /usr/include/qt6/QtCore/qtpreprocessorsupport.h
 read dc5e23271c3d3cf8263b83b8b9b49365382a065271f50455caa2c6404e977e49 /usr/include/qt6/QtCore/qtranslator.h
 read adff80e292552bf24058d64a4597ca33a920b1469c79b5edc2e379b32bb0c606 /usr/include/qt6/QtCore/qtresource.h
-read d19b6433df0dea964730dbcb761f80765a4ba4aeb865ffaad9725fc46938f2eb /usr/include/qt6/QtCore/qtsan_impl.h
 read ab30f0990ee9c8ba8ca1ab3228deba5d127229304a48ae3584ae507b562af565 /usr/include/qt6/QtCore/qttranslation.h
 read 700a5f545e1b51230d824d18d8d779a278f0ee162648d5c491fae61f85eb21be /usr/include/qt6/QtCore/qttypetraits.h
 read 66e210aa12ac2da18916b58b0b78db18488557b80454a9c3a42e8503a6c06d34 /usr/include/qt6/QtCore/qtversion.h
@@ -608,7 +587,6 @@ read 5987c9ad04732b65a9f8e51ef55d477101168d60433671be9a6a256a99d5958c /usr/inclu
 read 7e38d6c002abeac21dc6b5f957d5f19d0273bbebe1997cc18755b5369e25d8fe /usr/include/qt6/QtWidgets/QDialog
 read 1871f4ec012a8a6a0be722b17680b8cf5ad7cef4e8367612b745cfd4859981f7 /usr/include/qt6/QtWidgets/QDialogButtonBox
 read 73a921c012d4b9578d30c3525af19e988328994be0a3c1c4519aa3f77e27dc51 /usr/include/qt6/QtWidgets/QDockWidget
-read ca55c869f2228c4273e28a9b75cd28c450af469a752e9f5d16d2e0d25f647d21 /usr/include/qt6/QtWidgets/QDoubleSpinBox
 read 0e76d6613a83f5c23c167f791125611766b705892ba3b06c33d9c120e122335e /usr/include/qt6/QtWidgets/QFontComboBox
 read 43fd5cd7de8366e7c3f639d3fd501cf887bbda354c5ec23f94cb9f0d62b58e18 /usr/include/qt6/QtWidgets/QFormLayout
 read eba8e28e7d9e3d1c1dedde3866e5bdb5996fff6772da208a25776c529f95e395 /usr/include/qt6/QtWidgets/QFrame
@@ -698,7 +676,6 @@ read 4e8c16291eec1b7c385f58ad60d8a57cc5383c5a9d326fd91804eaf37e5b3792 /usr/inclu
 read 7645d45ae66d0eaba8e50c60015a971470311ad1c1c57bbb8b5a51b5ae4dfe90 /usr/include/qt6/QtWidgets/qscrollbar.h
 read fbdcdd132f36b286503e82d38a93852c8a67612f28dc994705aa7e778648c6f9 /usr/include/qt6/QtWidgets/qsizepolicy.h
 read 8819af915cda8acd2ff495ad03ee954ac75e68cc4558503c565cd0815b902dc2 /usr/include/qt6/QtWidgets/qslider.h
-read b2fc4b075a79bf34daa70e4f967af7abdae72557766dab5d22f51f17dde52de4 /usr/include/qt6/QtWidgets/qspinbox.h
 read d210974f115119a22e55e0eabad0ee95b981056054720444c7241de09f937470 /usr/include/qt6/QtWidgets/qsplitter.h
 read 8fba66b85062bbe53217a0a467ce32d40f7ba14f0242a693aaa07aad19a20733 /usr/include/qt6/QtWidgets/qstackedwidget.h
 read 595b4cb26ae478c8abb40ba328828bea00520715a250565169304f74fa9ce4ed /usr/include/qt6/QtWidgets/qstyle.h
@@ -1138,8 +1115,6 @@ read 4692ad25db34348e5b87bc64f234a254be1977ca12c8eee678d300faaae5d258 WORK/kwidg
 read f677cadc1df336302c1db905e5411b21b71f85cf67065dd8f6850ffae7dea7c3 WORK/kwidgetsaddons-6.32.0/src/kbusyindicatorwidget.h
 read e0860e5f21e36aaf4189cae55c8801e6cfc376d449ad96ffba624a053f12b301 WORK/kwidgetsaddons-6.32.0/src/kcapacitybar.cpp
 read dd84072ca9960a537c753cd0a7b8b0ee98f367f8f187373129a7bd7ca05689cd WORK/kwidgetsaddons-6.32.0/src/kcapacitybar.h
-read a1c81c01885beafa7be7d28d2a8dfc6e6f61040ebe3c478b46eda57989e8c8db WORK/kwidgetsaddons-6.32.0/src/kcharselectdata.cpp
-read dafb9664b853c4a837f33ebed1c3b9178b81ef38fc3f2d33c7ad417056465760 WORK/kwidgetsaddons-6.32.0/src/kcharselectdata_p.h
 read 9b55e329156206cbec7c802f43940dc10b1729b89e7cfcaf2ebaa29399ae3f1d WORK/kwidgetsaddons-6.32.0/src/kcollapsiblegroupbox.cpp
 read 3df745d6535989ce01a3873a801695cdb6c7abc691dcabc14a9c779ee4d063f0 WORK/kwidgetsaddons-6.32.0/src/kcollapsiblegroupbox.h
 read 6655b81f792001eed19d621c56e986368df6806cd2a6cbf019f8abe4ce696837 WORK/kwidgetsaddons-6.32.0/src/kcolorbutton.cpp
@@ -1166,8 +1141,6 @@ read ee5caad6a7d7f8f04dbd34efb3b275a53914bb0d7eab05d5616c565bd9590802 WORK/kwidg
 read 0f5f11c6aee2ec7bf318ea8541a422d2c2d5a0ef2589f22965cfb894e6b29bc7 WORK/kwidgetsaddons-6.32.0/src/kdaterangecontrol_p.h
 read 54248ee0c027a3b7693a8f30600a8cc140c600a0ce8500f4dc4acc2f07631acf WORK/kwidgetsaddons-6.32.0/src/kdatetable.cpp
 read 18884803adc9e0ae1f0d5477667ad8840945deee5302fa24fbbdef348a5d353a WORK/kwidgetsaddons-6.32.0/src/kdatetable_p.h
-read c5c8a5b66d6f9a4e6b1327022e1b6e613a1e5d3ceef127ded59ab229cd78cd74 WORK/kwidgetsaddons-6.32.0/src/kdatetimeedit.cpp
-read 4d609c324e1f51ac094677ab72685899e334d7285c2c7de3ba82be27821e0013 WORK/kwidgetsaddons-6.32.0/src/kdatetimeedit.h
 read 62cc65d50e31fad24bd07c17dfdbb5c4c052e38c23df1a8fbeeaadb577dfcfb3 WORK/kwidgetsaddons-6.32.0/src/kdragwidgetdecorator.cpp
 read f80de47c5472db5d18ade2e9172114bebde6d23b5faab1b217b4d24d47135a76 WORK/kwidgetsaddons-6.32.0/src/kdragwidgetdecorator.h
 read a7f2d8259ca8b5982e4597be5fbf47bfd4797243496971d2ca8e9cbe915cc23c WORK/kwidgetsaddons-6.32.0/src/kdualaction.cpp
@@ -1177,7 +1150,6 @@ read bf61969f07c60c9562ac7ca2c8d896d43b5a200625bd3f8c90b645c24e0d3930 WORK/kwidg
 read b641ee3dd9ca86631416148e9b0022c0176b565451c366af9c23f5cb39dd3b03 WORK/kwidgetsaddons-6.32.0/src/keditlistwidget.h
 read f043ae6c62dfbb65def726dba0f405c23ce6bd9f7242e7299e506524b95ebe93 WORK/kwidgetsaddons-6.32.0/src/kfontaction.cpp
 read d8e0661838648d21224a5e1c6079a4e9b118c64e731caf9f20a83dfffea075fd WORK/kwidgetsaddons-6.32.0/src/kfontaction.h
-read c754ded87cb1a2b4914aa7a532287514a490aba020a29dbdf1c95a3f4364e56d WORK/kwidgetsaddons-6.32.0/src/kfontchooser.cpp
 read f6ef8dde3fdb79128fc6dc587faed87fc177217c821f9013c365714ea3dd46cc WORK/kwidgetsaddons-6.32.0/src/kfontchooser.h
 read 730b4969cee25a01094d659fc122c597d106a75043cb671455f48642065d344b WORK/kwidgetsaddons-6.32.0/src/kfontchooserdialog.cpp
 read 9fa0eeb927de16f1e130bd80f9e195f93f98961e662087e80035b875f34deb4c WORK/kwidgetsaddons-6.32.0/src/kfontchooserdialog.h
@@ -1328,12 +1300,10 @@ read d84405e2246b8d024445f582377a618e171c4322c7a09a7f96e19a0a9f474240 WORK/kwidg
 read b9cbfac4249c9d8f5e2ef1d840a18404cfc5d854b9a4fa7b06c0d10e1db0c15a WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kdatepicker_p.cpp
 read a11dd43810803d53479bebff3b4531c2d6164a117c8f4a604f9792573441c006 WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kdatepickerpopup.cpp
 read d97fd0d8e5242b41e3d3a49b85281d81d45e226ceedb99253d35736ea77ef55c WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kdatetable_p.cpp
-read 113c67ecf69ba78fe4808e1face1f210f3a68d1f4d3f841160679d80b5afad80 WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kdatetimeedit.cpp
 read 07007b85c192f7127218b632dddaaec5b2954a716efbe47eade7dd050e7bed19 WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kdragwidgetdecorator.cpp
 read 25d9e7f231d6b8d4320fb07a1af514dad3a59cc280c38dcf3efb0db8450bb0a9 WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kdualaction.cpp
 read b378a06a1ef6d286fe2fec80075cca793b04da4b0e825a1599ad86e2455f7e0e WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_keditlistwidget.cpp
 read d4e6bf04a7ce762016c71e8de71b35119ff1cae3007995f09b1d999edb7b619b WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kfontaction.cpp
-read 19c1f728d38798b496a7bcbe96806979594ccced08bb9594970868283dea03f0 WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kfontchooser.cpp
 read 4019d46d2d3c711b6d8192d38eafea5ed01d083218c145d40ce30ba5c921be2b WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kfontchooserdialog.cpp
 read c5bbdd5eca1cac44cb74b4a60b3802e0d3adc09b073429be06d16a36ff91072f WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kfontrequester.cpp
 read e5a74b83dd7e076eb1cbfe98d2833108731038de16cb0dddab2bac9f8550c28f WORK/kwidgetsaddons-6.32.0_build/src/KF6WidgetsAddons_autogen/include/moc_kfontsizeaction.cpp
@@ -1388,10 +1358,7 @@ read b75e14916de6fbfb4736e710a13ada5cd63b63492f6ac1fb622e2492cb1cea2d WORK/kwidg
 read aa7c2fd28285eee1a98cc0ce1e86228857dbce01706925a2d69bba5b211481e3 WORK/kwidgetsaddons-6.32.0_build/src/kwidgetsaddons_version.h
 read d746cdb3f4166c4f3431b11b4ed6bf235eade499f7f9f0ef11c1c8de4a5e9726 WORK/kwidgetsaddons-6.32.0_build/src/loggingcategory.cpp
 read 70f7cd2bf52a62091189c716cf816f564ae1ff1d4e59a279fe765c0ef48aeff1 WORK/kwidgetsaddons-6.32.0_build/src/loggingcategory.h
-read bae8c1c37617ec5a8f2ec51ea0fc9153c0d2bef2f722a188568cb15c5f1ad913 WORK/kwidgetsaddons-6.32.0_build/src/ui_kdatetimeedit.h
-read 27466daf4f5bc3603c4fb964b86786d593ca4f9f129039656a474345f7d741a8 WORK/kwidgetsaddons-6.32.0_build/src/ui_kfontchooserwidget.h
 read a665a0801e8e1093487198e2ca828686207b1768cd3755d42d154595cb15911e WORK/kwidgetsaddons-6.32.0_build/src/ui_knewpassworddialog.h
 read 375251e406098c312844e7f42db06851712a869b8e83d783eded45c39d0d81c9 WORK/kwidgetsaddons-6.32.0_build/src/ui_knewpasswordwidget.h
 read f744ac91cb645e41f8a2997d24b9eafb984b8a30ada11bbd40ac0c3527034d52 WORK/kwidgetsaddons-6.32.0_build/src/ui_kpassworddialog.h
-read 86ff941f71eefc42a3654e19ea549cfc89eb6516121257408af056542e8e0cd6 WORK/kwidgetsaddons-6.32.0_build/test-config.h
 end

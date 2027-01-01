@@ -1,8 +1,8 @@
-alloy 2
+alloy 3
 about package app-text/poppler-26.09.0
 about compiler clang version 23.1.6
-about groups 174 of 192 C++ files in 30 groups, so 48 compiles
-about compared 212076 definitions, all the same before optimization
+about groups 175 of 192 C++ files in 31 groups, so 48 compiles
+about compared 195520 definitions, all the same before optimization
 about installed 167 files identical, 11 programs and libraries with 7957 symbols compared, 0 problems
 program cd94ded1b84e832cd8d397475fa2f3d2193288cf2611737177378b101dcf069b /usr/lib/llvm/23/bin/clang-23
 program d3347a6dc30962a0af4722a39165c25bcdfb6fb06e64177ae7c41e92d242675e /usr/lib/llvm/23/lib64/libLLVM.so.23.1
@@ -14,37 +14,37 @@ flags f6a0fca126aeee535db4d4a6eda704bbbd424043d3867206812d3cbc90af1f4f 'clang++'
 flags d16733853d893e64c833f62c50939389d47691c5bc7cf1cce64306b087e4d64a 'clang++' '-DQT_CORE_LIB' '-DQT_GUI_LIB' '-DQT_NO_CAST_FROM_ASCII' '-DQT_NO_CAST_FROM_BYTEARRAY' '-DQT_NO_DEBUG' '-DQT_NO_KEYWORDS' '-DQT_NO_SIGNALS_SLOTS_KEYWORDS' '-DQT_STRICT_ITERATORS' '-Dpoppler_qt6_EXPORTS' '-IWORK/poppler-26.09.0/qt6/src' '-IWORK/poppler-26.09.0_build/qt6/src' '-IWORK/poppler-26.09.0/poppler' '-IWORK/poppler-26.09.0' '-IWORK/poppler-26.09.0_build' '-IWORK/poppler-26.09.0_build/poppler' '-isystem' 'WORK/poppler-26.09.0_build/qt6/src/poppler-qt6_autogen/include' '-isystem' '/usr/include/nss' '-isystem' '/usr/include/nspr' '-isystem' '/usr/include/qt6/QtCore' '-isystem' '/usr/include/qt6' '-isystem' '/usr/lib64/qt6/mkspecs/linux-g++' '-isystem' '/usr/include/qt6/QtGui' '-isystem' '/usr/include/freetype2' '-D_FILE_OFFSET_BITS=64' '-D_LARGEFILE_SOURCE' '-D_LARGEFILE64_SOURCE' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-Wnon-virtual-dtor' '-Woverloaded-virtual' '-std=c++23' '-fPIC' '-fvisibility=hidden' '-fvisibility-inlines-hidden' '-fno-direct-access-external-data'
 flags 6651501c46f27ca6349d4fc5ac59b4293b3800620bbe7725aa977c7c456fccb4 'clang++' '-DQT_NO_CAST_FROM_ASCII' '-DQT_NO_CAST_FROM_BYTEARRAY' '-DQT_NO_KEYWORDS' '-Dpoppler_EXPORTS' '-IWORK/poppler-26.09.0/poppler' '-IWORK/poppler-26.09.0' '-IWORK/poppler-26.09.0_build' '-IWORK/poppler-26.09.0_build/poppler' '-isystem' '/usr/include/openjpeg-2.5' '-isystem' '/usr/include/freetype2' '-isystem' '/usr/include/nss' '-isystem' '/usr/include/nspr' '-isystem' '/usr/include/harfbuzz' '-D_FILE_OFFSET_BITS=64' '-D_LARGEFILE_SOURCE' '-D_LARGEFILE64_SOURCE' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-Wnon-virtual-dtor' '-Woverloaded-virtual' '-std=c++23' '-fPIC' '-fvisibility=hidden' '-fvisibility-inlines-hidden'
 flags 690777b44d8007ad679edd6ac70ce5e6fcff12e61540c6c8a1d47da72d3fe37f 'clang++' '-DQT_NO_CAST_FROM_ASCII' '-DQT_NO_CAST_FROM_BYTEARRAY' '-DQT_NO_KEYWORDS' '-Dpoppler_cpp_EXPORTS' '-IWORK/poppler-26.09.0/cpp' '-IWORK/poppler-26.09.0_build/cpp' '-IWORK/poppler-26.09.0/poppler' '-IWORK/poppler-26.09.0' '-IWORK/poppler-26.09.0_build' '-IWORK/poppler-26.09.0_build/poppler' '-D_FILE_OFFSET_BITS=64' '-D_LARGEFILE_SOURCE' '-D_LARGEFILE64_SOURCE' '-march=znver5' '-mno-rdseed' '-mshstk' '-O2' '-pipe' '-Wnon-virtual-dtor' '-Woverloaded-virtual' '-std=c++23' '-fPIC' '-fvisibility=hidden' '-fvisibility-inlines-hidden'
-group 0 f67009cba0284ed405b2bff2165a035e4782d672757d69c0ce03c72d40a5f31e modules WORK/poppler-26.09.0_build
-member 'utils/CMakeFiles/utils_common_lib.dir/parseargs.cc.o' 'WORK/poppler-26.09.0/utils/parseargs.cc'
+group 0 f67009cba0284ed405b2bff2165a035e4782d672757d69c0ce03c72d40a5f31e e15ee3872b31e0abafa6e868235f74352784ec9fda8a663c014cd4622ec99feb modules WORK/poppler-26.09.0_build
+lead 'utils/CMakeFiles/utils_common_lib.dir/parseargs.cc.o' 'WORK/poppler-26.09.0/utils/parseargs.cc'
 member 'utils/CMakeFiles/utils_common_lib.dir/Win32Console.cc.o' 'WORK/poppler-26.09.0/utils/Win32Console.cc'
-group 0 aba07d1e62db94c55d1a68f6e14d989eef7b3a86a63352cb0831e2360ae79dc2 modules WORK/poppler-26.09.0_build
-member 'utils/CMakeFiles/pdftoppm.dir/pdftoppm.cc.o' 'WORK/poppler-26.09.0/utils/pdftoppm.cc'
+group 0 aba07d1e62db94c55d1a68f6e14d989eef7b3a86a63352cb0831e2360ae79dc2 02c268d511fbe39a9f2eb114277c2137437295cd5c4875a9d193055ac860c122 modules WORK/poppler-26.09.0_build
+lead 'utils/CMakeFiles/pdftoppm.dir/pdftoppm.cc.o' 'WORK/poppler-26.09.0/utils/pdftoppm.cc'
 member 'utils/CMakeFiles/pdftoppm.dir/sanitychecks.cc.o' 'WORK/poppler-26.09.0/utils/sanitychecks.cc'
-group 0 8e0ba8c181ef4fadb293678eed026b603355b527bb5d73044d8ad00772176e78 modules WORK/poppler-26.09.0_build
-member 'utils/CMakeFiles/pdfimages.dir/pdfimages.cc.o' 'WORK/poppler-26.09.0/utils/pdfimages.cc'
+group 0 8e0ba8c181ef4fadb293678eed026b603355b527bb5d73044d8ad00772176e78 eb38ef40af8a366d82c59de1bf10e2dc1ae9f7d7ba25139d482c21d692ec5dd1 modules WORK/poppler-26.09.0_build
+lead 'utils/CMakeFiles/pdfimages.dir/pdfimages.cc.o' 'WORK/poppler-26.09.0/utils/pdfimages.cc'
 member 'utils/CMakeFiles/pdfimages.dir/ImageOutputDev.cc.o' 'WORK/poppler-26.09.0/utils/ImageOutputDev.cc'
-group 0 2166ca336382f987341e8b7b70a4a46e8fb2120f886e308b90ee7977a531619c modules WORK/poppler-26.09.0_build
-member 'utils/CMakeFiles/pdfinfo.dir/pdfinfo.cc.o' 'WORK/poppler-26.09.0/utils/pdfinfo.cc'
+group 0 2166ca336382f987341e8b7b70a4a46e8fb2120f886e308b90ee7977a531619c 9dcd7661c81ec79afd1d988a8bc7b5a82a44e91d672d057c265643a6678496a7 modules WORK/poppler-26.09.0_build
+lead 'utils/CMakeFiles/pdfinfo.dir/pdfinfo.cc.o' 'WORK/poppler-26.09.0/utils/pdfinfo.cc'
 member 'utils/CMakeFiles/pdfinfo.dir/printencodings.cc.o' 'WORK/poppler-26.09.0/utils/printencodings.cc'
-group 0 9e04f898aaf693072f83785dd793af94e8aa649d920d7e35ae9923ef5ffccf21 modules WORK/poppler-26.09.0_build
-member 'utils/CMakeFiles/pdftops.dir/pdftops.cc.o' 'WORK/poppler-26.09.0/utils/pdftops.cc'
+group 0 9e04f898aaf693072f83785dd793af94e8aa649d920d7e35ae9923ef5ffccf21 a363a08e2966cbadf435452b04694629c5034301289f20ea3e3d9de0150227c5 modules WORK/poppler-26.09.0_build
+lead 'utils/CMakeFiles/pdftops.dir/pdftops.cc.o' 'WORK/poppler-26.09.0/utils/pdftops.cc'
 member 'utils/CMakeFiles/pdftops.dir/sanitychecks.cc.o' 'WORK/poppler-26.09.0/utils/sanitychecks.cc'
-group 0 500c7164f6ffc3f0f2dbda355e35dd1f079e93e7f16684e1243eeca700603f53 modules WORK/poppler-26.09.0_build
-member 'utils/CMakeFiles/pdftotext.dir/pdftotext.cc.o' 'WORK/poppler-26.09.0/utils/pdftotext.cc'
+group 0 500c7164f6ffc3f0f2dbda355e35dd1f079e93e7f16684e1243eeca700603f53 381446edde412571c9450ce7b45378b3fdef3606ac31e44a55dacd494c46497f modules WORK/poppler-26.09.0_build
+lead 'utils/CMakeFiles/pdftotext.dir/pdftotext.cc.o' 'WORK/poppler-26.09.0/utils/pdftotext.cc'
 member 'utils/CMakeFiles/pdftotext.dir/printencodings.cc.o' 'WORK/poppler-26.09.0/utils/printencodings.cc'
-group 0 dbb86f58293c1e895e357cf1550d402765c31768848f5423ae5fc20db6e44b79 modules WORK/poppler-26.09.0_build
-member 'utils/CMakeFiles/pdftohtml.dir/InMemoryFile.cc.o' 'WORK/poppler-26.09.0/utils/InMemoryFile.cc'
+group 0 dbb86f58293c1e895e357cf1550d402765c31768848f5423ae5fc20db6e44b79 44ce59aff19a138190dbc9edcc61901a13bdddf9fc5695f1e8f5e1d122675275 modules WORK/poppler-26.09.0_build
+lead 'utils/CMakeFiles/pdftohtml.dir/InMemoryFile.cc.o' 'WORK/poppler-26.09.0/utils/InMemoryFile.cc'
 member 'utils/CMakeFiles/pdftohtml.dir/pdftohtml.cc.o' 'WORK/poppler-26.09.0/utils/pdftohtml.cc'
 member 'utils/CMakeFiles/pdftohtml.dir/HtmlFonts.cc.o' 'WORK/poppler-26.09.0/utils/HtmlFonts.cc'
 member 'utils/CMakeFiles/pdftohtml.dir/HtmlLinks.cc.o' 'WORK/poppler-26.09.0/utils/HtmlLinks.cc'
-group 1 dc879a5cf9109c4a9c99f1b3da2c77d17dbc9f706a1a0d88311b1aaa92777da0 modules WORK/poppler-26.09.0_build
-member 'utils/CMakeFiles/pdftocairo.dir/pdftocairo.cc.o' 'WORK/poppler-26.09.0/utils/pdftocairo.cc'
+group 1 dc879a5cf9109c4a9c99f1b3da2c77d17dbc9f706a1a0d88311b1aaa92777da0 dfb56d65764eb669f9498fca10f95a0a2101dfbcc1078ecbdf4c3f7d9ba07aed modules WORK/poppler-26.09.0_build
+lead 'utils/CMakeFiles/pdftocairo.dir/pdftocairo.cc.o' 'WORK/poppler-26.09.0/utils/pdftocairo.cc'
 member 'utils/CMakeFiles/pdftocairo.dir/pdftocairo-win32.cc.o' 'WORK/poppler-26.09.0/utils/pdftocairo-win32.cc'
 member 'utils/CMakeFiles/pdftocairo.dir/__/poppler/CairoFontEngine.cc.o' 'WORK/poppler-26.09.0/poppler/CairoFontEngine.cc'
 member 'utils/CMakeFiles/pdftocairo.dir/__/poppler/CairoOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/CairoOutputDev.cc'
 member 'utils/CMakeFiles/pdftocairo.dir/__/poppler/CairoRescaleBox.cc.o' 'WORK/poppler-26.09.0/poppler/CairoRescaleBox.cc'
-group 2 82c77e78452d58bfaac11a5e2256948b3bd13094a2f06ac755e34d4d53e7632f modules WORK/poppler-26.09.0_build
-member 'glib/CMakeFiles/poppler-glib.dir/poppler-annot.cc.o' 'WORK/poppler-26.09.0/glib/poppler-annot.cc'
+group 2 82c77e78452d58bfaac11a5e2256948b3bd13094a2f06ac755e34d4d53e7632f c2f9f2032d0830cdacb551466be4486fd0e1d0f0348dec86a59d8df23d8c0f4d modules WORK/poppler-26.09.0_build
+lead 'glib/CMakeFiles/poppler-glib.dir/poppler-annot.cc.o' 'WORK/poppler-26.09.0/glib/poppler-annot.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/poppler-layer.cc.o' 'WORK/poppler-26.09.0/glib/poppler-layer.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/poppler-movie.cc.o' 'WORK/poppler-26.09.0/glib/poppler-movie.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/poppler-media.cc.o' 'WORK/poppler-26.09.0/glib/poppler-media.cc'
@@ -53,42 +53,42 @@ member 'glib/CMakeFiles/poppler-glib.dir/poppler-cached-file-loader.cc.o' 'WORK/
 member 'glib/CMakeFiles/poppler-glib.dir/poppler-input-stream.cc.o' 'WORK/poppler-26.09.0/glib/poppler-input-stream.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/poppler-structure-element.cc.o' 'WORK/poppler-26.09.0/glib/poppler-structure-element.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/__/poppler/CairoFontEngine.cc.o' 'WORK/poppler-26.09.0/poppler/CairoFontEngine.cc'
-group 2 ca41d48d0b047933c4eae5ce7aa87220988eaefcf029fc39d9ebc81505f7b567 modules WORK/poppler-26.09.0_build
-member 'glib/CMakeFiles/poppler-glib.dir/poppler-page.cc.o' 'WORK/poppler-26.09.0/glib/poppler-page.cc'
+group 2 ca41d48d0b047933c4eae5ce7aa87220988eaefcf029fc39d9ebc81505f7b567 980066fe874543b24e8ddc657c20f0deba6bda453d6d0268967e918021f1f92f modules WORK/poppler-26.09.0_build
+lead 'glib/CMakeFiles/poppler-glib.dir/poppler-page.cc.o' 'WORK/poppler-26.09.0/glib/poppler-page.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/__/poppler/CairoOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/CairoOutputDev.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/__/poppler/CairoRescaleBox.cc.o' 'WORK/poppler-26.09.0/poppler/CairoRescaleBox.cc'
-group 2 fbdad9801bdc66b34df4e91f6b7e32d6455dbf6c224bb117adc90b3c069def9b modules WORK/poppler-26.09.0_build
-member 'glib/CMakeFiles/poppler-glib.dir/poppler-action.cc.o' 'WORK/poppler-26.09.0/glib/poppler-action.cc'
+group 2 fbdad9801bdc66b34df4e91f6b7e32d6455dbf6c224bb117adc90b3c069def9b b6a25736bf1b9c12d7721d18a41dc742040f41e6f2b774ccf21f81f1d96e8ac5 modules WORK/poppler-26.09.0_build
+lead 'glib/CMakeFiles/poppler-glib.dir/poppler-action.cc.o' 'WORK/poppler-26.09.0/glib/poppler-action.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/poppler-date.cc.o' 'WORK/poppler-26.09.0/glib/poppler-date.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/poppler-document.cc.o' 'WORK/poppler-26.09.0/glib/poppler-document.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/poppler-attachment.cc.o' 'WORK/poppler-26.09.0/glib/poppler-attachment.cc'
 member 'glib/CMakeFiles/poppler-glib.dir/poppler-form-field.cc.o' 'WORK/poppler-26.09.0/glib/poppler-form-field.cc'
-group 3 897288eaff54ffd22a12d59d29d157c869fedef5553747486f8f2a06838c41ec modules WORK/poppler-26.09.0_build
-member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-form.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-form.cc'
+group 3 897288eaff54ffd22a12d59d29d157c869fedef5553747486f8f2a06838c41ec 215540d6416d8ec04758a527d96abc760ecd33ab66e31c685a69ec22e720ba5c modules WORK/poppler-26.09.0_build
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-document.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-document.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-embeddedfile.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-embeddedfile.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-fontinfo.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-fontinfo.cc'
+lead 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-form.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-form.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-link.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-link.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-link-extractor.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-link-extractor.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-movie.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-movie.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-pdf-converter.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-pdf-converter.cc'
-group 3 c8435c2c7ee7e2752381d81f337f43e835f8b5e2b6e39820900bb653731c9ef5 modules WORK/poppler-26.09.0_build
-member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-ps-converter.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-ps-converter.cc'
-member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-media.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-media.cc'
+group 3 2e5655c5ae6650aa092bb621c304d60d8bd13241797f891a48ffa55b432e4672 4dfacdfe67018a0ec16b0a4c3eda63ae29a70bc55451fc5aa7818449c3245fc6 modules WORK/poppler-26.09.0_build
+lead 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-ps-converter.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-ps-converter.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-outline.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-outline.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/QPainterOutputDev.cc.o' 'WORK/poppler-26.09.0/qt6/src/QPainterOutputDev.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-version.cpp.o' 'WORK/poppler-26.09.0/qt6/src/poppler-version.cpp'
-group 3 e1cdbc93e0b68c224266a18c8894c98d0257591c9f9b2adc7892c0a50adb4bb2 modules WORK/poppler-26.09.0_build
-member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-private.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-private.cc'
+group 3 f7bd7203a4710b3e30b97607421a807f42c2b7598378bff50503cb8a04d64237 9b0c6b0af309a6176692a61b55e86ee7f91b03f8132a2dda756ff02df286573a modules WORK/poppler-26.09.0_build
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-optcontent.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-optcontent.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-base-converter.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-base-converter.cc'
+lead 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-private.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-private.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-qiodeviceinstream.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-qiodeviceinstream.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-qiodeviceoutstream.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-qiodeviceoutstream.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-sound.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-sound.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-textbox.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-textbox.cc'
 member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-page-transition.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-page-transition.cc'
-group 4 c5c29f694c5c3768ad9b1435ec77375eb0f3fee1ad6dbe80b1468379f82452fa modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/goo/GooString.cc.o' 'WORK/poppler-26.09.0/goo/GooString.cc'
+member 'qt6/src/CMakeFiles/poppler-qt6.dir/poppler-media.cc.o' 'WORK/poppler-26.09.0/qt6/src/poppler-media.cc'
+group 4 c5c29f694c5c3768ad9b1435ec77375eb0f3fee1ad6dbe80b1468379f82452fa a6b24a3ef02ffc808ac8f8894babbf4d66d66b76622b466febce715d0b57e40d modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/goo/GooString.cc.o' 'WORK/poppler-26.09.0/goo/GooString.cc'
 member 'CMakeFiles/poppler.dir/goo/GooTimer.cc.o' 'WORK/poppler-26.09.0/goo/GooTimer.cc'
 member 'CMakeFiles/poppler.dir/goo/ImgWriter.cc.o' 'WORK/poppler-26.09.0/goo/ImgWriter.cc'
 member 'CMakeFiles/poppler.dir/goo/JpegWriter.cc.o' 'WORK/poppler-26.09.0/goo/JpegWriter.cc'
@@ -100,8 +100,8 @@ member 'CMakeFiles/poppler.dir/goo/gbase64.cc.o' 'WORK/poppler-26.09.0/goo/gbase
 member 'CMakeFiles/poppler.dir/goo/gbasename.cc.o' 'WORK/poppler-26.09.0/goo/gbasename.cc'
 member 'CMakeFiles/poppler.dir/goo/gfile.cc.o' 'WORK/poppler-26.09.0/goo/gfile.cc'
 member 'CMakeFiles/poppler.dir/goo/glibc.cc.o' 'WORK/poppler-26.09.0/goo/glibc.cc'
-group 4 ed5f559aa3309dd88cd81184a6c932a69352040949355ee12c22baa7ad4a27e8 modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/goo/glibc_strtok_r.cc.o' 'WORK/poppler-26.09.0/goo/glibc_strtok_r.cc'
+group 4 f2e961d1df66a9a8c8426648541e6d1ee7dba032cd69876e482f269d4b4e0553 583e9482117e829142d2e1155571a97399029d1e1cfa85829221932cb2a21be2 modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/goo/glibc_strtok_r.cc.o' 'WORK/poppler-26.09.0/goo/glibc_strtok_r.cc'
 member 'CMakeFiles/poppler.dir/goo/grandom.cc.o' 'WORK/poppler-26.09.0/goo/grandom.cc'
 member 'CMakeFiles/poppler.dir/goo/gstrtod.cc.o' 'WORK/poppler-26.09.0/goo/gstrtod.cc'
 member 'CMakeFiles/poppler.dir/fofi/FoFiBase.cc.o' 'WORK/poppler-26.09.0/fofi/FoFiBase.cc'
@@ -110,26 +110,25 @@ member 'CMakeFiles/poppler.dir/fofi/FoFiTrueType.cc.o' 'WORK/poppler-26.09.0/fof
 member 'CMakeFiles/poppler.dir/fofi/FoFiType1.cc.o' 'WORK/poppler-26.09.0/fofi/FoFiType1.cc'
 member 'CMakeFiles/poppler.dir/fofi/FoFiType1C.cc.o' 'WORK/poppler-26.09.0/fofi/FoFiType1C.cc'
 member 'CMakeFiles/poppler.dir/fofi/FoFiIdentifier.cc.o' 'WORK/poppler-26.09.0/fofi/FoFiIdentifier.cc'
-member 'CMakeFiles/poppler.dir/poppler/MarkedContentOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/MarkedContentOutputDev.cc'
-member 'CMakeFiles/poppler.dir/poppler/Movie.cc.o' 'WORK/poppler-26.09.0/poppler/Movie.cc'
-group 4 e65ec3653742016abdf4f09a1408959bf865b3063708114fae8f121ac6299287 modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/poppler/Form.cc.o' 'WORK/poppler-26.09.0/poppler/Form.cc'
-member 'CMakeFiles/poppler.dir/poppler/FontInfo.cc.o' 'WORK/poppler-26.09.0/poppler/FontInfo.cc'
+member 'CMakeFiles/poppler.dir/poppler/ViewerPreferences.cc.o' 'WORK/poppler-26.09.0/poppler/ViewerPreferences.cc'
+member 'CMakeFiles/poppler.dir/splash/SplashBitmap.cc.o' 'WORK/poppler-26.09.0/splash/SplashBitmap.cc'
 member 'CMakeFiles/poppler.dir/splash/SplashFTFontFile.cc.o' 'WORK/poppler-26.09.0/splash/SplashFTFontFile.cc'
-group 4 72dfc79f077b2dbc9b9a2c4214e0d79d026dbe88600269d14bfbd431958471e9 modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/poppler/Function.cc.o' 'WORK/poppler-26.09.0/poppler/Function.cc'
+group 4 f122df4b55a20de77468482fa9a6a8a0c30389bc06992458ddecb0951c12e6b3 f521f63161348276c060479e50382a20442f2b3d03f3dc211cbe30a6f2bdb73e modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/poppler/Form.cc.o' 'WORK/poppler-26.09.0/poppler/Form.cc'
+member 'CMakeFiles/poppler.dir/poppler/FontInfo.cc.o' 'WORK/poppler-26.09.0/poppler/FontInfo.cc'
+group 4 cc60e2cc351626b1e815a9ddcc78511e48b6fe30150983d8486597e1b6ab1a01 cddac33904fac853e8ea072f2f57c5a4355bb18fd258240e21bf3629b286bacd modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/poppler/Function.cc.o' 'WORK/poppler-26.09.0/poppler/Function.cc'
 member 'CMakeFiles/poppler.dir/poppler/Gfx.cc.o' 'WORK/poppler-26.09.0/poppler/Gfx.cc'
-member 'CMakeFiles/poppler.dir/poppler/Object.cc.o' 'WORK/poppler-26.09.0/poppler/Object.cc'
-group 4 f9faf75273b134a22928d153e41441cff8b0d7248797b23813d50bbdd436a498 modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/poppler/GlobalParams.cc.o' 'WORK/poppler-26.09.0/poppler/GlobalParams.cc'
+member 'CMakeFiles/poppler.dir/poppler/Rendition.cc.o' 'WORK/poppler-26.09.0/poppler/Rendition.cc'
+group 4 f9faf75273b134a22928d153e41441cff8b0d7248797b23813d50bbdd436a498 24afbd135c51a82d0800575808a6192e655347da4d3670ed62b56893957ff19a modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/poppler/GlobalParams.cc.o' 'WORK/poppler-26.09.0/poppler/GlobalParams.cc'
 member 'CMakeFiles/poppler.dir/poppler/Hints.cc.o' 'WORK/poppler-26.09.0/poppler/Hints.cc'
 member 'CMakeFiles/poppler.dir/poppler/ImageEmbeddingUtils.cc.o' 'WORK/poppler-26.09.0/poppler/ImageEmbeddingUtils.cc'
 member 'CMakeFiles/poppler.dir/poppler/JArithmeticDecoder.cc.o' 'WORK/poppler-26.09.0/poppler/JArithmeticDecoder.cc'
 member 'CMakeFiles/poppler.dir/poppler/JBIG2Stream.cc.o' 'WORK/poppler-26.09.0/poppler/JBIG2Stream.cc'
 member 'CMakeFiles/poppler.dir/poppler/JSInfo.cc.o' 'WORK/poppler-26.09.0/poppler/JSInfo.cc'
 member 'CMakeFiles/poppler.dir/poppler/Lexer.cc.o' 'WORK/poppler-26.09.0/poppler/Lexer.cc'
-group 4 cd0d11864b55d57665e6218ae602b405f6be686428f0e10ee48242149db4f0d7 modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/poppler/StructElement.cc.o' 'WORK/poppler-26.09.0/poppler/StructElement.cc'
+group 4 cd0d11864b55d57665e6218ae602b405f6be686428f0e10ee48242149db4f0d7 56b163c36d8a0722773d401be7c5fd779dfa62bd5690f7bea692187f0f2b44ac modules WORK/poppler-26.09.0_build
 member 'CMakeFiles/poppler.dir/poppler/PDFDocBuilder.cc.o' 'WORK/poppler-26.09.0/poppler/PDFDocBuilder.cc'
 member 'CMakeFiles/poppler.dir/poppler/PDFDocEncoding.cc.o' 'WORK/poppler-26.09.0/poppler/PDFDocEncoding.cc'
 member 'CMakeFiles/poppler.dir/poppler/PDFDocFactory.cc.o' 'WORK/poppler-26.09.0/poppler/PDFDocFactory.cc'
@@ -139,34 +138,24 @@ member 'CMakeFiles/poppler.dir/poppler/PSTokenizer.cc.o' 'WORK/poppler-26.09.0/p
 member 'CMakeFiles/poppler.dir/poppler/SignatureInfo.cc.o' 'WORK/poppler-26.09.0/poppler/SignatureInfo.cc'
 member 'CMakeFiles/poppler.dir/poppler/Stream.cc.o' 'WORK/poppler-26.09.0/poppler/Stream.cc'
 member 'CMakeFiles/poppler.dir/poppler/StructTreeRoot.cc.o' 'WORK/poppler-26.09.0/poppler/StructTreeRoot.cc'
+lead 'CMakeFiles/poppler.dir/poppler/StructElement.cc.o' 'WORK/poppler-26.09.0/poppler/StructElement.cc'
 member 'CMakeFiles/poppler.dir/poppler/UnicodeMap.cc.o' 'WORK/poppler-26.09.0/poppler/UnicodeMap.cc'
 member 'CMakeFiles/poppler.dir/poppler/UnicodeMapFuncs.cc.o' 'WORK/poppler-26.09.0/poppler/UnicodeMapFuncs.cc'
-group 4 09715230b66800e1f55c267fdce0374000dcf5ba5d735ec33a3f7ed76f7cd78b modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/poppler/XRef.cc.o' 'WORK/poppler-26.09.0/poppler/XRef.cc'
-member 'CMakeFiles/poppler.dir/poppler/Parser.cc.o' 'WORK/poppler-26.09.0/poppler/Parser.cc'
+group 4 ad3ac8e9ba59661fc0b7a2e6dac727c5b7f6e1fc41b8df31a747fa8b6ea7c642 d554a6adc86365ed16e299c730ca43cd0ff46c817341012a52a1db396d32d34f modules WORK/poppler-26.09.0_build
+member 'CMakeFiles/poppler.dir/poppler/CMap.cc.o' 'WORK/poppler-26.09.0/poppler/CMap.cc'
 member 'CMakeFiles/poppler.dir/poppler/UnicodeTypeTable.cc.o' 'WORK/poppler-26.09.0/poppler/UnicodeTypeTable.cc'
 member 'CMakeFiles/poppler.dir/poppler/UTF.cc.o' 'WORK/poppler-26.09.0/poppler/UTF.cc'
-member 'CMakeFiles/poppler.dir/splash/SplashClip.cc.o' 'WORK/poppler-26.09.0/splash/SplashClip.cc'
-member 'CMakeFiles/poppler.dir/poppler/FontSubsetter.cc.o' 'WORK/poppler-26.09.0/poppler/FontSubsetter.cc'
-group 4 248a599a268c7b6fa773d5a3ff498b7245b6802556b86735852ea65f7c004172 modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/poppler/NSSCryptoSignBackend.cc.o' 'WORK/poppler-26.09.0/poppler/NSSCryptoSignBackend.cc'
-member 'CMakeFiles/poppler.dir/poppler/CMap.cc.o' 'WORK/poppler-26.09.0/poppler/CMap.cc'
-member 'CMakeFiles/poppler.dir/poppler/Link.cc.o' 'WORK/poppler-26.09.0/poppler/Link.cc'
-member 'CMakeFiles/poppler.dir/splash/SplashState.cc.o' 'WORK/poppler-26.09.0/splash/SplashState.cc'
-member 'CMakeFiles/poppler.dir/splash/SplashXPath.cc.o' 'WORK/poppler-26.09.0/splash/SplashXPath.cc'
+lead 'CMakeFiles/poppler.dir/poppler/XRef.cc.o' 'WORK/poppler-26.09.0/poppler/XRef.cc'
+group 4 af22b0ab32e51f9bf384cdb109d43cc247f787c0ad1a1f9bdc5b6d2ab8dbd1a1 9586357bb67e385f973e5648dbb3761f4c716b0180b81420af8df52a19c1b696 modules WORK/poppler-26.09.0_build
+member 'CMakeFiles/poppler.dir/poppler/FlateEncoder.cc.o' 'WORK/poppler-26.09.0/poppler/FlateEncoder.cc'
 member 'CMakeFiles/poppler.dir/splash/SplashXPathScanner.cc.o' 'WORK/poppler-26.09.0/splash/SplashXPathScanner.cc'
 member 'CMakeFiles/poppler.dir/poppler/DCTStream.cc.o' 'WORK/poppler-26.09.0/poppler/DCTStream.cc'
+lead 'CMakeFiles/poppler.dir/poppler/NSSCryptoSignBackend.cc.o' 'WORK/poppler-26.09.0/poppler/NSSCryptoSignBackend.cc'
 member 'CMakeFiles/poppler.dir/poppler/JPEG2000Stream.cc.o' 'WORK/poppler-26.09.0/poppler/JPEG2000Stream.cc'
-group 4 e93cab43a2d87049ca1b7cac3f1ef456d113ca05ecc75f8ebfb72e5b4d753251 modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/poppler/GfxFont.cc.o' 'WORK/poppler-26.09.0/poppler/GfxFont.cc'
-member 'CMakeFiles/poppler.dir/poppler/SecurityHandler.cc.o' 'WORK/poppler-26.09.0/poppler/SecurityHandler.cc'
-member 'CMakeFiles/poppler.dir/poppler/Rendition.cc.o' 'WORK/poppler-26.09.0/poppler/Rendition.cc'
-member 'CMakeFiles/poppler.dir/poppler/CertificateInfo.cc.o' 'WORK/poppler-26.09.0/poppler/CertificateInfo.cc'
-member 'CMakeFiles/poppler.dir/poppler/BBoxOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/BBoxOutputDev.cc'
-member 'CMakeFiles/poppler.dir/poppler/SplashOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/SplashOutputDev.cc'
-group 4 c5ba4721f0bfff35e08c7f2111146a3bae4d5b16b12c523e090f311debaf8f9b modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/poppler/FlateEncoder.cc.o' 'WORK/poppler-26.09.0/poppler/FlateEncoder.cc'
-member 'CMakeFiles/poppler.dir/splash/SplashBitmap.cc.o' 'WORK/poppler-26.09.0/splash/SplashBitmap.cc'
+member 'CMakeFiles/poppler.dir/poppler/FontSubsetter.cc.o' 'WORK/poppler-26.09.0/poppler/FontSubsetter.cc'
+group 4 d6f95800d4f546f4c0c27cf7e5d5eef10bfabfc701bf1489b0080482253805fa e2c02b6f9d6141aa9335b95023c02c4d03afe422d021dd7e5ba9f6c170823316 modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/poppler/Array.cc.o' 'WORK/poppler-26.09.0/poppler/Array.cc'
+member 'CMakeFiles/poppler.dir/poppler/PageTransition.cc.o' 'WORK/poppler-26.09.0/poppler/PageTransition.cc'
 member 'CMakeFiles/poppler.dir/splash/SplashFTFont.cc.o' 'WORK/poppler-26.09.0/splash/SplashFTFont.cc'
 member 'CMakeFiles/poppler.dir/splash/SplashFTFontEngine.cc.o' 'WORK/poppler-26.09.0/splash/SplashFTFontEngine.cc'
 member 'CMakeFiles/poppler.dir/splash/SplashFont.cc.o' 'WORK/poppler-26.09.0/splash/SplashFont.cc'
@@ -175,38 +164,51 @@ member 'CMakeFiles/poppler.dir/splash/SplashFontFileID.cc.o' 'WORK/poppler-26.09
 member 'CMakeFiles/poppler.dir/splash/SplashPath.cc.o' 'WORK/poppler-26.09.0/splash/SplashPath.cc'
 member 'CMakeFiles/poppler.dir/splash/SplashPattern.cc.o' 'WORK/poppler-26.09.0/splash/SplashPattern.cc'
 member 'CMakeFiles/poppler.dir/splash/SplashScreen.cc.o' 'WORK/poppler-26.09.0/splash/SplashScreen.cc'
-group 4 af9ae7cbfa6ca3ac80509aa8f3295b3d77aae229061bb3afdbb645f45e291bd4 modules WORK/poppler-26.09.0_build
+member 'CMakeFiles/poppler.dir/splash/SplashState.cc.o' 'WORK/poppler-26.09.0/splash/SplashState.cc'
+member 'CMakeFiles/poppler.dir/splash/SplashXPath.cc.o' 'WORK/poppler-26.09.0/splash/SplashXPath.cc'
+group 4 2d16fc7fbf444b87e311fed4bd9df82492356acfff5539b550e02cf51f6aeaba 3932ed881a2c7951fd94b8b8ccc35c0cb13c5cbab30d5c1d59c76569e3d9984e modules WORK/poppler-26.09.0_build
 member 'CMakeFiles/poppler.dir/poppler/AnnotStampImageHelper.cc.o' 'WORK/poppler-26.09.0/poppler/AnnotStampImageHelper.cc'
 member 'CMakeFiles/poppler.dir/poppler/CachedFile.cc.o' 'WORK/poppler-26.09.0/poppler/CachedFile.cc'
 member 'CMakeFiles/poppler.dir/poppler/CharCodeToUnicode.cc.o' 'WORK/poppler-26.09.0/poppler/CharCodeToUnicode.cc'
 member 'CMakeFiles/poppler.dir/poppler/CryptoSignBackend.cc.o' 'WORK/poppler-26.09.0/poppler/CryptoSignBackend.cc'
 member 'CMakeFiles/poppler.dir/poppler/DateInfo.cc.o' 'WORK/poppler-26.09.0/poppler/DateInfo.cc'
 member 'CMakeFiles/poppler.dir/poppler/Decrypt.cc.o' 'WORK/poppler-26.09.0/poppler/Decrypt.cc'
+lead 'CMakeFiles/poppler.dir/poppler/GfxFont.cc.o' 'WORK/poppler-26.09.0/poppler/GfxFont.cc'
 member 'CMakeFiles/poppler.dir/poppler/Outline.cc.o' 'WORK/poppler-26.09.0/poppler/Outline.cc'
-member 'CMakeFiles/poppler.dir/poppler/Page.cc.o' 'WORK/poppler-26.09.0/poppler/Page.cc'
-group 4 031cd2cfcf00d43cea35b8d3634274d7cd0c21f12968ef93891eb6ce950889f6 modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/poppler/Error.cc.o' 'WORK/poppler-26.09.0/poppler/Error.cc'
+group 4 031cd2cfcf00d43cea35b8d3634274d7cd0c21f12968ef93891eb6ce950889f6 c82cb05207e3006830a2bf258313348fc9001c85129c63844213e5d18011fd61 modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/poppler/Error.cc.o' 'WORK/poppler-26.09.0/poppler/Error.cc'
 member 'CMakeFiles/poppler.dir/poppler/FDPDFDocBuilder.cc.o' 'WORK/poppler-26.09.0/poppler/FDPDFDocBuilder.cc'
 member 'CMakeFiles/poppler.dir/poppler/FILECacheLoader.cc.o' 'WORK/poppler-26.09.0/poppler/FILECacheLoader.cc'
 member 'CMakeFiles/poppler.dir/poppler/FontEncodingTables.cc.o' 'WORK/poppler-26.09.0/poppler/FontEncodingTables.cc'
-group 4 d8b2b84766f096b7aee0e75e00a9481fac064e5d74794da0ce5e353b886938e5 modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/poppler/PSOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/PSOutputDev.cc'
+group 4 17e41c4afc171816935eaabda291be32ffd5e211a73ea764ee9bee7cbf543682 773fb9a7af7fce2efc6c1b9aec5593b61fd7ccb1d330b2929a43565f406ae4d0 modules WORK/poppler-26.09.0_build
 member 'CMakeFiles/poppler.dir/poppler/Linearization.cc.o' 'WORK/poppler-26.09.0/poppler/Linearization.cc'
 member 'CMakeFiles/poppler.dir/poppler/LocalPDFDocBuilder.cc.o' 'WORK/poppler-26.09.0/poppler/LocalPDFDocBuilder.cc'
 member 'CMakeFiles/poppler.dir/poppler/NameToCharCode.cc.o' 'WORK/poppler-26.09.0/poppler/NameToCharCode.cc'
 member 'CMakeFiles/poppler.dir/poppler/OutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/OutputDev.cc'
-member 'CMakeFiles/poppler.dir/poppler/Sound.cc.o' 'WORK/poppler-26.09.0/poppler/Sound.cc'
-group 4 a4a51dc0434914cca3c1f958ea6ac8065987679982f98dac2c11e7654dab82df modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/poppler/PSOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/PSOutputDev.cc'
+member 'CMakeFiles/poppler.dir/poppler/SecurityHandler.cc.o' 'WORK/poppler-26.09.0/poppler/SecurityHandler.cc'
+group 4 3323afe3e6205920ce7d51753fa00e098cf57f9ff2f22597813a889b36e30a2d b60358de1e4cc1357b13f4ce8d1a0475deec9db3cef3cf79269d721a0470f41b modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/poppler/Parser.cc.o' 'WORK/poppler-26.09.0/poppler/Parser.cc'
+member 'CMakeFiles/poppler.dir/poppler/CertificateInfo.cc.o' 'WORK/poppler-26.09.0/poppler/CertificateInfo.cc'
+member 'CMakeFiles/poppler.dir/poppler/BBoxOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/BBoxOutputDev.cc'
+member 'CMakeFiles/poppler.dir/poppler/SplashOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/SplashOutputDev.cc'
+group 4 26cc9f6dd61296abd925779b94dbbb1ad9e561c4727af38fa8d90ae05404fd94 1d25b456839ae419d78693deffdb48898cc17d07046018277756ec0e4ec268df modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/poppler/MarkedContentOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/MarkedContentOutputDev.cc'
 member 'CMakeFiles/poppler.dir/poppler/OptionalContent.cc.o' 'WORK/poppler-26.09.0/poppler/OptionalContent.cc'
-member 'CMakeFiles/poppler.dir/poppler/PageTransition.cc.o' 'WORK/poppler-26.09.0/poppler/PageTransition.cc'
 member 'CMakeFiles/poppler.dir/poppler/TextOutputDev.cc.o' 'WORK/poppler-26.09.0/poppler/TextOutputDev.cc'
 member 'CMakeFiles/poppler.dir/poppler/PageLabelInfo.cc.o' 'WORK/poppler-26.09.0/poppler/PageLabelInfo.cc'
-group 4 9143996a31f961a67befec8419c0102ca30595d725b09e66411acf3fd82a9502 modules WORK/poppler-26.09.0_build
-member 'CMakeFiles/poppler.dir/splash/Splash.cc.o' 'WORK/poppler-26.09.0/splash/Splash.cc'
+member 'CMakeFiles/poppler.dir/poppler/Movie.cc.o' 'WORK/poppler-26.09.0/poppler/Movie.cc'
+group 4 9ede1b914266c8c9c0c87ebba1e585288a0e2c55f74f4592b0d307fd0e7577e1 51930b35a6ae0d18aeb45f77c87fb79243692afc1b983f1a71473546e57b8184 modules WORK/poppler-26.09.0_build
 member 'CMakeFiles/poppler.dir/poppler/Dict.cc.o' 'WORK/poppler-26.09.0/poppler/Dict.cc'
 member 'CMakeFiles/poppler.dir/poppler/FileSpec.cc.o' 'WORK/poppler-26.09.0/poppler/FileSpec.cc'
-group 5 734084d9c04ca02e032286f1ee08d44236c41e56360198dbebb8cc6661c49dec modules WORK/poppler-26.09.0_build
-member 'cpp/CMakeFiles/poppler-cpp.dir/poppler-destination.cpp.o' 'WORK/poppler-26.09.0/cpp/poppler-destination.cpp'
+member 'CMakeFiles/poppler.dir/poppler/Page.cc.o' 'WORK/poppler-26.09.0/poppler/Page.cc'
+member 'CMakeFiles/poppler.dir/poppler/Sound.cc.o' 'WORK/poppler-26.09.0/poppler/Sound.cc'
+lead 'CMakeFiles/poppler.dir/splash/Splash.cc.o' 'WORK/poppler-26.09.0/splash/Splash.cc'
+group 4 95a86e424473356b99c6f1b415896c9821af88d19fcbdfa0dc848b3d56930e47 4e61a16e2ce1202c0f0410d878c71c0b75b218fe6c895e08bc222aab1ec62b73 modules WORK/poppler-26.09.0_build
+lead 'CMakeFiles/poppler.dir/poppler/Catalog.cc.o' 'WORK/poppler-26.09.0/poppler/Catalog.cc'
+member 'CMakeFiles/poppler.dir/poppler/Object.cc.o' 'WORK/poppler-26.09.0/poppler/Object.cc'
+group 5 734084d9c04ca02e032286f1ee08d44236c41e56360198dbebb8cc6661c49dec 72ab6d473529e616e8067c238fa777b2fc3aece52d339f81af3d7d5699ab36be modules WORK/poppler-26.09.0_build
+lead 'cpp/CMakeFiles/poppler-cpp.dir/poppler-destination.cpp.o' 'WORK/poppler-26.09.0/cpp/poppler-destination.cpp'
 member 'cpp/CMakeFiles/poppler-cpp.dir/poppler-document.cpp.o' 'WORK/poppler-26.09.0/cpp/poppler-document.cpp'
 member 'cpp/CMakeFiles/poppler-cpp.dir/poppler-embedded-file.cpp.o' 'WORK/poppler-26.09.0/cpp/poppler-embedded-file.cpp'
 member 'cpp/CMakeFiles/poppler-cpp.dir/poppler-font.cpp.o' 'WORK/poppler-26.09.0/cpp/poppler-font.cpp'
@@ -1691,6 +1693,7 @@ read bf74f333a382783abd56648a1e095a4f8aea5049fd95275e0377f8d2ed6705a7 WORK/poppl
 read 4d35ae5a2b1a64cfdae6b33a17349693cab6e77f7eb8e5d9e0f16db8f82f4176 WORK/poppler-26.09.0/poppler/Annot.h
 read bf99c9223b7f61f0e71ea4b67097749dd4a154433c0aaf5ef925b1dddb6789be WORK/poppler-26.09.0/poppler/AnnotStampImageHelper.cc
 read 3962560f04589948da0ea43f29e3d619db2f20115cbf4c3006cc62b53e4adb0a WORK/poppler-26.09.0/poppler/AnnotStampImageHelper.h
+read a23da94a96112b9f495fe072de691da178e7b79c0f2332ed8c8bd8b5900a9d71 WORK/poppler-26.09.0/poppler/Array.cc
 read be47a298dd89d77fcbb5c16098d14f78cc2de843028b6442d2b997c7a2a29e4d WORK/poppler-26.09.0/poppler/Array.h
 read 7d6d556419eeb400db4e3e12fe0774084153190d127ec4fb5509ffe6c0bb39b4 WORK/poppler-26.09.0/poppler/BBoxOutputDev.cc
 read d7fdb009f39ce9f013f62c91026fa03aff00589cdf38e24124cc1eface4c689f WORK/poppler-26.09.0/poppler/BBoxOutputDev.h
@@ -1707,6 +1710,7 @@ read afb9d419184d21cdb7818814ace8c03b0310f79d9d179f360909169ee02d6a4f WORK/poppl
 read 5cefe2441af56551ef74311008f86f48519789c1cb229c55791d13ca4028f8a2 WORK/poppler-26.09.0/poppler/CairoOutputDev.h
 read cd87f6e3d9812e7fb075463b83ecf89a401d72015acbcd38b8f360789141528a WORK/poppler-26.09.0/poppler/CairoRescaleBox.cc
 read c3a6bf28457c95c9947267c5466ba1a164d806f504700bbe739c9286aa4d8fdd WORK/poppler-26.09.0/poppler/CairoRescaleBox.h
+read 579f77473b183be59eff3c3fbd60beb532dc1ec314521a1f78d1acf9ce4d4e75 WORK/poppler-26.09.0/poppler/Catalog.cc
 read c91597bd11959962c7d7c4cddee1b635965ebbfeb5cf6cc5636dfa7e8af6263b WORK/poppler-26.09.0/poppler/Catalog.h
 read 52db3af5bd28a019d3f158fe40ac3d58e83154abd672283cb5ac0201d6ce8c8b WORK/poppler-26.09.0/poppler/CertificateInfo.cc
 read 79391fcd74f8586790c83766456e828a69dae8a289e51a32311c4080dbf225d3 WORK/poppler-26.09.0/poppler/CertificateInfo.h
@@ -1769,7 +1773,6 @@ read 084e75d40727415ff50ece5447b8feacd39086c6d1a42d2b10c59a51fd200a6b WORK/poppl
 read 2553d0781b18acef0ba94d09fa8438ba6e4a67b9957b4c67b26433069d2c3941 WORK/poppler-26.09.0/poppler/Lexer.h
 read 755db0b21b53c3d44dcccd10b4d4551a6521c3febcbd20d69c161d3a84411336 WORK/poppler-26.09.0/poppler/Linearization.cc
 read fc106fb16a600e1ee1181753921070b99d1f2f4365c5a7668340cb2485072b88 WORK/poppler-26.09.0/poppler/Linearization.h
-read ac5ecb01a72e88ad7a90e14a925f40f05b2688b288c710fb24fd70c08b682d8a WORK/poppler-26.09.0/poppler/Link.cc
 read d7c1ee8ba9e2ac542f5c2f3bc596af4eba42087ef0d2fd3ce7606a7100f13b84 WORK/poppler-26.09.0/poppler/Link.h
 read 7cd44970326fa18e1d35182a65cd6d179253781b1eb73046c2135d33c33ce080 WORK/poppler-26.09.0/poppler/LocalPDFDocBuilder.cc
 read 0b1a4ebdae89641279a8c019e489d6f87d6e7df61b5b828e32bb8311b62721d7 WORK/poppler-26.09.0/poppler/LocalPDFDocBuilder.h
@@ -1848,6 +1851,7 @@ read 0084c6717d42277f909edd4078c1a6b5314b052689e6ef4ca6c186ed0302ffd8 WORK/poppl
 read b50ee8d03c48ba96e163e93175a7be95082d1cf9d2785825900a5ea4f51b746a WORK/poppler-26.09.0/poppler/UnicodeMapTables.h
 read dfe593c1029700408ef11060ad6b11fd879c3fc9d0b00d0c0e205620fa8aaf35 WORK/poppler-26.09.0/poppler/UnicodeTypeTable.cc
 read 2a907f92691acf9ef1f781cb840a702a726ce47ec45e543d328d063e9b9389a3 WORK/poppler-26.09.0/poppler/UnicodeTypeTable.h
+read 88100e2c6f6b98caaf86431bb9888b4c3e56f6450a04061eae68b4ed0a38bd62 WORK/poppler-26.09.0/poppler/ViewerPreferences.cc
 read 56db2a1ffeed5e6ec2211e9e9fd0258d9d5f7f07592cb43e1b1c3a2b46cdbeda WORK/poppler-26.09.0/poppler/ViewerPreferences.h
 read 9508a519c33082af2f087cb6f48aac2e6cfe700620d2df1797b197224d1f8bfd WORK/poppler-26.09.0/poppler/XRef.cc
 read 1579cabebb42c67e294a31c62bdf362f299c254a1a96c06fbe8e9340f88067e2 WORK/poppler-26.09.0/poppler/XRef.h
@@ -1898,7 +1902,6 @@ read 100f39750f4c6ea3aa851c77af499cbc726bf65d17d57a35f63d656f5a588ecb WORK/poppl
 read 1c20e61a0071eaad18ab15ee7d3754abc29de3cb9e1cd52289695e5f2cf35070 WORK/poppler-26.09.0/splash/Splash.h
 read 12c176dee21cd84d696ebfc3cad5d706fe9f78ecb637af10c6f39cbd81375427 WORK/poppler-26.09.0/splash/SplashBitmap.cc
 read ccaf1f96094d214b4bf29059de6d7d669896e136f2066ae08049922eed238f4b WORK/poppler-26.09.0/splash/SplashBitmap.h
-read 7a6f28a7634a8bb8c681968b74203f495e807fe38c5a89296c0649953a22bba8 WORK/poppler-26.09.0/splash/SplashClip.cc
 read 4fc10c29b7d73984c3f892efa8f5160d6e4c266cc8e22482f18d8577a848bfca WORK/poppler-26.09.0/splash/SplashClip.h
 read 3efdddea975da1de33bff870e5f91c62261c1c8db85e05b0628a1e220558efaf WORK/poppler-26.09.0/splash/SplashErrorCodes.h
 read c4ff3e8d14f6acea4a8ee988fddeafdfbed328f51c63a42c073dc6db9a9e4e87 WORK/poppler-26.09.0/splash/SplashFTFont.cc
