@@ -4,7 +4,7 @@ Three tools that make Gentoo build packages from source in less time, on one com
 
 | | What it does | Best for |
 |---|---|---|
-| **`lockjaw`** | All packages that are being compiled share one pool of job slots. No more jobs start than there is memory for. | several packages at once, or little memory |
+| **`lockjaw`** | All packages that are being compiled share one pool of job slots. No more jobs start than there is memory for. | several packages at once with many jobs, or little memory |
 | **`hemod`** | Compiles the headers that many C++ files share only once per package, and keeps them in memory until the package is built. | 4 to 8 threads, and versions that you build several times |
 | **`alloy`** | Compiles C++ files in groups, so that each group reads its headers only once. | C++ packages that you build several times on the same system |
 
@@ -12,10 +12,11 @@ Each tool does nothing until you turn it on. Nothing runs between builds, and no
 anywhere. `hemod` and `alloy` only do something for packages that were compared with a normal
 build first, and stop by themselves when anything that comparison depends on has changed.
 
-**If you only try one, take `lockjaw`.** It works with any compiler and needs no preparation.
-The other two need Clang, and a comparison for each new version of a package that takes longer
-than two builds. `lockjaw` works together with either of them. For one package, use `hemod` or
-`alloy`, not both.
+**Which one?** `lockjaw` keeps builds from running out of memory. It works with any compiler and
+needs no preparation, but only sometimes saves time: on a laptop it saved none. `hemod` and `alloy`
+save up to 58 % and 70 % of the compile time there. They need Clang, and a comparison for each new version of a package
+that takes longer than two builds. `lockjaw` works together with either of them. For one package,
+use `hemod` or `alloy`, not both.
 
 ## State
 
@@ -25,13 +26,51 @@ This is young. It was all made in the last days of 2026, and tested on few compu
   it so far. The others were built in scratch directories.
 - **`hemod`** is installed on that desktop and on a ThinkPad T480, and turned on for two
   packages. It has [its own page](hemod/README.md) with all the details.
-- **`alloy`** was only tried in scratch directories. No package was installed with it yet.
+- **`alloy`** was only tried in scratch directories, on both computers. No package was installed
+  with it yet.
 
 ## Results
 
+### All three on a laptop
+
+The compile phase only, with Clang 23 and `-j8`, on a ThinkPad T480 (i7-8650U, 4 cores and 8
+threads, 32 GB of memory):
+
+| Package | Clang | `hemod` | | `alloy` | | `lockjaw` |
+|---|---|---|---|---|---|---|
+| KWin 6.7.6-r1 | 1587.1 s | | | 668.0 s | 2.4x | |
+| Poppler 26.09.0 | 191.6 s | | | 92.4 s | 2.1x | 193.8 s |
+| Solid 6.32.0 | 140.5 s | 69.3 s | 2.0x | 43.9 s | 3.2x | 143.1 s |
+| KWidgetsAddons 6.32.0 | 134.5 s | 57.7 s | 2.3x | 39.7 s | 3.4x | 136.3 s |
+| HarfBuzz 12.3.2 | 85.1 s | | | 45.2 s | 1.9x | 86.1 s |
+| KCoreAddons 6.32.0-r1 | 75.0 s | 49.2 s | 1.5x | 30.4 s | 2.5x | 75.8 s |
+
+These are averages of two runs, which were at most 1.1 s apart. KWin ran once. Empty fields were
+not measured.
+
+Solid, Poppler and HarfBuzz at the same time. Nothing failed in any of these:
+
+| | Runs | Clang | `lockjaw` | `lockjaw` and `alloy` |
+|---|---|---|---|---|
+| `-j8 -l10` | 2 | 443.9 s | 448.9 s | 191.8 s, 2.3x |
+| `-j8 -l10`, limit of 6 GB | 1 | 438.4 s | 447.6 s | |
+| `-j8` | 1 | 428.3 s, 3.6 GB used | 434.6 s, 2.3 GB used | |
+| `-j8`, limit of 4 GB | 1 | 428.2 s, 3.4 GB used | 435.9 s, 2.7 GB used | |
+
+- **`lockjaw` alone saved no time here.** Every build took 1 to 2 % longer with it. Without a load
+  limit it used 0.7 to 1.4 GB less memory, but there was enough in all of these tests.
+- **Finding the groups for `alloy` is not in these times.** It was done on the desktop below, in a
+  copy of the laptop's system, and so were the comparisons for `hemod`.
+- **This T480 cools better than a normal one.** It has a PTM7950 thermal pad and the cooler with two
+  heat pipes from the model with an NVIDIA chip, and that chip is not in use. It reached 89 °C at
+  most and 68 °C on average, and ran at its power limit of 25 W. A normal one may be slower.
+
+`tests/benchmark.sh` made these numbers, and can do the same on your computer.
+
 ### `lockjaw`
 
-Poppler and Protobuf at the same time, each with 32 jobs, with a limit of 8 GB for both:
+On a desktop with 32 threads. Poppler and Protobuf at the same time, each with 32 jobs, with a
+limit of 8 GB for both:
 
 | | Time | |
 |---|---|---|
@@ -40,11 +79,15 @@ Poppler and Protobuf at the same time, each with 32 jobs, with a limit of 8 GB f
 
 With enough memory, it saves less. Poppler, Protobuf and Solid at the same time with `-j32 -l34`
 took 70.6 s without it and 61.6 s with it (one run each), and left 7 GB more memory free at the
-tightest moment. One package alone gets no faster, and no slower: Solid takes 13.2 s both ways.
+tightest moment. One package alone gets no faster: Solid takes 13.2 s both ways.
+
+It can say that more jobs ran at once than you allow. CMake starts
+[up to 16 small programs on one job slot](https://github.com/implicitF/oxide-suite/issues/14).
+In the two builds where that was counted, there were never more compilers at once than allowed.
 
 ### `hemod`
 
-Compile and install phases together, on a ThinkPad T480 with 4 cores and 8 threads:
+Compile and install phases together, on the same T480, from an earlier measurement:
 
 | Package | Clang | with `hemod` | |
 |---|---|---|---|
@@ -165,6 +208,9 @@ As a normal user. None of them changes the system.
     tests/alloy.sh
     tests/hooks.sh            # the hooks of all three together
     tests/portage-root.sh     # emerge as root, in a private user namespace
+
+To measure how long packages take with and without the tools, use `tests/benchmark.sh`. What it
+needs is explained at its top.
 
 `hemod` has [more of its own](hemod/README.md#run-the-tests).
 
