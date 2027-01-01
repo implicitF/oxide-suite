@@ -14,7 +14,7 @@ build first, and stop by themselves when anything that comparison depends on has
 
 **Which one?** `lockjaw` keeps builds from running out of memory. It works with any compiler and
 needs no preparation, but only sometimes saves time: on a laptop it saved none. `hemod` and `alloy`
-save up to 58 % and 70 % of the compile time there. They need Clang, and a comparison for each new version of a package
+save up to 57 % and 70 % of the compile time there. They need Clang, and a comparison for each new version of a package
 that takes longer than two builds. `lockjaw` works together with either of them. For one package,
 use `hemod` or `alloy`, not both.
 
