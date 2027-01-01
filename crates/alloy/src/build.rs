@@ -74,22 +74,25 @@ pub fn compiles(dir: &str) -> Result<(Vec<Compile>, usize), String> {
     Ok((found, others))
 }
 
-/// The words of a line in build.ninja. A dollar sign escapes a space, a colon or itself.
+/// The words of a line in build.ninja. A dollar sign escapes a space, a colon or itself. The
+/// signs between the lists of files are words of their own: `:`, `|`, `||` and `|@`.
 fn words(line: &str) -> Vec<String> {
-    let (mut all, mut word, mut chars) = (Vec::new(), String::new(), line.chars());
+    let (mut all, mut word, mut chars) = (Vec::new(), String::new(), line.chars().peekable());
     while let Some(c) = chars.next() {
         match c {
             '$' => word.extend(chars.next()),
-            ' ' => {
+            ' ' | ':' | '|' => {
                 if !word.is_empty() {
                     all.push(std::mem::take(&mut word));
                 }
-            }
-            ':' => {
-                if !word.is_empty() {
-                    all.push(std::mem::take(&mut word));
+                match (c, chars.peek()) {
+                    ('|', Some(next @ ('|' | '@'))) => {
+                        all.push(format!("|{next}"));
+                        chars.next();
+                    }
+                    (' ', _) => {}
+                    _ => all.push(c.into()),
                 }
-                all.push(":".into());
             }
             _ => word.push(c),
         }
@@ -98,7 +101,21 @@ fn words(line: &str) -> Vec<String> {
     all
 }
 
-/// Where the objects of a build go.
+/// The name by which Ninja knows a file. It doesn't look at where a whole path leads to, so
+/// `/b/x` and `x` are different files for it, even in `/b`.
+fn known_as(path: &str) -> String {
+    let mut parts: Vec<&str> = Vec::new();
+    for p in path.split('/') {
+        match p {
+            "" | "." => {}
+            ".." if parts.last().is_some_and(|l| *l != "..") => drop(parts.pop()),
+            _ => parts.push(p),
+        }
+    }
+    format!("{}{}", if path.starts_with('/') { "/" } else { "" }, parts.join("/"))
+}
+
+/// Where the objects of a build go, and what their compiles wait for.
 #[derive(Debug, Default)]
 pub struct Uses {
     /// For each object, the steps that read it, and its place among what each reads.
@@ -106,10 +123,60 @@ pub struct Uses {
     /// The steps that make a static library. The linker takes only those objects out of it
     /// that a program needs.
     pub archives: HashSet<usize>,
+    /// The steps that do nothing, and only give a name to others.
+    pub names: HashSet<usize>,
+    /// For each object, which of the sets below has all steps that end before its compile starts.
+    waits: HashMap<String, usize>,
+    sets: Vec<Vec<u64>>,
+}
+
+impl Uses {
+    /// Does the compile of `one` only start when everything is there that `other` waits for?
+    pub fn waits_as_long(&self, one: &str, other: &str) -> bool {
+        match (self.waits.get(one), self.waits.get(other)) {
+            (Some(a), Some(b)) => a == b || self.sets[*a].iter().zip(&self.sets[*b]).all(|(a, b)| b & !a == 0),
+            _ => false,
+        }
+    }
+}
+
+/// One step: what it makes, and what must be there before it starts.
+struct Step {
+    makes: Vec<String>,
+    needs: Vec<String>,
+    name: bool,
+}
+
+/// For each step, the set of all steps that end before it starts, without mere names.
+fn before(steps: &[Step]) -> Vec<Vec<u64>> {
+    let maker: HashMap<&str, usize> = steps.iter().enumerate().flat_map(|(n, s)| s.makes.iter().map(move |m| (m.as_str(), n))).collect();
+    let needs: Vec<Vec<usize>> = steps.iter().map(|s| s.needs.iter().filter_map(|f| maker.get(f.as_str()).copied()).collect()).collect();
+    let mut sets = vec![Vec::new(); steps.len()];
+    let (mut seen, mut done) = (vec![false; steps.len()], vec![false; steps.len()]);
+    let mut stack: Vec<usize> = (0..steps.len()).collect();
+    while let Some(&s) = stack.last() {
+        if !seen[s] {
+            seen[s] = true;
+            stack.extend(needs[s].iter().filter(|n| !seen[**n]));
+            continue;
+        }
+        stack.pop();
+        if !std::mem::replace(&mut done[s], true) {
+            let mut set = vec![0u64; steps.len().div_ceil(64)];
+            for &n in &needs[s] {
+                set.iter_mut().zip(&sets[n]).for_each(|(a, b): (&mut u64, &u64)| *a |= b);
+                if !steps[n].name {
+                    set[n / 64] |= 1 << (n % 64);
+                }
+            }
+            sets[s] = set;
+        }
+    }
+    sets
 }
 
 pub fn uses(ninja: &str) -> Uses {
-    let mut found = Uses::default();
+    let (mut found, mut steps) = (Uses::default(), Vec::new());
     let joined = ninja.replace("$\n", " ");
     for (step, line) in joined.lines().filter(|l| l.starts_with("build ")).enumerate() {
         let words = words(line);
@@ -120,7 +187,25 @@ pub fn uses(ninja: &str) -> Uses {
         if words[..colon].iter().any(|w| w.ends_with(".a")) {
             found.archives.insert(step);
         }
+        let name = words.get(colon + 1).is_some_and(|w| w == "phony");
+        if name {
+            found.names.insert(step);
+        }
+        // After `|@` are checks that a step doesn't wait for.
+        let files = |w: &[String]| w.iter().take_while(|w| *w != "|@").filter(|w| !w.starts_with('|')).map(|w| known_as(w)).collect();
+        steps.push(Step { makes: files(&words[1..colon]), needs: files(words.get(colon + 2..).unwrap_or_default()), name });
     }
+    let sets = before(&steps);
+    let mut known: HashMap<&[u64], usize> = HashMap::new();
+    let makers: HashMap<&str, usize> = steps.iter().enumerate().flat_map(|(n, s)| s.makes.iter().map(move |m| (m.as_str(), n))).collect();
+    for out in found.of.keys() {
+        if let Some(step) = makers.get(known_as(out).as_str()) {
+            let n = known.len();
+            found.waits.insert(out.clone(), *known.entry(&sets[*step]).or_insert(n));
+        }
+    }
+    found.sets = vec![Vec::new(); known.len()];
+    known.into_iter().for_each(|(set, n)| found.sets[n] = set.to_vec());
     found
 }
 
@@ -157,5 +242,35 @@ mod tests {
         assert_eq!(u.of["d e.o"], [(2, 5)]);
         assert_eq!(u.of.len(), 3);
         assert_eq!(u.archives, HashSet::from([4]));
+        assert_eq!(u.names, HashSet::from([3]));
+    }
+
+    #[test]
+    fn knows_what_a_compile_waits_for() {
+        let u = uses("build made.h | also.h: GEN list\nbuild made.cpp: GEN list\nbuild tool: LINK tool.o\nbuild far.h: RUN tool | x.y\n\
+                      build all.h: phony made.h ./far.h\nbuild tool.o: CXX /s/tool.cpp\n\
+                      build none.o: CXX /s/none.cpp\nbuild head.o: CXX /s/head.cpp | also.h\nbuild source.o: CXX made.cpp\nbuild order.o: CXX /s/o.cpp || all.h\n\
+                      build both.o: CXX made.cpp || all.h\nbuild check.o: CXX /s/c.cpp |@ made.cpp\nbuild abs.o: CXX /s/a.cpp || /b/made.h\n\
+                      build lib.so: LINK none.o head.o source.o order.o both.o check.o abs.o\n");
+        let can_lead = |l: &str| ["none", "head", "source", "order", "both"].into_iter().filter(|m| u.waits_as_long(&format!("{l}.o"), &format!("{m}.o"))).collect::<Vec<_>>();
+        assert_eq!(can_lead("none"), ["none"]);
+        assert_eq!(can_lead("head"), ["none", "head"]);
+        assert_eq!(can_lead("source"), ["none", "source"]);
+        assert_eq!(can_lead("order"), ["none", "head", "order"]);
+        assert_eq!(can_lead("both"), ["none", "head", "source", "order", "both"]);
+        assert_eq!(can_lead("check"), ["none"]); // it doesn't wait for checks
+        assert_eq!(can_lead("abs"), ["none"]); // for Ninja, this is another file
+        assert!(!u.waits_as_long("both.o", "unknown.o") && !u.waits_as_long("unknown.o", "none.o"));
+    }
+
+    #[test]
+    fn splits_a_line_as_ninja_does() {
+        assert_eq!(words("build a$ b|c: R d||e |@ f$:g$|"), ["build", "a b", "|", "c", ":", "R", "d", "||", "e", "|@", "f:g|"]);
+        assert_eq!(["./a//b", "a/../b", "../a", "../../x/../y", "/a/./b"].map(known_as), ["a/b", "b", "../a", "../../y", "/a/b"]);
+    }
+
+    #[test]
+    fn survives_a_circle() {
+        assert!(uses("build a.o: CXX b\nbuild b: GEN a.o\nbuild c: LINK a.o\n").waits_as_long("a.o", "a.o"));
     }
 }

@@ -1,13 +1,14 @@
 //! alloycc++: a C++ compiler that is Clang, except for files that alloy put into a group.
-//! For the first file of a group it compiles all of them, and for the others an empty file.
-//! So the build has the same objects as always, and links them as always.
+//! For one file of a group, its leader, it compiles all of them, and for the others an empty
+//! file. So the build has the same objects as always, and links them as always.
 //!
-//! If the group doesn't compile, or reads other files than when it was checked, the first
-//! file's object is made from all files one by one instead.
+//! If the group doesn't compile, or isn't what was checked, the leader's object is made from
+//! all files one by one instead. That works because the build only compiles the leader when
+//! everything is there that any of them needs.
 
 use alloy::build;
 use alloy::learn::join;
-use alloy::record::{key, list_sum, Task, Work};
+use alloy::record::{key, list_sum, text_sum, Task, Work};
 use std::ffi::OsString;
 use std::io::Write;
 use std::os::unix::process::CommandExt;
@@ -74,6 +75,10 @@ impl Job<'_> {
             }
         }
         let text = alloy::learn::text(self.cwd, &sources.iter().map(|(p, t)| (p.as_str(), t.as_str())).collect::<Vec<_>>());
+        let work = Work::new(&std::fs::read_to_string(format!("{}/work", self.dir)).map_err(|e| e.to_string())?);
+        if text_sum(&work, &text) != self.task.text {
+            return Err("its files aren't put together as in the check".into());
+        }
         let path = format!("{}/{n}.cpp", self.dir);
         std::fs::write(&path, text).map_err(|e| format!("{path}: {e}"))?;
         let mut compile = command(self.args, self.source, &path, self.out, None);
@@ -83,19 +88,18 @@ impl Job<'_> {
             let text = String::from_utf8_lossy(&made.stderr).into_owned();
             return Err(format!("the group doesn't compile: {}", text.lines().find(|l| l.contains("error: ")).unwrap_or("no reason given")));
         }
-        self.check(&path)?;
+        self.check(&work, &path)?;
         let _ = std::io::stderr().write_all(&made.stderr);
         Ok(())
     }
 
     /// Did it read exactly the files that it read when it was checked? A new file somewhere
     /// could hide another one.
-    fn check(&self, path: &str) -> Result<(), String> {
-        let work = Work::new(&std::fs::read_to_string(format!("{}/work", self.dir)).map_err(|e| e.to_string())?);
+    fn check(&self, work: &Work, path: &str) -> Result<(), String> {
         let deps = self.deps.ok_or("the compile lists no files")?;
         let list = oxide_core::words(&std::fs::read(deps).map_err(|e| format!("{deps}: {e}"))?).ok_or("can't read the list of files")?;
         let read: Vec<String> = list.iter().map(|w| join(self.cwd, &String::from_utf8_lossy(w))).filter(|p| p != path && *p != join("/", path)).collect();
-        if list_sum(&work, &read) != self.task.list {
+        if list_sum(work, &read) != self.task.list {
             return Err("it read other files than when it was checked".into());
         }
         // Those of the system were looked at before the build. Its own can be new.

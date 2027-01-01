@@ -54,7 +54,7 @@ calls() { ls "$W/to" | grep -c '\.cpp$'; } # the groups that were compiled, and 
 fresh; build > "$W/plain.log" || cat "$W/plain.log"; good=$(run)
 is "the project works" "$(tail -1 <<< "$good")" "1 2 1 3 5 8 8 1"
 out=$("$BIN/alloy" learn --work "$W/w" --record "$W/record" --package a/b-1 --limit 1000 "$W/w/b" 2>&1) || echo "$out"
-with() { awk -v f="$1.o" '/^group/ { g = "" } /^member/ { g = g " " $2; gsub("\x27", "", g); if (index(g " ", " " f " ")) hit = 1 } /^(group|read)/ { if (hit) print last; hit = 0 } { last = g }' "$W/record" | tail -1; }
+with() { awk -v f="$1.o" '/^group/ { g = "" } /^(member|lead)/ { g = g " " $2; gsub("\x27", "", g); if (index(g " ", " " f " ")) hit = 1 } /^(group|read)/ { if (hit) print last; hit = 0 } { last = g }' "$W/record" | tail -1; }
 no_pair() { [[ " $(with "$2") " == *" $3.o "* ]] && bad "$1" "$(with "$2")" || ok "$1"; }
 no_pair "files with the same static function are apart" b c
 no_pair "files that each have a variable from a header are apart" d e
@@ -66,7 +66,7 @@ out=$(build) || echo "$out"; is "... it does the same as without groups, in the 
 is "... no group was compiled file by file" "$(cat "$W/to/singly" 2>/dev/null)" ""
 is "... groups were used" "$([[ $(calls) -gt 1 ]] && echo yes)" yes
 touch "$W/w/src/common.h"; build > /dev/null; is "everything compiled again later: still the same" "$(run)" "$good"
-lead=$(awk '/^member/ { gsub("\x27", ""); print $2; exit }' "$W/record"); rm "$W/w/b/$lead"; build > /dev/null; is "one object made again: still the same" "$(run)" "$good"
+lead=$(awk '/^lead/ { gsub("\x27", ""); print $2; exit }' "$W/record"); rm "$W/w/b/$lead"; build > /dev/null; is "one object made again: still the same" "$(run)" "$good"
 
 # Portage builds in another directory than compare-package.sh.
 (W="$W/another place/that is deeper"; mkdir -p "$W"; project "$W/w"; cp "${W%/*/*}/record" "$W/record"; plan; build > "$W/log" || tail -5 "$W/log"; run > "$W/run"; ls "$W/to" | grep -c '\.cpp$' > "$W/calls"; cat "$W/to/singly" 2>/dev/null) > "$W/elsewhere" 2>&1
@@ -110,6 +110,60 @@ mv "$W/record" "$W/absolute"; "$BIN/alloy" learn --work "$W/w" --record "$W/reco
 relative; has "... there are groups, too" "$(plan)" " files in "; build > /dev/null
 is "... the program is right" "$(run)" "$good"; is "... no group was compiled file by file" "$(cat "$W/to/singly" 2>/dev/null)" ""
 is "... and __FILE__ is as always" "$(names)" "$wanted"
+mv "$W/absolute" "$W/record"
+
+# Files that the build makes late, and code that depends on the order of the files. Nothing
+# here waits for more than it has to, as in a real project.
+late() {
+	rm -rf "$W/w" "$W/to"; mkdir -p "$W/w/src" "$W/w/b"; cd "$W/w/src" || exit 1; local s=${W// /\$ }/w f
+	printf '#pragma once\n#include <cstdio>\nstruct Early { Early(const char *n) { std::puts(n); } };\ninline int pick(long) { return 1; }\n' > common.h
+	src() { printf '#include "common.h"\n%b\n' "$2" > "$1.cpp"; }
+	# With another order, fo() would take the other pick().
+	src o 'int fo() { return pick(1); }'; src p '#include "late.h"\n#include "aside.h"\ninline int pick(int) { return 2; }\nstatic Early p1("p starts");\nint fp() { return LATE + ASIDE + pick(1); }'
+	# Two sources that are made on their own, and one that waits for neither.
+	src q 'int fq() { return 1; }'
+	# r would have to lead, because of x, which is compiled with other options. But t waits for more.
+	src r 'static Early r1("r starts");\nint fr() { return 1; }'; src x 'static Early x1("x starts");\nint fx() { return 1; }'; src t '#include "late.h"\nint ft() { return LATE; }'
+	# c is C, and runs something between u and v.
+	src u 'static Early u1("u starts");\nint fu() { return 1; }'; printf '#include <stdio.h>\n__attribute__((constructor)) static void c(void) { puts("c starts"); }\n' > c.c; src v 'static Early v1("v starts");\nint fv() { return 1; }'
+	# y and z go into two libraries, and only one of them has x between them.
+	src y 'static Early y1("y starts");\nint fy() { return 1; }'; src z 'static Early z1("z starts");\nint fz() { return 1; }'
+	echo '#include <cstdio>
+int fo(); int fp(); int fq(); int fm1(); int fm2(); int fr(); int ft(); int fu(); int fv(); int fy(); int fz();
+int main() { std::printf("%d %d %d %d %d %d %d %d %d %d %d\n", fo(), fp(), fq(), fm1(), fm2(), fr(), ft(), fu(), fv(), fy(), fz()); }' > main.cpp
+	{
+		printf 'rule cxx\n  command = "%s" $more -O2 -fPIC "-I%s/w/src" -I. -MD -MT $out -MF $out.d -o $out -c "$file"\n  depfile = $out.d\n  deps = gcc\nrule cc\n  command = clang -fPIC -o $out -c $in\n' "$BIN/alloycc++" "$W"
+		printf 'rule link\n  command = clang++ -shared -o $out $in\nrule exe\n  command = clang++ -o $out $in -Wl,-rpath,.\n'
+		printf 'rule header\n  command = sleep 0.7; echo "#define LATE 5" > late.h; echo "#define ASIDE 6" > aside.h\nbuild late.h: header\nbuild headers: phony late.h\n'
+		printf 'rule made\n  command = sleep $wait; echo "int f$name() { return 3; }" > $name.cpp\nbuild m1.cpp: made\n  name = m1\n  wait = 0.5\nbuild m2.cpp: made\n  name = m2\n  wait = 0.9\n'
+		one() { printf 'build %s.o: cxx %s%s\n  file = %s\n  more = %s\n' "$1" "$2" "$3" "${2//\$ / }" "$4"; }
+		for f in o q r u v y z main; do one $f "$s/src/$f.cpp"; done
+		one x "$s/src/x.cpp" "" -DOTHER; one p "$s/src/p.cpp" " || headers"; one t "$s/src/t.cpp" " | late.h"; one m1 m1.cpp; one m2 m2.cpp
+		echo "build c.o: cc $s/src/c.c"
+		echo "build 1.so: link o.o p.o"; echo "build 2.so: link q.o m1.o m2.o"; echo "build 3.so: link r.o x.o t.o"; echo "build 4.so: link u.o c.o v.o"
+		echo "build 5.so: link y.o z.o"; echo "build 6.so: link y.o x.o z.o"; echo "build prog: exe main.o 1.so 2.so 3.so 4.so 5.so"
+	} > "$W/w/b/build.ninja"
+	cd - > /dev/null || exit 1
+}
+late; build > "$W/late.log" || cat "$W/late.log"; starts=$(run)
+is "late files: the project works" "$(tail -1 <<< "$starts")" "1 13 1 3 3 1 5 1 1 1 1"
+mv "$W/record" "$W/absolute"; "$BIN/alloy" learn --work "$W/w" --record "$W/record" --package a/b-1 --limit 1000 "$W/w/b" > "$W/late.log" 2>&1 || cat "$W/late.log"
+leads() { awk -v f="$1.o" '/^group/ { g = ""; n = 0 } /^(member|lead)/ { gsub("\x27", ""); g = g " " ($1 == "lead" ? "[" $2 "]" : $2); if ($2 == f) print_it = 1 } /^(group|read)/ { if (print_it) print last; print_it = 0 } { last = g }' "$W/record" | tail -1; }
+is "... a file that waits for more leads, and stays where it was" "$(leads p)" " o.o [p.o]"
+is "... a source that is made late leads" "$(leads q)" " q.o [m1.o]"
+is "... two sources that are made on their own are apart" "$(leads m2)" ""
+is "... apart, if who waits longest can't lead" "$(leads t)$(leads r)" ""
+is "... apart, if C code between them runs something before main" "$(leads u)$(leads v)" ""
+is "... apart, if only one of two libraries has something between them" "$(leads y)$(leads z)" ""
+for j in 32 1; do
+	late; has "... with $j jobs: the record fits" "$(plan)" "4 files in 2 groups"
+	(cd "$W/w/b" && ALLOY_DIR="$W/to" ninja -j$j > "$W/late.log" 2>&1) || tail -5 "$W/late.log"; is "... it does the same as without groups" "$(run)" "$starts"
+	is "... no group was compiled file by file" "$(cat "$W/to/singly" 2>/dev/null)" ""; has "... and Ninja finds nothing that could be missing" "$(ninja -C "$W/w/b" -t missingdeps 2>&1)" "No missing dependencies on generated files found"
+done
+late; plan > /dev/null; ALLOY_CXX="$W/bin/clang++" singly "late files, and no group compiles" "on purpose" "$starts"
+# The wrapper doesn't trust that it puts the files together as in the check.
+late; plan > /dev/null; t=$(grep -l 'p[.]o' "$W"/to/*.task); { head -3 "$t"; tail -n +4 "$t" | tac; } > "$W/task"; cp "$W/task" "$t"; singly "a group in another order" "aren't put together as in the check" "$(tail -n +1 <<< "$starts")"
+sed 's/^lead /member /; s/^alloy 3$/alloy 2/' "$W/record" > "$W/old"; mv "$W/old" "$W/record"; late; refused "a record of an older alloy" "isn't a record of this version"
 mv "$W/absolute" "$W/record"
 
 # The hook.

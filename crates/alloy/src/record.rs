@@ -25,9 +25,13 @@ pub struct Group {
     pub flags: usize,
     /// A checksum of the names of all files it reads.
     pub list: String,
+    /// A checksum of the text that was compiled for the check, so that the same is built.
+    pub text: String,
     pub dir: String,
-    /// Object and source. The first object gets the code of all.
+    /// Object and source, in the order in which they are compiled.
     pub members: Vec<(String, String)>,
+    /// Which member's object gets the code of all.
+    pub lead: usize,
     pub modules: bool,
 }
 
@@ -126,6 +130,11 @@ pub fn list_sum(work: &Work, read: &[String]) -> String {
     sha256::hex_of(names.join("\n").as_bytes())
 }
 
+/// A checksum of the text of a group: which files it has, in which order.
+pub fn text_sum(work: &Work, text: &str) -> String {
+    sha256::hex_of(work.hide(text).as_bytes())
+}
+
 /// One line, from which the words can be told apart again.
 fn one_line(words: &[String]) -> String {
     words.iter().map(|w| format!("'{}'", w.replace('\'', "'\\''"))).collect::<Vec<_>>().join(" ")
@@ -176,14 +185,14 @@ pub fn programs(program: &str) -> Result<Vec<(String, String)>, String> {
 
 impl Record {
     pub fn render(&self) -> String {
-        let mut t = String::from("alloy 2\n");
+        let mut t = String::from("alloy 3\n");
         self.about.iter().for_each(|(n, v)| t += &format!("about {n} {v}\n"));
         self.programs.iter().for_each(|(s, p)| t += &format!("program {s} {p}\n"));
         self.builds.iter().for_each(|(s, p)| t += &format!("build {s} {p}\n"));
         self.flags.iter().for_each(|(s, f)| t += &format!("flags {s} {}\n", one_line(f)));
         for g in &self.groups {
-            t += &format!("group {} {} {} {}\n", g.flags, g.list, if g.modules { "modules" } else { "plain" }, g.dir);
-            g.members.iter().for_each(|(o, s)| t += &format!("member {}\n", one_line(&[o.clone(), s.clone()])));
+            t += &format!("group {} {} {} {} {}\n", g.flags, g.list, g.text, if g.modules { "modules" } else { "plain" }, g.dir);
+            g.members.iter().enumerate().for_each(|(n, (o, s))| t += &format!("{} {}\n", if n == g.lead { "lead" } else { "member" }, one_line(&[o.clone(), s.clone()])));
         }
         self.read.iter().for_each(|(s, p)| t += &format!("read {s} {p}\n"));
         t += "end\n";
@@ -193,7 +202,7 @@ impl Record {
     pub fn parse(text: &str) -> Result<Record, String> {
         let mut r = Record::default();
         let mut lines = text.lines();
-        if lines.next() != Some("alloy 2") {
+        if lines.next() != Some("alloy 3") {
             return Err("it isn't a record of this version of alloy".into());
         }
         let mut complete = false;
@@ -213,21 +222,25 @@ impl Record {
                     r.flags.push((sum, split(&words).filter(|w| !w.is_empty()).ok_or_else(bad)?));
                 }
                 "group" => {
-                    let f: Vec<&str> = rest.splitn(4, ' ').collect();
-                    let [flags, list, modules, dir] = f[..] else { return Err(bad()) };
-                    r.groups.push(Group { flags: flags.parse().map_err(|_| bad())?, list: list.into(), dir: dir.into(), members: Vec::new(), modules: modules == "modules" });
+                    let f: Vec<&str> = rest.splitn(5, ' ').collect();
+                    let [flags, list, text, modules, dir] = f[..] else { return Err(bad()) };
+                    r.groups.push(Group { flags: flags.parse().map_err(|_| bad())?, list: list.into(), text: text.into(), dir: dir.into(), members: Vec::new(), lead: usize::MAX, modules: modules == "modules" });
                 }
-                "member" => {
+                "member" | "lead" => {
                     let words = split(rest).ok_or_else(bad)?;
                     let [out, source] = &words[..] else { return Err(bad()) };
-                    r.groups.last_mut().ok_or_else(bad)?.members.push((out.clone(), source.clone()));
+                    let g = r.groups.last_mut().ok_or_else(bad)?;
+                    if kind == "lead" && std::mem::replace(&mut g.lead, g.members.len()) != usize::MAX {
+                        return Err(bad());
+                    }
+                    g.members.push((out.clone(), source.clone()));
                 }
                 "read" => r.read.push(pair()?),
                 "end" => complete = true,
                 _ => return Err(bad()),
             }
         }
-        let known = r.groups.iter().all(|g| g.members.len() > 1 && g.flags < r.flags.len());
+        let known = r.groups.iter().all(|g| g.members.len() > 1 && g.lead < g.members.len() && g.flags < r.flags.len());
         if !complete || !known || r.programs.is_empty() || r.builds.is_empty() {
             return Err("it isn't complete".into());
         }
@@ -309,6 +322,7 @@ pub fn key(dir: &str, out: &str) -> String {
 #[derive(Debug, PartialEq, Default)]
 pub struct Task {
     pub list: String,
+    pub text: String,
     pub modules: bool,
     pub members: Vec<(String, String)>,
     /// Files in the build directory, with their checksums.
@@ -317,7 +331,7 @@ pub struct Task {
 
 impl Task {
     pub fn render(&self) -> String {
-        let mut t = format!("{}\n{}\n", self.list, self.modules);
+        let mut t = format!("{}\n{}\n{}\n", self.list, self.text, self.modules);
         self.members.iter().for_each(|(o, s)| t += &format!("m{o}\t{s}\n"));
         self.own.iter().for_each(|(s, p)| t += &format!("r{s}\t{p}\n"));
         t
@@ -325,7 +339,7 @@ impl Task {
 
     pub fn parse(text: &str) -> Option<Task> {
         let mut lines = text.lines();
-        let mut t = Task { list: lines.next()?.into(), modules: lines.next()? == "true", ..Task::default() };
+        let mut t = Task { list: lines.next()?.into(), text: lines.next()?.into(), modules: lines.next()? == "true", ..Task::default() };
         for line in lines {
             let (a, b) = line.get(1..)?.split_once('\t')?;
             if line.starts_with('m') { &mut t.members } else { &mut t.own }.push((a.into(), b.into()));
@@ -347,9 +361,9 @@ pub fn prepare(r: &Record, work: &Work, to: &str) -> Result<(usize, usize), Stri
     for (n, g) in r.groups.iter().enumerate() {
         let dir = work.show(&g.dir);
         let members: Vec<(String, String)> = g.members.iter().map(|(o, s)| (o.clone(), work.show(s))).collect();
-        std::fs::write(format!("{to}/{n}.task"), Task { list: g.list.clone(), modules: g.modules, members: members.clone(), own: Vec::new() }.render()).map_err(at(to.into()))?;
+        std::fs::write(format!("{to}/{n}.task"), Task { list: g.list.clone(), text: g.text.clone(), modules: g.modules, members: members.clone(), own: Vec::new() }.render()).map_err(at(to.into()))?;
         for (i, (out, _)) in members.iter().enumerate() {
-            std::fs::write(format!("{to}/out/{}", key(&dir, out)), format!("{} {n}\n", if i == 0 { "all" } else { "none" })).map_err(at(to.into()))?;
+            std::fs::write(format!("{to}/out/{}", key(&dir, out)), format!("{} {n}\n", if i == g.lead { "all" } else { "none" })).map_err(at(to.into()))?;
         }
         files += members.len();
     }
@@ -381,8 +395,10 @@ pub fn make(learned: &crate::learn::Learned, files: &[build::Compile], dirs: &[S
         r.groups.push(Group {
             flags: n,
             list: list_sum(work, &g.read),
+            text: text_sum(work, &g.text),
             dir: work.hide(&first.dir),
             members: g.files.iter().map(|i| (files[*i].out.clone(), work.hide(&files[*i].source))).collect(),
+            lead: g.files.iter().position(|i| *i == g.lead).ok_or("a group has no leader")?,
             modules: first.modules,
         });
         read.extend(g.read.iter().cloned());
@@ -414,7 +430,7 @@ mod tests {
             programs: vec![(s("1"), s("/usr/bin/clang"))],
             builds: vec![(s("2"), s("WORK/b/build.ninja"))],
             flags: vec![(s("3"), vec![s("clang++"), s("-DX=\"a b\""), s("-I/it's")])],
-            groups: vec![Group { flags: 0, list: s("4"), dir: s("WORK/b"), members: vec![(s("a.o"), s("WORK/a b.cpp")), (s("c.o"), s("WORK/c.cpp"))], modules: true }],
+            groups: vec![Group { flags: 0, list: s("4"), text: s("6"), dir: s("WORK/b"), members: vec![(s("a.o"), s("WORK/a b.cpp")), (s("c.o"), s("WORK/c.cpp"))], lead: 1, modules: true }],
             read: vec![(s("5"), s("/usr/include/with space.h"))],
         }
     }
@@ -431,15 +447,18 @@ mod tests {
             assert!(Record::parse(&text[..end]).is_err(), "cut at {end}");
         }
         assert!(Record::parse(&(text.clone() + "read 1 /x\n")).is_err());
-        assert!(Record::parse(&text.replace("alloy 2", "alloy 1")).is_err());
+        assert!(Record::parse(&text.replace("alloy 3", "alloy 2")).is_err());
         assert!(Record::parse(&text.replace("group 0", "group 7")).is_err());
+        // Exactly one member leads.
+        assert!(Record::parse(&text.replace("lead ", "member ")).is_err());
+        assert!(Record::parse(&text.replace("member ", "lead ")).is_err());
     }
 
     #[test]
     fn a_task_survives_the_trip() {
-        let t = Task { list: "x".into(), modules: false, members: vec![("a.o".into(), "/a b".into()), ("c.o".into(), "/c".into())], own: vec![("1".into(), "/w/x".into())] };
+        let t = Task { list: "x".into(), text: "y".into(), modules: false, members: vec![("a.o".into(), "/a b".into()), ("c.o".into(), "/c".into())], own: vec![("1".into(), "/w/x".into())] };
         assert_eq!(Task::parse(&t.render()), Some(t));
-        assert_eq!(Task::parse("x\nfalse\n"), None);
+        assert_eq!(Task::parse("x\ny\nfalse\n"), None);
     }
 
     #[test]
